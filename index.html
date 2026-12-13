@@ -6,7 +6,7 @@
 <link rel="icon" type="image/png" href="/favicon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:title" content="Écluse · Branchez. Écluse s'occupe de tout.">
 <meta property="og:description" content="Écluse copie, sauvegarde et éjecte vos cartes automatiquement. Pour Mac, début 2027.">
-<title>Écluse</title>
+<title>Écluse</title><link rel="alternate" hreflang="fr" href="https://ecluseapp.com/"><link rel="alternate" hreflang="en" href="https://ecluseapp.com/en/"><script>if(!/[?&]lang=fr/.test(location.search)&&!(navigator.languages||[navigator.language]).some(function(l){return /^fr/i.test(l)}))location.replace('/en/'+location.hash);</script>
 <meta name="description" content="Écluse copie, sauvegarde et éjecte vos cartes automatiquement. Pour Mac.">
 <style>
   :root { --bg:#0c0c0c; --text:#ededed; --muted:#8a8a8a; --rule:#262626; --green:#32d74b; --blue:#0a84ff; }
@@ -116,6 +116,7 @@
   }
   header nav a { margin-left:28px; text-decoration:none; color:var(--muted); }
   header nav a:hover { color:var(--text); }
+  header nav a.lang { padding-left:28px; border-left:1px solid var(--rule); font-size:13px; letter-spacing:.06em; }
   .kicker { font-size:15px; color:var(--muted); margin-bottom:22px; }
   h1 { font-size:76px; }
   .hero { grid-template-columns:.95fr 1.05fr; }
@@ -183,7 +184,7 @@
 </head>
 <body>
 <div class="wrap">
-  <header><img class="logo" src="logo.png" alt="Écluse"><nav><a href="#fonctionnement">Fonctionnement</a><a href="#tarifs">Tarifs</a><a href="#faq">FAQ</a></nav></header>
+  <header><img class="logo" src="logo.png" alt="Écluse"><nav><a href="#fonctionnement">Fonctionnement</a><a href="#tarifs">Tarifs</a><a href="#faq">FAQ</a><a class="lang" href="/en/" hreflang="en" lang="en">EN</a></nav></header>
 
   <section class="hero">
     <div>
