@@ -42,7 +42,6 @@ h1{font-size:clamp(46px,5.9vw,88px);line-height:1.02;letter-spacing:-.045em}h2{f
 .jeu{position:relative;margin-right:calc((min(1280px,100vw) - 100vw)/2 - var(--marge))}
 .jeu [data-scene]{height:clamp(460px,68vh,660px)}
 .gestes{display:flex;align-items:center;gap:10px;margin:0 0 0 64px;position:relative}.gestes .note{margin-left:6px}
-.pied .arret{width:44px;padding:0;background:none;box-shadow:none}
 .arret{width:44px;padding:0}.arret::before{content:"";width:12px;height:14px;background:linear-gradient(90deg,currentColor 4px,transparent 4px 8px,currentColor 8px)}
 .arret[aria-pressed=true]::before{background:currentColor;clip-path:polygon(8% 0,100% 50%,8% 100%)}
 
