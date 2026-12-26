@@ -576,18 +576,22 @@ function fenetreProjet(r){const a=(k,f)=>at(.16+.84*FEN.k[k],f),q=.3+.05*r;
   t(3,(X,Y,z)=>tuileNouveau(X,Y,z));
   [['FPV','DJI Avata 2 · 11:20'],['MIC2','Hollyland · 15:38'],['ACTION','DJI Osmo Action 4 · hier'],['X4','Insta360 X4 · hier']].forEach(([n,m],i)=>t(4+i,(X,Y,z)=>tuileDebranchee(X,Y,z,n,m)))}
 /* ---------- la carte qu'on peut retirer (haut de page) ---------- */
-const HE={e:'dehors',t:0,p:0,dy:190,v:0,cible:190,tenue:0,s:0},SORTIE=74,DEHORS=190,CP=7.5;
+/* dy : distance à la fente ; cible : où la carte va seule ; auto : elle va se brancher ; sortie : ressortie après le vert ; g : vert de la carte */
+const SORTIE=74,DEHORS=250,CP=3.2,ANA=.6,HE={e:'dehors',t:0,p:0,dy:DEHORS,v:0,cible:DEHORS,tenue:0,s:0,auto:0,sortie:0,g:0};
 const HY=896,HM=.78,HS=HY+85*HM,HW=CW*HM,HH=CH*HM,HC=HY+434*HM-HH,HX=540-TW*1.6;
 function heroAvance(dt){const h=HE;h.t+=dt;h.s+=dt;
   if(!h.tenue){const k=h.cible==0?170:120,c=2*Math.sqrt(k);h.v+=(-k*(h.dy-h.cible)-c*h.v)*dt;h.dy+=h.v*dt;if(Math.abs(h.dy-h.cible)<.3&&Math.abs(h.v)<2){h.dy=h.cible;h.v=0}}
-  const dedans=h.dy<SORTIE;
-  if(h.e=='dehors'||h.e=='coupe'){if(dedans)heroEtat('analyse')}
-  else if(!dedans&&h.e!='vert')heroEtat('coupe');
-  else if(h.e=='analyse'&&h.t>.95)heroEtat('copie');
-  else if(h.e=='copie'){h.p=Math.min(1,h.p+dt/CP);if(h.p>=1)heroEtat('vert')}}
+  const dedans=h.dy<SORTIE;h.g+=((h.e=='vert'?1:0)-h.g)*Math.min(1,dt*9);
+  if(h.e=='dehors'){if(h.auto&&h.t>.9&&!dedans){h.auto=0;h.cible=0}if(dedans&&(h.tenue||h.cible==0))heroEtat('analyse')}
+  else if(h.e=='coupe'){if(dedans)heroEtat('analyse')}
+  else if(h.e=='vert'){if(!dedans)h.sortie=1;else if(h.sortie){h.sortie=0;heroEtat('analyse')}else if(h.t>.75&&!h.tenue)h.cible=DEHORS}
+  else if(!dedans)heroEtat(h.p>=1?'vert':h.p>0?'coupe':'dehors');
+  else if(h.e=='analyse'){if(h.t>ANA)heroEtat(h.p<1?'copie':'vert')}
+  else{h.p=Math.min(1,h.p+dt/CP);if(h.p>=1)heroEtat('vert')}}
 function heroEtat(e){HE.e=e;HE.t=0;heroBouton()}
-function heroRepart(){Object.assign(HE,{p:0,cible:DEHORS});heroEtat('dehors');clearTimeout(HE.o);HE.o=setTimeout(()=>{HE.cible=0;reveille(heroPlan)},HE.dy>SORTIE?80:520)}
-function hero(){const h=HE,t=h.t,r=h.s,cy=HS-SLOT.h*HM/2+3,ed='54,3 Go libres',or=h.e=='coupe'?1:0,gr=h.e=='vert'?out(P(t,0,.6)):0;
+/* retour au début : la carte bleue, hors du Mac, puis elle se branche */
+function heroRejoue(){if(!heroPlan)return;Object.assign(HE,{p:0,cible:DEHORS,auto:1,sortie:0});heroEtat('dehors');if(CALME.matches||pause){Object.assign(HE,{dy:DEHORS,v:0,g:0});heroPlan.sale=true;if(CALME.matches)return reveille()}reveille(heroPlan)}
+function hero(){const h=HE,t=h.t,r=h.s,cy=HS-SLOT.h*HM/2+3,ed='54,3 Go libres',or=h.e=='coupe'?1:0,gr=h.g;
   /* tranche du Mac */
   const he=BODY.h*HM,forme=()=>{x.beginPath();x.roundRect(-40,HY,3200,he,[11,11,36,36])};
   x.save();x.shadowColor='rgba(0,0,0,.75)';x.shadowBlur=40;x.shadowOffsetY=18;forme();x.fillStyle='#1a2231';x.fill();x.restore();forme();{const g=x.createLinearGradient(0,HY,0,HY+he);[[0,'#4a5871'],[.05,'#3c485f'],[.5,'#333e53'],[.74,'#29334a'],[.9,'#1a2232'],[1,'#10161f']].forEach(q=>g.addColorStop(...q));x.fillStyle=g}x.fill();x.fillStyle='rgba(224,237,255,.6)';x.fillRect(-30,HY,3100,2.5);
@@ -595,13 +599,12 @@ function hero(){const h=HE,t=h.t,r=h.s,cy=HS-SLOT.h*HM/2+3,ed='54,3 Go libres',o
   const sw=SLOT.w*HM;port(540,HS,sw,SLOT.h*HM,6);for(let i=0;i<17;i++){rr(540-sw/2+20+i*(sw-47)/16,HS-2.5,7,5,2);x.fillStyle='#39455b';x.fill()}const UX=540+395*HM;port(UX,HS,146*HM,42*HM,16);
   /* la carte : cachée par la fente tant qu'elle est engagée */
   x.save();x.beginPath();x.rect(-400,cy,3000,1400);x.clip();RT=r;card(r,540,HC+h.dy,HW,HH,{level:.5,orange:or,green:gr});const om=1-P(h.dy,20,90);if(om>0)at(om,()=>{x.fillStyle=G(0,cy,0,cy+48,'rgba(2,5,10,1)','rgba(2,5,10,.5)','rgba(2,5,10,0)');x.fillRect(540-HW/2,cy,HW,50)});x.restore();
-  M12.cable(0);
   if(or&&t<.7)M12.eclats(540,HY+he+26,HW/2+6,(1-P(t,.35,.7))*P(t,0,.08));
   /* la tuile de l'app, au-dessus */
   const Y=560,z=3.2;BAL={r,t0:0,c:1};
   if(h.e=='dehors')tuileDebranchee(HX,Y,z,'A7S','Sony A7S III · hier');
   else sursaut(HX,Y,z,h.e=='copie'?9:t,()=>{const n=Math.ceil(12*(1-h.p));
-    if(h.e=='analyse')tuileAnalyse(HX,Y,z,'A7S','Sony A7S III · '+ed,.62,100*P(t,0,.95));
+    if(h.e=='analyse')tuileAnalyse(HX,Y,z,'A7S','Sony A7S III · '+ed,.62,100*P(t,0,ANA));
     if(h.e=='copie')tuileCopie(HX,Y,z,'A7S','Sony A7S III · '+ed,Math.ceil(48*(1-h.p))+' s',.62,.62*h.p,[n,n,Math.ceil(4*(1-h.p))]);
     if(h.e=='coupe')tuileInterrompue(HX,Y,z,'A7S','Sony A7S III · 54,3 Go restants');
     if(h.e=='vert')tuileFormatable(HX,Y,z,'A7S','Sony A7S III · 54,3 Go restants',.5+.5*Math.cos(t*2),P(t,.05,.25))})}
@@ -630,7 +633,7 @@ const PLANS={
  ajout:{d:8.3,f:r=>{BAL={r,t0:0,c:1.05};C(1106,()=>R11.fenetreApp(r))}},
  retour:{d:4.4,f:r=>{const k=R13.K,q=r<1.9?r:r-1.9+k.s3;C(1037,()=>{R13.fenetreEj(q);if(q<k.s2)vers(q,-.1,k.ej,[720,1560],[R13.pX(399),R13.pY(219)],1,.4);else if(q<k.s4)vers(q,k.s3+.1,k.mo,[720,1560],[R13.pX(399),R13.pY(219)],1,.4)})}},
  logo:{d:2.7,v:[280,256,520,560],f:logo},
- hero:{hero:1,y:530,h:940,x0:-66,f:hero}
+ hero:{hero:1,y:528,h:1010,x0:-66,f:hero}
 };
 /* ---------- moteur ---------- */
 const tous=[];let pause=false,tourne=0,avant=0,heroPlan=null;
@@ -643,7 +646,7 @@ class Plan{
     new IntersectionObserver(e=>{this.vu=e[e.length-1].isIntersecting;if(this.vu){if(!this.fait)this.lance();reveille()}},{threshold:el.dataset.seuil?+el.dataset.seuil:.45}).observe(el);
     if(!this.p.hero&&this.p.d&&!el.dataset.fixe)el.addEventListener('pointerenter',()=>{if(!this.joue)this.lance()})}
   met(n){this.n=n;this.p=PLANS[n];this.t=0;this.fait=false;this.joue=false;this.sale=true}
-  lance(){if(this.p.hero){this.fait=true;this.joue=true;if(CALME.matches){Object.assign(HE,{p:.45,dy:0,cible:0});heroEtat('copie');this.joue=false;this.sale=true}else if(HE.e=='dehors'&&HE.cible)setTimeout(()=>{HE.cible=0;reveille()},500);return reveille()}
+  lance(){if(this.p.hero){this.fait=true;this.joue=true;if(CALME.matches){Object.assign(HE,{p:.45,dy:0,cible:0});heroEtat('copie');this.joue=false;this.sale=true}else if(HE.e=='dehors'){HE.auto=1;HE.t=0}return reveille()}
     const fixe=CALME.matches||pause;this.fait=true;this.t=fixe?this.p.d:0;this.joue=!fixe&&this.p.d>0;this.sale=true;reveille()}
   dessine(){const r=Math.min(2,devicePixelRatio||1),w=this.el.clientWidth,h=this.el.clientHeight;if(!w||!h)return;const a=Math.round(w*r),b=Math.round(h*r);if(this.c.width!=a||this.c.height!=b){this.c.width=a;this.c.height=b}
     const p=this.p,lu=Math.max(960,p.h*a/b),v=p.hero?[p.x0,p.y-(lu*b/a-p.h)*.4,lu,lu*b/a]:p.v||[0,0,1080,1080],s=Math.min(a/v[2],b/v[3]);x=this.g;SE=s;BAL=null;this.ech=s/r;this.y0=v[1];
@@ -651,7 +654,7 @@ class Plan{
 }
 function tour(n){const dt=Math.min(.05,(n-avant)/1000||0);avant=n;let encore=false;
   for(const p of tous){if(!p.vu&&!p.sale)continue;
-    if(p.vu&&p.joue&&!pause){if(p.p.hero){heroAvance(dt);if(HE.e=='vert'&&HE.t>4&&!HE.tenue&&HE.dy==HE.cible)p.joue=false}else{p.t+=dt;if(p.t>=p.p.d){p.t=p.p.d;p.joue=false}}p.sale=true}
+    if(p.vu&&p.joue&&!pause){if(p.p.hero){heroAvance(dt);if(HE.e=='vert'&&HE.t>4&&HE.sortie&&!HE.tenue&&HE.dy==HE.cible)p.joue=false}else{p.t+=dt;if(p.t>=p.p.d){p.t=p.p.d;p.joue=false}}p.sale=true}
     if(p.n=='fenetre'){let m=0;for(const k in FEN.k){const c=!FEN.v||FEN.v==k?1:0,d=c-FEN.k[k];if(Math.abs(d)>.004){FEN.k[k]+=d*Math.min(1,dt*11);m=1}else FEN.k[k]=c}if(m)p.sale=true;encore=encore||m}
     if(p.sale&&(p.vu||p.fait||p.p.d===0||p.p.hero))p.dessine();else if(p.sale&&p.el.clientWidth)p.dessine();
     encore=encore||p.vu&&p.joue&&!pause}
@@ -659,18 +662,16 @@ function tour(n){const dt=Math.min(.05,(n-avant)/1000||0);avant=n;let encore=fal
 function reveille(p){if(p)p.joue=true;if(!tourne){avant=performance.now();tourne=requestAnimationFrame(tour)}}
 /* ---------- page ---------- */
 const $=(s,e=document)=>e.querySelector(s),$$=(s,e=document)=>[...e.querySelectorAll(s)];
-let boutonHero;function heroBouton(){if(!boutonHero)return;const e=HE.e,t=boutonHero.dataset;boutonHero.textContent=e=='vert'?t.rejouer:e=='coupe'?t.rebrancher:t.retirer;const h=$('.haut'),n=$('#indice');if(h)h.dataset.etat=e;if(n)n.textContent=e=='vert'?n.dataset.vert:e=='coupe'?n.dataset.coupe:e=='dehors'?'':n.dataset.copie}
-function heroGeste(){if(!heroPlan)return;const sec=CALME.matches;clearTimeout(HE.o);
-  if(HE.e=='vert')return sec?(HE.p=.45,heroEtat('copie'),heroPlan.sale=true,reveille()):heroRepart();
-  const dehors=HE.e=='coupe'||HE.e=='dehors';HE.cible=dehors?0:DEHORS;
-  if(sec||pause){HE.dy=HE.cible;heroEtat(dehors?'copie':'coupe');HE.t=9;heroPlan.sale=true;return reveille()}reveille(heroPlan)}
+let boutonHero;function heroBouton(){if(!boutonHero)return;const e=HE.e,t=boutonHero.dataset,fini=e=='vert';if(fini&&document.activeElement==boutonHero)$('#rejouer').focus({preventScroll:true});boutonHero.hidden=fini;boutonHero.textContent=e=='coupe'?t.rebrancher:e=='dehors'?t.brancher:t.retirer;const h=$('.haut'),n=$('#indice');if(h)h.dataset.etat=e;if(n)n.textContent=fini?n.dataset.vert:e=='coupe'?n.dataset.coupe:e=='copie'?n.dataset.copie:''}
+function heroGeste(){if(!heroPlan)return;if(HE.e=='vert')return heroRejoue();const sec=CALME.matches,dehors=HE.e=='coupe'||HE.e=='dehors';HE.auto=0;HE.cible=dehors?0:DEHORS;
+  if(sec||pause){if(sec&&!HE.p)HE.p=.45;HE.dy=HE.cible;HE.v=0;heroEtat(dehors?'copie':HE.p>0?'coupe':'dehors');HE.t=9;heroPlan.sale=true;return reveille()}reveille(heroPlan)}
 function demarre(){
   $$('[data-scene]').forEach(e=>{const p=new Plan(e);if(p.p.hero)heroPlan=p});
-  boutonHero=$('#geste');if(boutonHero){boutonHero.addEventListener('click',heroGeste);heroBouton()}
+  boutonHero=$('#geste');if(boutonHero){boutonHero.addEventListener('click',heroGeste);$('#rejouer').addEventListener('click',heroRejoue);heroBouton()}
   /* la carte se tire à la souris ; au doigt, un appui suffit (le glissement reste au défilement) */
   if(heroPlan){const c=heroPlan.c,pos=e=>{const b=c.getBoundingClientRect(),s=heroPlan.ech,p=heroPlan.p;return[(e.clientX-b.left)/s+p.x0,(e.clientY-b.top)/s+heroPlan.y0]},sur=([X,Y])=>Math.abs(X-540)<HW/2+10&&Y>HS&&Y<HC+HE.dy+HH+10;let y0,d0,bouge;
-    c.addEventListener('pointermove',e=>{const p=pos(e);if(HE.tenue){const d=d0+p[1]-y0;bouge=bouge||Math.abs(d-d0)>4;HE.dy=d<0?d*.12:d>240?240+(d-240)*.25:d;HE.v=0;reveille(heroPlan)}else c.style.cursor=sur(p)&&e.pointerType=='mouse'?'grab':''});
-    c.addEventListener('pointerdown',e=>{const p=pos(e);if(!sur(p))return;if(e.pointerType!='mouse')return;e.preventDefault();clearTimeout(HE.o);HE.tenue=1;y0=p[1];d0=HE.dy;bouge=false;c.setPointerCapture(e.pointerId);c.style.cursor='grabbing'});
+    c.addEventListener('pointermove',e=>{const p=pos(e);if(HE.tenue){const d=d0+p[1]-y0;bouge=bouge||Math.abs(d-d0)>4;HE.dy=d<0?d*.12:d>330?330+(d-330)*.25:d;HE.v=0;reveille(heroPlan)}else c.style.cursor=sur(p)&&e.pointerType=='mouse'?'grab':''});
+    c.addEventListener('pointerdown',e=>{const p=pos(e);if(!sur(p))return;if(e.pointerType!='mouse')return;e.preventDefault();HE.auto=0;HE.tenue=1;y0=p[1];d0=HE.dy;bouge=false;c.setPointerCapture(e.pointerId);c.style.cursor='grabbing'});
     const lache=()=>{if(!HE.tenue)return;HE.tenue=0;c.style.cursor='grab';if(!bouge)return heroGeste();HE.cible=HE.dy<SORTIE?0:DEHORS;reveille(heroPlan)};c.addEventListener('pointerup',lache);c.addEventListener('pointercancel',lache);
     c.addEventListener('click',e=>{if(e.pointerType&&e.pointerType!='mouse'&&sur(pos(e)))heroGeste()})}
   /* arrêt de toutes les animations */
@@ -684,8 +685,6 @@ function demarre(){
   const leg=$$('.couleurs button'),choisit=v=>{if(FEN.v==v)return;FEN.v=v;leg.forEach(b=>b.setAttribute('aria-pressed',b.dataset.c==v));reveille()};let fixe=null;
   leg.forEach(b=>{b.addEventListener('pointerenter',e=>{if(e.pointerType=='mouse')choisit(b.dataset.c)});b.addEventListener('pointerleave',e=>{if(e.pointerType=='mouse')choisit(fixe)});b.addEventListener('click',()=>{fixe=fixe==b.dataset.c?null:b.dataset.c;choisit(fixe)})});
   const fp=tous.find(p=>p.n=='fenetre');if(fp){fp.c.addEventListener('pointermove',e=>{if(e.pointerType!='mouse')return;const b=fp.c.getBoundingClientRect(),v=fp.p.v,X=(e.clientX-b.left)/fp.ech+v[0],Y=(e.clientY-b.top)/fp.ech+v[1];let k=fixe;FA.forEach((f,i)=>{const[a,c]=placeTuile(i);if(X>a&&X<a+TW&&Y>c&&Y<c+96)k=f[1]});choisit(k)});fp.c.addEventListener('pointerleave',()=>choisit(fixe))}
-  /* le film */
-  const film=$('.film');if(film){const v=$('video',film),lit=()=>{film.classList.add('lu');v.controls=true;v.play();v.focus({preventScroll:true})};$('.lire',film).addEventListener('click',lit);v.addEventListener('ended',()=>{if(document.fullscreenElement)document.exitFullscreen();film.classList.remove('lu');film.classList.add('fini');v.controls=false;v.currentTime=0;const b=$('.lire span',film);if(b)b.textContent=film.dataset.revoir});if(ANGLAIS)v.addEventListener('loadedmetadata',()=>{[...v.textTracks].forEach(t=>t.mode=t.language=='en'?'showing':'disabled')})}
   /* lien vers l'inscription : le champ est prêt à écrire */
   $$('a[href="#prevenir"]').forEach(a=>a.addEventListener('click',()=>setTimeout(()=>{const i=$('#prevenir input[type=email]');if(i&&matchMedia('(pointer:fine)').matches)i.focus({preventScroll:true})},700)));
   /* inscription (Brevo) */

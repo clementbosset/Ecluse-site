@@ -9,8 +9,9 @@
 <link rel="icon" type="image/png" href="/favicon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="theme-color" content="#0d1320">
 <meta property="og:title" content="Plug in. Écluse handles the rest."><meta property="og:description" content="Écluse copies your cards to your drive and your backup, reads back every clip and tells you when it&#x27;s safe to format. For Mac, early 2027.">
 <meta property="og:image" content="https://www.ecluseapp.com/og-en.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:url" content="https://www.ecluseapp.com/en/"><meta property="og:type" content="website"><meta property="og:locale" content="en_US"><meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="/accueil.css?v=3">
-<script src="/scenes.js?v=3" defer></script>
+<link rel="stylesheet" href="/accueil.css?v=4">
+<script src="/scenes.js?v=4" defer></script>
+<script src="/film.js?v=4" defer></script>
 <script src="/smooth.js" defer></script>
 </head>
 <body>
@@ -39,8 +40,8 @@
         <p class="note">Coming early 2027. Mac with Apple silicon, macOS 14 or later.</p>
       </div>
       <div class="jeu">
-        <div data-scene="hero" data-seuil="0.3" role="img" aria-label="An SD card plugged into a Mac. Above it, its tile in Écluse: the copy moves along, then turns green, “Safe to format”."></div>
-        <div class="gestes"><button class="discret" id="geste" type="button" data-retirer="Pull the card out" data-rebrancher="Plug it back in" data-rejouer="Replay">Pull the card out</button><button class="discret arret" type="button" aria-pressed="false" aria-label="Stop animations" title="Stop animations" data-arreter="Stop animations" data-reprendre="Resume animations"></button><p class="note" id="indice" data-copie="Go ahead, mid-copy." data-coupe="What&#x27;s copied is kept." data-vert="Everything is copied and verified.">Go ahead, mid-copy.</p></div>
+        <div data-scene="hero" data-seuil="0.3" role="img" aria-label="An SD card plugs into a Mac. Above it, its tile in Écluse: the scan, the copy, then the card turns green and comes back out, “Safe to format”."></div>
+        <div class="gestes"><button class="discret rejouer" id="rejouer" type="button" aria-label="Replay" title="Replay"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.2 6.2A7.2 7.2 0 1 1 2.8 10"/><path d="M3.6 2.4v4.2h4.2"/></svg></button><button class="discret arret" type="button" aria-pressed="false" aria-label="Stop animations" title="Stop animations" data-arreter="Stop animations" data-reprendre="Resume animations"></button><button class="discret" id="geste" type="button" data-retirer="Pull the card out" data-rebrancher="Plug it back in" data-brancher="Plug the card in">Pull the card out</button><p class="note" id="indice" data-copie="Go ahead, mid-copy." data-coupe="What&#x27;s copied is kept." data-vert="Everything is copied and verified.">Go ahead, mid-copy.</p></div>
       </div>
     </div>
   </section>
@@ -54,7 +55,7 @@
         </div>
         <video preload="none" playsinline aria-label="Écluse in one minute, the film (in French, with English subtitles)">
           <source src="/film-720.mp4" type="video/mp4" media="(max-width: 760px)"><source src="/film-1080.mp4" type="video/mp4">
-          <track kind="captions" src="/film.fr.vtt" srclang="fr" label="Français"><track kind="subtitles" src="/film.en.vtt" srclang="en" label="English" default>
+          <track kind="captions" src="/film.fr.vtt" srclang="fr" label="Français"><track kind="subtitles" src="/film.en.vtt" srclang="en" label="English">
         </video>
       </div>
       <div class="sous-film"><details class="recit"><summary>Read the film script</summary><p>Your cards, your drives, your footage: it all happens here, in the bar at the top of your Mac. You create a project in seconds. A name, a drive, and everything goes in it. Even mid-shoot, plug in a card: Écluse recognizes the device, and copies only what's new. To your drive, and to your backup. Every clip is read back and compared to the original. At a glance, you see every card in the project, plugged in or not. A card pulled out? The copy picks up where it left off. It's green? You can format, and get back to shooting. In Premiere, your footage is already there, linked to its proxies. Écluse watches your downloads too: a track comes in, one click, it joins the project. And your other folders? Add them, they go to the backup too. Film exported? The link is already copied. Create. Écluse handles the rest.</p></details><a class="suite" href="#prevenir">Notify me at launch</a></div>
