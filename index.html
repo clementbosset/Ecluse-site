@@ -3,546 +3,202 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="icon" type="image/png" href="/favicon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta property="og:title" content="Écluse · Branchez. Écluse s'occupe de tout.">
-<meta property="og:description" content="Écluse copie, sauvegarde et éjecte vos cartes automatiquement. Pour Mac, début 2027.">
+<script>if(!/[?&]lang=fr/.test(location.search)&&!(navigator.languages||[navigator.language]).some(function(l){return /^fr/i.test(l)}))location.replace('/en/'+location.hash);</script>
+<title>Écluse · Vos rushs copiés, vérifiés, rangés</title>
+<meta name="description" content="Écluse copie vos cartes sur votre disque et votre backup, relit chaque rush et vous dit quand vous pouvez formater. Pour Mac, début 2027.">
+<link rel="canonical" href="https://www.ecluseapp.com/"><link rel="alternate" hreflang="fr" href="https://www.ecluseapp.com/"><link rel="alternate" hreflang="en" href="https://www.ecluseapp.com/en/">
+<link rel="icon" type="image/png" href="/favicon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="theme-color" content="#0d1320">
+<meta property="og:title" content="Branchez. Écluse gère le reste."><meta property="og:description" content="Écluse copie vos cartes sur votre disque et votre backup, relit chaque rush et vous dit quand vous pouvez formater. Pour Mac, début 2027.">
 <meta property="og:image" content="https://www.ecluseapp.com/og-fr.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:url" content="https://www.ecluseapp.com/"><meta property="og:type" content="website"><meta property="og:locale" content="fr_FR"><meta name="twitter:card" content="summary_large_image">
-<title>Écluse</title><link rel="alternate" hreflang="fr" href="https://www.ecluseapp.com/"><link rel="alternate" hreflang="en" href="https://www.ecluseapp.com/en/"><script>if(!/[?&]lang=fr/.test(location.search)&&!(navigator.languages||[navigator.language]).some(function(l){return /^fr/i.test(l)}))location.replace('/en/'+location.hash);</script>
-<meta name="description" content="Écluse copie, sauvegarde et éjecte vos cartes automatiquement. Pour Mac.">
-<style>
-  :root { --bg:#0a0e15; --text:#eff3fa; --muted:#919db2; --rule:#27344b; --green:#3ee07a; --blue:#3d97ff; }
-  * { box-sizing:border-box; margin:0; padding:0; }
-  body { background:var(--bg); color:var(--text); font:18px/1.5 "Helvetica Neue", Helvetica, Arial, sans-serif; -webkit-font-smoothing:antialiased; }
-  .mono { font-family:"SF Mono", Menlo, monospace; }
-  a { color:inherit; }
-  .wrap { max-width:1200px; margin:0 auto; padding:0 40px; }
-
-  header { display:flex; justify-content:space-between; align-items:baseline; padding:30px 0; border-bottom:1px solid var(--rule); font-size:15px; }
-  header .logo { height:34px; width:auto; display:block; }
-  header { align-items:center; }
-  header span { color:var(--muted); }
-
-  .hero { display:grid; grid-template-columns:.8fr 1.2fr; gap:20px; align-items:center; padding:70px 0 90px; border-bottom:1px solid var(--rule); }
-  h1 { font-size:112px; line-height:.92; letter-spacing:-.055em; font-weight:700; }
-  .lead { margin-top:40px; max-width:520px; font-size:21px; color:#c3cddd; }
-  .signup { position:relative; margin-top:44px; display:flex; max-width:500px; border-bottom:2px solid var(--text); }
-  .signup input { flex:1; min-width:0; background:none; border:0; padding:14px 0; color:var(--text); font:inherit; font-size:19px; outline:none; }
-  .signup input::placeholder { color:#5d6a80; }
-  .signup button { background:none; border:0; color:var(--text); font:inherit; font-size:19px; font-weight:700; cursor:pointer; padding:14px 0 14px 20px; }
-  .note { margin-top:12px; font-size:14px; color:var(--muted); }
-  .illu svg { width:115%; margin-right:-8%; height:auto; display:block; }
-  .menu { align-self:start; width:100%; max-width:400px; justify-self:end; height:560px; overflow:hidden; border-radius:12px; border:1px solid #303c52; }
-  .menu img { width:100%; display:block; }
-
-  .log { padding:90px 0; border-bottom:1px solid var(--rule); display:grid; grid-template-columns:.8fr 1.2fr; gap:60px; }
-  h2 { font-size:48px; line-height:1; letter-spacing:-.04em; font-weight:700; }
-  .log p { margin-top:22px; color:#c3cddd; max-width:400px; }
-  .shot { justify-self:end; width:100%; max-width:460px; border-radius:14px; overflow:hidden; border:1px solid #303c52; }
-  .shot img { width:100%; display:block; }
-  .files { font-size:15px; }
-  .files div { display:grid; grid-template-columns:1fr 90px 250px; padding:13px 0; border-bottom:1px solid var(--rule); }
-  .files div:first-child { color:var(--muted); font-size:12px; text-transform:uppercase; letter-spacing:.08em; padding-top:0; }
-  .files .ok { color:var(--green); }
-  .files .run { color:var(--blue); }
-  .files .size { color:var(--muted); }
-
-  .steps { display:grid; grid-template-columns:repeat(3,1fr); border-bottom:1px solid var(--rule); }
-  .step { padding:56px 40px 64px 0; }
-  .step + .step { padding-left:40px; border-left:1px solid var(--rule); }
-  .step .n { font-size:14px; color:var(--muted); }
-  .step h3 { font-size:30px; letter-spacing:-.03em; line-height:1.1; margin:16px 0 12px; }
-  .step p { color:#a3aec2; font-size:17px; }
-  .step h3 .g { color:var(--green); }
-
-  .price { padding:110px 0 120px; display:grid; grid-template-columns:1fr 1fr; gap:60px; border-bottom:1px solid var(--rule); }
-  .price h2 { font-size:76px; line-height:.95; letter-spacing:-.05em; }
-  .price p { margin-top:26px; color:#c3cddd; max-width:440px; }
-  .rows div { display:flex; justify-content:space-between; align-items:baseline; padding:22px 0; border-bottom:1px solid var(--rule); }
-  .rows div:first-child { border-top:1px solid var(--rule); }
-  .rows strong { font-size:40px; letter-spacing:-.03em; }
-  .rows s { color:var(--muted); margin-right:14px; font-size:17px; }
-  .rows span { color:var(--muted); font-size:17px; }
-
-  .flow { padding:90px 0 80px; border-bottom:1px solid var(--rule); }
-  .chain { display:grid; grid-template-columns:repeat(4,1fr); margin-top:50px; }
-  .chain > div { padding:0 30px 0 0; }
-  .chain > div + div { padding-left:30px; border-left:1px solid var(--rule); }
-  .chain .n, .values .n { font-size:14px; color:var(--muted); }
-  .chain h3 { font-size:28px; letter-spacing:-.03em; line-height:1.1; margin:16px 0 12px; }
-  .chain p { color:#a3aec2; font-size:16px; }
-  .g { color:var(--green); }
-  .values { display:grid; grid-template-columns:repeat(3,1fr); border-bottom:1px solid var(--rule); }
-  .values > div { padding:56px 40px 64px 0; }
-  .values > div + div { padding-left:40px; border-left:1px solid var(--rule); }
-  .values h3 { font-size:30px; letter-spacing:-.03em; line-height:1.1; margin-bottom:12px; }
-  .values p { color:#a3aec2; font-size:17px; }
-  .compat { padding:90px 0; border-bottom:1px solid var(--rule); }
-  .brands { margin-top:40px; }
-  .brands div { display:grid; grid-template-columns:220px 1fr; padding:16px 0; border-bottom:1px solid var(--rule); }
-  .brands div:first-child { border-top:1px solid var(--rule); }
-  .brands b { font-size:20px; }
-  .brands span { color:#a3aec2; }
-  .more { display:inline-block; margin-top:28px; font-weight:700; text-decoration:none; border-bottom:2px solid var(--text); padding-bottom:4px; }
-
-  footer { display:flex; justify-content:space-between; padding:30px 0 50px; font-size:14px; color:var(--muted); }
-  footer nav a { margin-left:22px; text-decoration:none; }
-
-  @media (max-width: 760px) {
-    body { font-size:16px; }
-    .wrap { padding:0 22px; }
-    .hero { grid-template-columns:1fr; gap:50px; padding:56px 0 70px; }
-    h1 { font-size:68px; }
-    .lead { font-size:18px; margin-top:28px; }
-    .menu { justify-self:start; height:440px; max-width:none; }
-    .log, .price { grid-template-columns:1fr; gap:36px; padding:70px 0; }
-    h2 { font-size:38px; }
-    .files div { grid-template-columns:1fr 70px; }
-    .files div span:last-child { grid-column:1 / -1; font-size:13px; }
-    .steps { grid-template-columns:1fr; }
-    .step, .step + .step { padding:40px 0; border-left:0; }
-    .step + .step { border-top:1px solid var(--rule); }
-    .price h2 { font-size:50px; }
-    .rows strong { font-size:32px; }
-    .shot { justify-self:start; max-width:none; }
-    .chain, .values { grid-template-columns:1fr; }
-    .chain > div, .chain > div + div { padding:30px 0; border-left:0; }
-    .chain > div + div { border-top:1px solid var(--rule); }
-    .values > div, .values > div + div { padding:40px 0; border-left:0; }
-    .values > div + div { border-top:1px solid var(--rule); }
-    .flow, .compat { padding:70px 0; }
-    .brands div { grid-template-columns:1fr; gap:4px; }
-    .illu svg { width:130%; margin:0 -12% 0 -18%; }
-    footer { flex-direction:column; gap:10px; }
-    footer nav a { margin:0 18px 0 0; }
-  }
-  header nav a { margin-left:28px; text-decoration:none; color:var(--muted); }
-  header nav a:hover { color:var(--text); }
-  header nav a.lang { padding-left:28px; border-left:1px solid var(--rule); font-size:13px; letter-spacing:.06em; }
-  .kicker { font-size:15px; color:var(--muted); margin-bottom:22px; }
-  h1 { font-size:76px; }
-  .hero { grid-template-columns:.95fr 1.05fr; }
-  .illu svg { width:130%; margin:0 -12% 0 -18%; }
-  .compat .sub { margin-top:16px; color:#a3aec2; }
-  .offer { margin-top:22px; color:#c3cddd; font-size:17px; }
-  .stage { position:relative; height:520px; perspective:1600px; }
-  .stage::before { content:""; position:absolute; inset:5% 0 0 0; background:radial-gradient(closest-side, rgba(61,151,255,.08), transparent); filter:blur(10px); }
-  .tile { position:absolute; width:300px; transform-style:preserve-3d; animation:float 6s ease-in-out infinite; font-family:-apple-system,"SF Pro Text","Helvetica Neue",Helvetica,Arial,sans-serif; }
-  .tile > i { position:absolute; inset:0; border-radius:16px; background:var(--side); transform:translateZ(calc(var(--z) * -1.2px)); }
-  .tile > i:last-of-type { box-shadow:0 0 34px -4px var(--glow), 0 50px 70px -20px rgba(0,0,0,.9); }
-  .face { position:relative; border-radius:16px; background:#161d28; border:2px solid var(--edge); padding:16px 18px 14px; color:#eff3fa; }
-  .copy { --edge:var(--blue); --side:#14315a; --glow:rgba(61,151,255,.28); }
-  .ok { --edge:var(--green); --side:#0f3a24; --glow:rgba(62,224,122,.22); }
-  .hd { display:flex; align-items:center; gap:9px; }
-  .hd b { font-size:19px; }
-  .hd .sd { width:13px; fill:currentColor; }
-  .chev { margin-left:auto; color:#8091ac; font-size:14px; }
-  .md { margin-top:3px; font-size:13.5px; color:#919db2; white-space:nowrap; }
-  .bar { position:relative; margin-top:12px; height:6px; border-radius:3px; background:#26324a; }
-  .bar b { position:absolute; left:0; top:0; bottom:0; border-radius:3px; }
-  .bar em { position:absolute; left:84%; top:0; bottom:0; width:2px; background:#8091ac; }
-  .cnt { display:flex; gap:22px; margin-top:16px; font-weight:700; font-size:15px; }
-  .cnt span { display:flex; align-items:center; gap:6px; }
-  .cnt svg { width:18px; height:14px; fill:none; stroke:#919db2; stroke-width:1.5; }
-  .face hr { border:0; border-top:1px solid #26324a; margin:14px 0 10px; }
-  .row { display:flex; justify-content:space-between; align-items:center; margin-top:8px; font-size:13.5px; color:#c3cddd; }
-  .row .w { color:#eff3fa; font-weight:500; font-size:14.5px; }
-  .row.big { margin-top:18px; }
-  .row.big .w { font-size:16px; }
-  .ej { width:28px; height:28px; fill:none; stroke-width:2.5; }
-  .stop { margin:12px auto 0; width:30px; height:26px; border-radius:7px; background:#26324a; display:grid; place-items:center; }
-  .stop i { width:10px; height:10px; border-radius:2px; background:#eff3fa; }
-  .face.dim .hd, .face.dim .md { color:#4a5466; }
-  .okline { margin-top:26px; display:flex; align-items:center; gap:8px; color:var(--green); font-size:16px; font-weight:500; }
-  .t1 { left:2%;  top:0;     z-index:1; --r:rotateX(24deg) rotateY(-26deg) rotateZ(6deg); transform:var(--r); }
-  .t2 { left:42%; top:150px; z-index:2; --r:rotateX(24deg) rotateY(-26deg) rotateZ(6deg) translateZ(20px); transform:var(--r); animation-delay:-2s; }
-  .t3 { left:12%; top:300px; z-index:3; --r:rotateX(24deg) rotateY(-26deg) rotateZ(6deg) translateZ(40px); transform:var(--r); animation-delay:-4s; }
-  @keyframes float { 0%,100% { transform:var(--r) translateY(0); } 50% { transform:var(--r) translateY(-14px); } }
-  .faq { padding:90px 0; border-bottom:1px solid var(--rule); }
-  .qs { margin-top:40px; }
-  .qs details { border-bottom:1px solid var(--rule); }
-  .qs details:first-child { border-top:1px solid var(--rule); }
-  .qs summary { list-style:none; cursor:pointer; padding:20px 40px 20px 0; font-size:19px; font-weight:700; position:relative; }
-  .qs summary::-webkit-details-marker { display:none; }
-  .qs summary::after { content:"+"; position:absolute; right:4px; top:16px; font-weight:400; font-size:26px; color:var(--muted); }
-  .qs details[open] summary::after { content:"–"; }
-  .qs p { padding:0 40px 22px 0; color:#a3aec2; font-size:17px; }
-  @media (max-width:760px) {
-    header nav a { margin-left:16px; font-size:14px; }
-    h1 { font-size:54px; }
-    .hero { grid-template-columns:1fr; }
-    .stage { height:420px; }
-    .faq { padding:70px 0; }
-  }
-  @media (max-width:760px) {
-    html, body { overflow-x:hidden; }
-    h1 { font-size:46px; }
-    .illu svg { width:112%; margin:0 -6%; }
-    .stage { height:380px; transform:scale(.7); transform-origin:left top; width:142%; }
-    .rows strong { font-size:28px; }
-    .qs summary { font-size:17px; }
-  }
-  /* ---- DA bleue ---- */
-  body { background:
-      radial-gradient(70% 40% at 0% 0%, #1d32534d, transparent 70%),
-      radial-gradient(60% 40% at 100% 30%, #2584e414, transparent 70%),
-      linear-gradient(180deg, #111724 0%, #0a0e15 900px) #0a0e15;
-    font-family:-apple-system,"SF Pro Display","Helvetica Neue",Helvetica,Arial,sans-serif; }
-  h1, h2, .step h3, .chain h3, .values h3 { background:linear-gradient(90deg,#fff,#d4e5ff); -webkit-background-clip:text; background-clip:text; color:transparent; padding-bottom:.14em; margin-bottom:-.14em; }
-  .chain h3 .g, .step h3 .g { background:none; -webkit-text-fill-color:#3ee07a; }
-  header { border-bottom:0; } section { border-image:linear-gradient(90deg,transparent,#27344b 15%,#27344b 85%,transparent) 1; }
-  .chain .n, .values .n, .files div:first-child, .compat .sub { text-transform:uppercase; letter-spacing:.09em; font-size:12px; font-weight:600; color:#8091ac; }
-  .chain > div, .values > div { border-radius:12px; }
-  .chain { gap:14px; } .chain > div, .chain > div + div { padding:22px 22px 24px; border:1px solid transparent;
-    background:linear-gradient(180deg,#161d28,#131924) padding-box, linear-gradient(155deg,#ffffff2a 0%,#ffffff00 42%,#00000000 58%,#0000002a 100%) border-box, linear-gradient(#303c52,#303c52) border-box;
-    box-shadow:0 6px 18px -10px #000; }
-  .values > div + div { border-left:1px solid #27344b; }
-  .brands div { border-color:#27344b; } .brands b { color:#eff3fa; }
-  .rows div { padding:26px 24px 22px; margin-bottom:12px; border:1px solid #303c52 !important; border-radius:12px; background:linear-gradient(180deg,#161d28,#131924); }
-  .rows div:last-child { border-color:#3d97ff !important; box-shadow:0 0 0 3px #3d97ff26, 0 8px 22px -10px #3d97ffaa; }
-  
-  .rows div { position:relative; } .rows .badge { position:absolute; top:8px; right:12px; font-style:normal; font-size:11px; font-weight:700; padding:2px 8px; border-radius:20px; background:#3d97ff; color:#fff; }
-  .signup { border:1px solid #303c52; border-radius:12px; background:#131924; padding:4px 4px 4px 16px; }
-  .signup button { background:#3d97ff; color:#fff; border-radius:9px; padding:10px 18px; font-size:16px; }
-  .signup button:hover { background:#5aa8ff; }
-  .qs details { border-color:#27344b; } .qs summary::after { color:#8091ac; }
-  .more { border-color:#3d97ff; }
-  @media (prefers-reduced-motion: reduce) { .tile { animation:none; } }
-
-  /* ---- Lumière au survol (de B) ---- */
-  .lit { position:relative; overflow:hidden; }
-  .lit::after { content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none; opacity:0; transition:opacity .3s;
-    background:radial-gradient(280px circle at var(--mx,50%) var(--my,50%), #3d97ff22, transparent 60%); }
-  .lit::before { content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none; opacity:0; transition:opacity .3s; padding:1px;
-    background:radial-gradient(180px circle at var(--mx,50%) var(--my,50%), #9fd0ffaa, transparent 70%);
-    -webkit-mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0); mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0); }
-  .lit:hover::after, .lit:hover::before { opacity:1; }
-  .chain > div { transition:transform .25s ease; } .chain > div:hover { transform:translateY(-3px); }
-  .face.lit { overflow:visible; }
-  @media (prefers-reduced-motion: reduce) { .chain > div:hover { transform:none; } }
-</style>
+<link rel="stylesheet" href="/accueil.css">
+<script src="/scenes.js" defer></script>
+<script src="/smooth.js" defer></script>
 </head>
 <body>
-<div class="wrap">
-  <header><img class="logo" src="logo.png" alt="Écluse"><nav><a href="#fonctionnement">Fonctionnement</a><a href="#tarifs">Tarifs</a><a href="#faq">FAQ</a><a class="lang" href="/en/" hreflang="en" lang="en">EN</a></nav></header>
+<a class="saut" href="#contenu">Aller au contenu</a>
+<header class="entete">
+  <div class="large">
+    <a class="logo" href="/"><img src="/logo.png" alt="" width="24" height="30">Écluse</a>
+    <nav aria-label="Navigation"><a href="#film">Film</a><a href="#fonctionnement">Fonctionnement</a><a href="#tarifs">Tarif</a><a href="#faq">FAQ</a><a class="langue" href="/en/" lang="en" hreflang="en" aria-label="English version">EN</a></nav>
+    <a class="bouton" href="#prevenir">Prévenez-moi</a>
+  </div>
+</header>
 
-  <section class="hero">
-    <div>
-      <h1>Branchez.<br>Écluse s'occupe<br>de tout.</h1>
-      <p class="lead">Écluse copie, backup et éjecte vos cartes automatiquement. Repartez shooter rapidement, l'esprit tranquille.</p>
-    </div>
-    <div class="illu" role="img" aria-label="Une carte SD reliée à sa tuile Écluse, parmi d'autres tuiles éteintes, toutes reliées à un disque"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-500 -20 940 560" fill="none" font-family="Helvetica Neue, Helvetica, Arial">
-<defs><filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="9"/></filter>
-<filter id="sh" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="10"/></filter>
-<clipPath id="ssdclip"><rect x="250" y="370" width="160" height="104" rx="26"/></clipPath><linearGradient id="alu" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e5e5ea"/><stop offset=".5" stop-color="#bcbcc2"/><stop offset="1" stop-color="#d8d8dd"/></linearGradient>
-<radialGradient id="halo" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#3d97ff" stop-opacity=".07"/><stop offset="1" stop-color="#3d97ff" stop-opacity="0"/></radialGradient></defs>
-<ellipse cx="-74" cy="108" rx="230" ry="150" fill="url(#halo)"/>
-<path d="M19.1 54.0 C -145.1 148.8, 84.4 281.2, -79.7 376.0" stroke="#26324a" stroke-width="3" stroke-linecap="round"/>
-<path d="M150.7 130.0 C -13.4 224.8, 84.4 281.2, -79.7 376.0" stroke="#26324a" stroke-width="3" stroke-linecap="round"/>
-<path d="M282.3 206.0 C 118.2 300.8, 84.4 281.2, -79.7 376.0" stroke="#26324a" stroke-width="3" stroke-linecap="round"/>
-<path d="M-74.5 108.0 C -191.8 175.8, 37.7 308.2, -79.7 376.0" stroke="#3d97ff" stroke-width="8" opacity=".3" filter="url(#glow)"/>
-<path d="M-74.5 108.0 C -191.8 175.8, 37.7 308.2, -79.7 376.0" stroke="#3d97ff" stroke-width="4" stroke-linecap="round"/>
-<path d="M57.2 184.0 C -60.2 251.8, 37.7 308.2, -79.7 376.0" stroke="#26324a" stroke-width="3" stroke-linecap="round"/>
-<path d="M188.8 260.0 C 71.4 327.8, 37.7 308.2, -79.7 376.0" stroke="#26324a" stroke-width="3" stroke-linecap="round"/>
-<path d="M-391.4 147.0 C -345.5 120.5, -182.7 45.5, -74.5 108.0" stroke="#3d97ff" stroke-width="8" opacity=".3" filter="url(#glow)"/>
-<path d="M-391.4 147.0 C -345.5 120.5, -182.7 45.5, -74.5 108.0" stroke="#3d97ff" stroke-width="4" stroke-linecap="round"/>
-<path d="M-391.4 107.0 L-391.4 147.0" stroke="#3d97ff" stroke-width="3" stroke-dasharray="3 6" opacity=".7"/>
-<g transform="matrix(0.8660 0.5 -0.8660 0.5 0 0) translate(6 10)" fill="#000" opacity=".55" filter="url(#sh)"><rect x="0" y="0" width="130" height="86" rx="14"/></g>
-<g transform="matrix(0.8660 0.5 -0.8660 0.5 0 -0.0)" fill="#0d121b"><rect x="0" y="0" width="130" height="86" rx="14"/></g>
-<g transform="matrix(0.8660 0.5 -0.8660 0.5 0 -0.5)" fill="#0d121b"><rect x="0" y="0" width="130" height="86" rx="14"/></g>
-<g transform="matrix(0.8660 0.5 -0.8660 0.5 0 -1.0)" fill="#0d121b"><rect x="0" y="0" width="130" height="86" rx="14"/></g>
-<g transform="matrix(0.8660 0.5 -0.8660 0.5 0 -1.5)" fill="#0d121b"><rect x="0" y="0" width="130" height="86" rx="14"/></g>
-<g transform="matrix(0.8660 0.5 -0.8660 0.5 0 -2.0)" fill="#0d121b"><rect x="0" y="0" width="130" height="86" rx="14"/></g>
-<g transform="matrix(0.8660 0.5 -0.8660 0.5 0 -2.5)" fill="#0d121b"><rect x="0" y="0" width="130" height="86" rx="14"/></g>
-<g transform="matrix(0.8660 0.5 -0.8660 0.5 0 -3.0)" fill="#0d121b"><rect x="0" y="0" width="130" height="86" rx="14"/></g>
-<g transform="matrix(0.8660 0.5 -0.8660 0.5 0 -3.5)" fill="#0d121b"><rect x="0" y="0" width="130" height="86" rx="14"/></g>
-<g transform="matrix(0.8660 0.5 -0.8660 0.5 0 -4.0)" fill="#0d121b"><rect x="0" y="0" width="130" height="86" rx="14"/></g>
-<g transform="matrix(0.8660 0.5 -0.8660 0.5 0 -4.5)" fill="#0d121b"><rect x="0" y="0" width="130" height="86" rx="14"/></g>
-<g transform="matrix(0.8660 0.5 -0.8660 0.5 0 -5.0)" fill="#0d121b"><rect x="0" y="0" width="130" height="86" rx="14"/></g>
-<g transform="matrix(0.8660 0.5 -0.8660 0.5 0 -5.5)" fill="#0d121b"><rect x="0" y="0" width="130" height="86" rx="14"/></g>
-<g transform="matrix(0.8660 0.5 -0.8660 0.5 0 -6.0)" fill="#0d121b"><rect x="0" y="0" width="130" height="86" rx="14"/></g>
-<g transform="matrix(0.8660 0.5 -0.8660 0.5 0 -6.5)" fill="#0d121b"><rect x="0" y="0" width="130" height="86" rx="14"/></g>
-<g transform="matrix(0.8660 0.5 -0.8660 0.5 0 -7.0)" fill="#0d121b"><rect x="0" y="0" width="130" height="86" rx="14"/></g>
-<g transform="matrix(0.8660 0.5 -0.8660 0.5 0 -7.5)" fill="#0d121b"><rect x="0" y="0" width="130" height="86" rx="14"/></g>
-<g transform="matrix(0.8660 0.5 -0.8660 0.5 0 -8.0)" fill="#0d121b"><rect x="0" y="0" width="130" height="86" rx="14"/></g>
-<g transform="matrix(0.8660 0.5 -0.8660 0.5 0 -8.5)" fill="#0d121b"><rect x="0" y="0" width="130" height="86" rx="14"/></g>
-<g transform="matrix(0.8660 0.5 -0.8660 0.5 0 -9.0)" fill="#0d121b"><rect x="0" y="0" width="130" height="86" rx="14"/></g>
-<g transform="matrix(0.8660 0.5 -0.8660 0.5 0 -9)" fill="#131924"><rect x="0" y="0" width="130" height="86" rx="14"/></g>
-<g transform="matrix(0.8660 0.5 -0.8660 0.5 0 -9)"><text x="14" y="28" font-size="17" font-weight="700" fill="#4a5466">ZVE1</text><text x="14" y="45" font-size="11" fill="#404a5c">Sony ZV-E1</text></g>
-<g transform="matrix(0.8660 0.5 -0.8660 0.5 0 0) translate(6 10)" fill="#000" opacity=".55" filter="url(#sh)"><rect x="0" y="108" width="130" height="86" rx="14"/></g>
-<g transform="matrix(0.8660 0.5 -0.8660 0.5 0 -0.0)" fill="#14315a"><rect x="0" y="108" width="130" height="86" rx="14"/></g>
-<g transform="matrix(0.8660 0.5 -0.8660 0.5 0 -0.5)" fill="#14315a"><rect x="0" y="108" width="130" height="86" rx="14"/></g>
-<g transform="matrix(0.8660 0.5 -0.8660 0.5 0 -1.0)" fill="#14315a"><rect x="0" y="108" width="130" height="86" rx="14"/></g>
-<g transform="matrix(0.8660 0.5 -0.8660 0.5 0 -1.5)" fill="#14315a"><rect x="0" y="108" width="130" height="86" rx="14"/></g>
-<g transform="matrix(0.8660 0.5 -0.8660 0.5 0 -2.0)" fill="#14315a"><rect x="0" y="108" width="130" height="86" rx="14"/></g>
-<g transform="matrix(0.8660 0.5 -0.8660 0.5 0 -2.5)" fill="#14315a"><rect x="0" y="108" width="130" height="86" rx="14"/></g>
-<g transform="matrix(0.8660 0.5 -0.8660 0.5 0 -3.0)" fill="#14315a"><rect x="0" y="108" width="130" height="86" rx="14"/></g>
-<g transform="matrix(0.8660 0.5 -0.8660 0.5 0 -3.5)" fill="#14315a"><rect x="0" y="108" width="130" height="86" rx="14"/></g>
-<g transform="matrix(0.8660 0.5 -0.8660 0.5 0 -4.0)" fill="#14315a"><rect x="0" y="108" width="130" height="86" rx="14"/></g>
-<g transform="matrix(0.8660 0.5 -0.8660 0.5 0 -4.5)" fill="#14315a"><rect x="0" y="108" width="130" height="86" rx="14"/></g>
-<g transform="matrix(0.8660 0.5 -0.8660 0.5 0 -5.0)" fill="#14315a"><rect x="0" y="108" width="130" height="86" rx="14"/></g>
-<g transform="matrix(0.8660 0.5 -0.8660 0.5 0 -5.5)" fill="#14315a"><rect x="0" y="108" width="130" height="86" rx="14"/></g>
-<g transform="matrix(0.8660 0.5 -0.8660 0.5 0 -6.0)" fill="#14315a"><rect x="0" y="108" width="130" height="86" rx="14"/></g>
-<g transform="matrix(0.8660 0.5 -0.8660 0.5 0 -6.5)" fill="#14315a"><rect x="0" y="108" width="130" height="86" rx="14"/></g>
-<g transform="matrix(0.8660 0.5 -0.8660 0.5 0 -7.0)" fill="#14315a"><rect x="0" y="108" width="130" height="86" rx="14"/></g>
-<g transform="matrix(0.8660 0.5 -0.8660 0.5 0 -7.5)" fill="#14315a"><rect x="0" y="108" width="130" height="86" rx="14"/></g>
-<g transform="matrix(0.8660 0.5 -0.8660 0.5 0 -8.0)" fill="#14315a"><rect x="0" y="108" width="130" height="86" rx="14"/></g>
-<g transform="matrix(0.8660 0.5 -0.8660 0.5 0 -8.5)" fill="#14315a"><rect x="0" y="108" width="130" height="86" rx="14"/></g>
-<g transform="matrix(0.8660 0.5 -0.8660 0.5 0 -9.0)" fill="#14315a"><rect x="0" y="108" width="130" height="86" rx="14"/></g>
-<g transform="matrix(0.8660 0.5 -0.8660 0.5 0 -9)" fill="none" stroke="#3d97ff" stroke-width="8" opacity=".4" filter="url(#glow)"><rect x="0" y="108" width="130" height="86" rx="14"/></g>
-<g transform="matrix(0.8660 0.5 -0.8660 0.5 0 -9)" fill="#161d28" stroke="#3d97ff" stroke-width="3"><rect x="0" y="108" width="130" height="86" rx="14"/></g>
-<g transform="matrix(0.8660 0.5 -0.8660 0.5 0 -9)"><text x="14" y="136" font-size="17" font-weight="700" fill="#eff3fa">CAM B</text><text x="14" y="153" font-size="11" fill="#919db2">Sony A7 III</text><rect x="14" y="166" width="102" height="6" rx="3" fill="#26324a"/><rect x="14" y="166" width="63" height="6" rx="3" fill="#3d97ff"/><text x="14" y="186" font-size="10" fill="#c3cddd">Copie</text><text x="116" y="186" font-size="10" fill="#c3cddd" text-anchor="end">62 %</text></g>
-<g transform="matrix(0.8660 0.5 -0.8660 0.5 0 0) translate(6 10)" fill="#000" opacity=".55" filter="url(#sh)"><rect x="152" y="0" width="130" height="86" rx="14"/></g>
-<g transform="matrix(0.8660 0.5 -0.8660 0.5 0 -0.0)" fill="#0d121b"><rect x="152" y="0" width="130" height="86" rx="14"/></g>
-<g transform="matrix(0.8660 0.5 -0.8660 0.5 0 -0.5)" fill="#0d121b"><rect x="152" y="0" width="130" height="86" rx="14"/></g>
-<g transform="matrix(0.8660 0.5 -0.8660 0.5 0 -1.0)" fill="#0d121b"><rect x="152" y="0" width="130" height="86" rx="14"/></g>
-<g transform="matrix(0.8660 0.5 -0.8660 0.5 0 -1.5)" fill="#0d121b"><rect x="152" y="0" width="130" height="86" rx="14"/></g>
-<g transform="matrix(0.8660 0.5 -0.8660 0.5 0 -2.0)" fill="#0d121b"><rect x="152" y="0" width="130" height="86" rx="14"/></g>
-<g transform="matrix(0.8660 0.5 -0.8660 0.5 0 -2.5)" fill="#0d121b"><rect x="152" y="0" width="130" height="86" rx="14"/></g>
-<g transform="matrix(0.8660 0.5 -0.8660 0.5 0 -3.0)" fill="#0d121b"><rect x="152" y="0" width="130" height="86" rx="14"/></g>
-<g transform="matrix(0.8660 0.5 -0.8660 0.5 0 -3.5)" fill="#0d121b"><rect x="152" y="0" width="130" height="86" rx="14"/></g>
-<g transform="matrix(0.8660 0.5 -0.8660 0.5 0 -4.0)" fill="#0d121b"><rect x="152" y="0" width="130" height="86" rx="14"/></g>
-<g transform="matrix(0.8660 0.5 -0.8660 0.5 0 -4.5)" fill="#0d121b"><rect x="152" y="0" width="130" height="86" rx="14"/></g>
-<g transform="matrix(0.8660 0.5 -0.8660 0.5 0 -5.0)" fill="#0d121b"><rect x="152" y="0" width="130" height="86" rx="14"/></g>
-<g transform="matrix(0.8660 0.5 -0.8660 0.5 0 -5.5)" fill="#0d121b"><rect x="152" y="0" width="130" height="86" rx="14"/></g>
-<g transform="matrix(0.8660 0.5 -0.8660 0.5 0 -6.0)" fill="#0d121b"><rect x="152" y="0" width="130" height="86" rx="14"/></g>
-<g transform="matrix(0.8660 0.5 -0.8660 0.5 0 -6.5)" fill="#0d121b"><rect x="152" y="0" width="130" height="86" rx="14"/></g>
-<g transform="matrix(0.8660 0.5 -0.8660 0.5 0 -7.0)" fill="#0d121b"><rect x="152" y="0" width="130" height="86" rx="14"/></g>
-<g transform="matrix(0.8660 0.5 -0.8660 0.5 0 -7.5)" fill="#0d121b"><rect x="152" y="0" width="130" height="86" rx="14"/></g>
-<g transform="matrix(0.8660 0.5 -0.8660 0.5 0 -8.0)" fill="#0d121b"><rect x="152" y="0" width="130" height="86" rx="14"/></g>
-<g transform="matrix(0.8660 0.5 -0.8660 0.5 0 -8.5)" fill="#0d121b"><rect x="152" y="0" width="130" height="86" rx="14"/></g>
-<g transform="matrix(0.8660 0.5 -0.8660 0.5 0 -9.0)" fill="#0d121b"><rect x="152" y="0" width="130" height="86" rx="14"/></g>
-<g transform="matrix(0.8660 0.5 -0.8660 0.5 0 -9)" fill="#131924"><rect x="152" y="0" width="130" height="86" rx="14"/></g>
-<g transform="matrix(0.8660 0.5 -0.8660 0.5 0 -9)"><text x="166" y="28" font-size="17" font-weight="700" fill="#4a5466">AIR3</text><text x="166" y="45" font-size="11" fill="#404a5c">DJI Air 3</text></g>
-<g transform="matrix(0.8660 0.5 -0.8660 0.5 0 0) translate(6 10)" fill="#000" opacity=".55" filter="url(#sh)"><path d="M-92 330 h50 a6 6 0 0 1 6 6 v74 a6 6 0 0 1 -6 6 h-62 a6 6 0 0 1 -6 -6 v-62 z"/></g>
-<g transform="matrix(0.8660 0.5 -0.8660 0.5 0 -40.0)" fill="#b9b9be"><path d="M-92 330 h50 a6 6 0 0 1 6 6 v74 a6 6 0 0 1 -6 6 h-62 a6 6 0 0 1 -6 -6 v-62 z"/></g>
-<g transform="matrix(0.8660 0.5 -0.8660 0.5 0 -40.5)" fill="#b9b9be"><path d="M-92 330 h50 a6 6 0 0 1 6 6 v74 a6 6 0 0 1 -6 6 h-62 a6 6 0 0 1 -6 -6 v-62 z"/></g>
-<g transform="matrix(0.8660 0.5 -0.8660 0.5 0 -41.0)" fill="#b9b9be"><path d="M-92 330 h50 a6 6 0 0 1 6 6 v74 a6 6 0 0 1 -6 6 h-62 a6 6 0 0 1 -6 -6 v-62 z"/></g>
-<g transform="matrix(0.8660 0.5 -0.8660 0.5 0 -41.5)" fill="#b9b9be"><path d="M-92 330 h50 a6 6 0 0 1 6 6 v74 a6 6 0 0 1 -6 6 h-62 a6 6 0 0 1 -6 -6 v-62 z"/></g>
-<g transform="matrix(0.8660 0.5 -0.8660 0.5 0 -42.0)" fill="#b9b9be"><path d="M-92 330 h50 a6 6 0 0 1 6 6 v74 a6 6 0 0 1 -6 6 h-62 a6 6 0 0 1 -6 -6 v-62 z"/></g>
-<g transform="matrix(0.8660 0.5 -0.8660 0.5 0 -42.5)" fill="#b9b9be"><path d="M-92 330 h50 a6 6 0 0 1 6 6 v74 a6 6 0 0 1 -6 6 h-62 a6 6 0 0 1 -6 -6 v-62 z"/></g>
-<g transform="matrix(0.8660 0.5 -0.8660 0.5 0 -43.0)" fill="#b9b9be"><path d="M-92 330 h50 a6 6 0 0 1 6 6 v74 a6 6 0 0 1 -6 6 h-62 a6 6 0 0 1 -6 -6 v-62 z"/></g>
-<g transform="matrix(0.8660 0.5 -0.8660 0.5 0 -43)" fill="#f4f4f6"><path d="M-92 330 h50 a6 6 0 0 1 6 6 v74 a6 6 0 0 1 -6 6 h-62 a6 6 0 0 1 -6 -6 v-62 z"/></g>
-<g transform="matrix(0.8660 0.5 -0.8660 0.5 0 -43)"><g fill="#c7c7cc"><rect x="-86" y="335" width="6" height="15" rx="1.5"/><rect x="-75" y="335" width="6" height="15" rx="1.5"/><rect x="-64" y="335" width="6" height="15" rx="1.5"/><rect x="-53" y="335" width="6" height="15" rx="1.5"/></g><rect x="-104" y="370" width="62" height="40" rx="4" fill="#3d97ff"/><rect x="-97" y="380" width="30" height="5" rx="2.5" fill="#fff" opacity=".9"/><rect x="-97" y="391" width="20" height="5" rx="2.5" fill="#fff" opacity=".55"/></g>
-<g transform="matrix(0.8660 0.5 -0.8660 0.5 0 0) translate(6 10)" fill="#000" opacity=".55" filter="url(#sh)"><rect x="152" y="108" width="130" height="86" rx="14"/></g>
-<g transform="matrix(0.8660 0.5 -0.8660 0.5 0 -0.0)" fill="#0d121b"><rect x="152" y="108" width="130" height="86" rx="14"/></g>
-<g transform="matrix(0.8660 0.5 -0.8660 0.5 0 -0.5)" fill="#0d121b"><rect x="152" y="108" width="130" height="86" rx="14"/></g>
-<g transform="matrix(0.8660 0.5 -0.8660 0.5 0 -1.0)" fill="#0d121b"><rect x="152" y="108" width="130" height="86" rx="14"/></g>
-<g transform="matrix(0.8660 0.5 -0.8660 0.5 0 -1.5)" fill="#0d121b"><rect x="152" y="108" width="130" height="86" rx="14"/></g>
-<g transform="matrix(0.8660 0.5 -0.8660 0.5 0 -2.0)" fill="#0d121b"><rect x="152" y="108" width="130" height="86" rx="14"/></g>
-<g transform="matrix(0.8660 0.5 -0.8660 0.5 0 -2.5)" fill="#0d121b"><rect x="152" y="108" width="130" height="86" rx="14"/></g>
-<g transform="matrix(0.8660 0.5 -0.8660 0.5 0 -3.0)" fill="#0d121b"><rect x="152" y="108" width="130" height="86" rx="14"/></g>
-<g transform="matrix(0.8660 0.5 -0.8660 0.5 0 -3.5)" fill="#0d121b"><rect x="152" y="108" width="130" height="86" rx="14"/></g>
-<g transform="matrix(0.8660 0.5 -0.8660 0.5 0 -4.0)" fill="#0d121b"><rect x="152" y="108" width="130" height="86" rx="14"/></g>
-<g transform="matrix(0.8660 0.5 -0.8660 0.5 0 -4.5)" fill="#0d121b"><rect x="152" y="108" width="130" height="86" rx="14"/></g>
-<g transform="matrix(0.8660 0.5 -0.8660 0.5 0 -5.0)" fill="#0d121b"><rect x="152" y="108" width="130" height="86" rx="14"/></g>
-<g transform="matrix(0.8660 0.5 -0.8660 0.5 0 -5.5)" fill="#0d121b"><rect x="152" y="108" width="130" height="86" rx="14"/></g>
-<g transform="matrix(0.8660 0.5 -0.8660 0.5 0 -6.0)" fill="#0d121b"><rect x="152" y="108" width="130" height="86" rx="14"/></g>
-<g transform="matrix(0.8660 0.5 -0.8660 0.5 0 -6.5)" fill="#0d121b"><rect x="152" y="108" width="130" height="86" rx="14"/></g>
-<g transform="matrix(0.8660 0.5 -0.8660 0.5 0 -7.0)" fill="#0d121b"><rect x="152" y="108" width="130" height="86" rx="14"/></g>
-<g transform="matrix(0.8660 0.5 -0.8660 0.5 0 -7.5)" fill="#0d121b"><rect x="152" y="108" width="130" height="86" rx="14"/></g>
-<g transform="matrix(0.8660 0.5 -0.8660 0.5 0 -8.0)" fill="#0d121b"><rect x="152" y="108" width="130" height="86" rx="14"/></g>
-<g transform="matrix(0.8660 0.5 -0.8660 0.5 0 -8.5)" fill="#0d121b"><rect x="152" y="108" width="130" height="86" rx="14"/></g>
-<g transform="matrix(0.8660 0.5 -0.8660 0.5 0 -9.0)" fill="#0d121b"><rect x="152" y="108" width="130" height="86" rx="14"/></g>
-<g transform="matrix(0.8660 0.5 -0.8660 0.5 0 -9)" fill="#131924"><rect x="152" y="108" width="130" height="86" rx="14"/></g>
-<g transform="matrix(0.8660 0.5 -0.8660 0.5 0 -9)"><text x="166" y="136" font-size="17" font-weight="700" fill="#4a5466">ACTION</text><text x="166" y="153" font-size="11" fill="#404a5c">Osmo Action 4</text></g>
-<g transform="matrix(0.8660 0.5 -0.8660 0.5 0 0) translate(6 10)" fill="#000" opacity=".55" filter="url(#sh)"><rect x="304" y="0" width="130" height="86" rx="14"/></g>
-<g transform="matrix(0.8660 0.5 -0.8660 0.5 0 -0.0)" fill="#0d121b"><rect x="304" y="0" width="130" height="86" rx="14"/></g>
-<g transform="matrix(0.8660 0.5 -0.8660 0.5 0 -0.5)" fill="#0d121b"><rect x="304" y="0" width="130" height="86" rx="14"/></g>
-<g transform="matrix(0.8660 0.5 -0.8660 0.5 0 -1.0)" fill="#0d121b"><rect x="304" y="0" width="130" height="86" rx="14"/></g>
-<g transform="matrix(0.8660 0.5 -0.8660 0.5 0 -1.5)" fill="#0d121b"><rect x="304" y="0" width="130" height="86" rx="14"/></g>
-<g transform="matrix(0.8660 0.5 -0.8660 0.5 0 -2.0)" fill="#0d121b"><rect x="304" y="0" width="130" height="86" rx="14"/></g>
-<g transform="matrix(0.8660 0.5 -0.8660 0.5 0 -2.5)" fill="#0d121b"><rect x="304" y="0" width="130" height="86" rx="14"/></g>
-<g transform="matrix(0.8660 0.5 -0.8660 0.5 0 -3.0)" fill="#0d121b"><rect x="304" y="0" width="130" height="86" rx="14"/></g>
-<g transform="matrix(0.8660 0.5 -0.8660 0.5 0 -3.5)" fill="#0d121b"><rect x="304" y="0" width="130" height="86" rx="14"/></g>
-<g transform="matrix(0.8660 0.5 -0.8660 0.5 0 -4.0)" fill="#0d121b"><rect x="304" y="0" width="130" height="86" rx="14"/></g>
-<g transform="matrix(0.8660 0.5 -0.8660 0.5 0 -4.5)" fill="#0d121b"><rect x="304" y="0" width="130" height="86" rx="14"/></g>
-<g transform="matrix(0.8660 0.5 -0.8660 0.5 0 -5.0)" fill="#0d121b"><rect x="304" y="0" width="130" height="86" rx="14"/></g>
-<g transform="matrix(0.8660 0.5 -0.8660 0.5 0 -5.5)" fill="#0d121b"><rect x="304" y="0" width="130" height="86" rx="14"/></g>
-<g transform="matrix(0.8660 0.5 -0.8660 0.5 0 -6.0)" fill="#0d121b"><rect x="304" y="0" width="130" height="86" rx="14"/></g>
-<g transform="matrix(0.8660 0.5 -0.8660 0.5 0 -6.5)" fill="#0d121b"><rect x="304" y="0" width="130" height="86" rx="14"/></g>
-<g transform="matrix(0.8660 0.5 -0.8660 0.5 0 -7.0)" fill="#0d121b"><rect x="304" y="0" width="130" height="86" rx="14"/></g>
-<g transform="matrix(0.8660 0.5 -0.8660 0.5 0 -7.5)" fill="#0d121b"><rect x="304" y="0" width="130" height="86" rx="14"/></g>
-<g transform="matrix(0.8660 0.5 -0.8660 0.5 0 -8.0)" fill="#0d121b"><rect x="304" y="0" width="130" height="86" rx="14"/></g>
-<g transform="matrix(0.8660 0.5 -0.8660 0.5 0 -8.5)" fill="#0d121b"><rect x="304" y="0" width="130" height="86" rx="14"/></g>
-<g transform="matrix(0.8660 0.5 -0.8660 0.5 0 -9.0)" fill="#0d121b"><rect x="304" y="0" width="130" height="86" rx="14"/></g>
-<g transform="matrix(0.8660 0.5 -0.8660 0.5 0 -9)" fill="#131924"><rect x="304" y="0" width="130" height="86" rx="14"/></g>
-<g transform="matrix(0.8660 0.5 -0.8660 0.5 0 -9)"><text x="318" y="28" font-size="17" font-weight="700" fill="#4a5466">A7S III</text><text x="318" y="45" font-size="11" fill="#404a5c">Sony A7S III</text></g>
-<g transform="matrix(0.8660 0.5 -0.8660 0.5 0 0) translate(6 10)" fill="#000" opacity=".55" filter="url(#sh)"><rect x="304" y="108" width="130" height="86" rx="14"/></g>
-<g transform="matrix(0.8660 0.5 -0.8660 0.5 0 -0.0)" fill="#0d121b"><rect x="304" y="108" width="130" height="86" rx="14"/></g>
-<g transform="matrix(0.8660 0.5 -0.8660 0.5 0 -0.5)" fill="#0d121b"><rect x="304" y="108" width="130" height="86" rx="14"/></g>
-<g transform="matrix(0.8660 0.5 -0.8660 0.5 0 -1.0)" fill="#0d121b"><rect x="304" y="108" width="130" height="86" rx="14"/></g>
-<g transform="matrix(0.8660 0.5 -0.8660 0.5 0 -1.5)" fill="#0d121b"><rect x="304" y="108" width="130" height="86" rx="14"/></g>
-<g transform="matrix(0.8660 0.5 -0.8660 0.5 0 -2.0)" fill="#0d121b"><rect x="304" y="108" width="130" height="86" rx="14"/></g>
-<g transform="matrix(0.8660 0.5 -0.8660 0.5 0 -2.5)" fill="#0d121b"><rect x="304" y="108" width="130" height="86" rx="14"/></g>
-<g transform="matrix(0.8660 0.5 -0.8660 0.5 0 -3.0)" fill="#0d121b"><rect x="304" y="108" width="130" height="86" rx="14"/></g>
-<g transform="matrix(0.8660 0.5 -0.8660 0.5 0 -3.5)" fill="#0d121b"><rect x="304" y="108" width="130" height="86" rx="14"/></g>
-<g transform="matrix(0.8660 0.5 -0.8660 0.5 0 -4.0)" fill="#0d121b"><rect x="304" y="108" width="130" height="86" rx="14"/></g>
-<g transform="matrix(0.8660 0.5 -0.8660 0.5 0 -4.5)" fill="#0d121b"><rect x="304" y="108" width="130" height="86" rx="14"/></g>
-<g transform="matrix(0.8660 0.5 -0.8660 0.5 0 -5.0)" fill="#0d121b"><rect x="304" y="108" width="130" height="86" rx="14"/></g>
-<g transform="matrix(0.8660 0.5 -0.8660 0.5 0 -5.5)" fill="#0d121b"><rect x="304" y="108" width="130" height="86" rx="14"/></g>
-<g transform="matrix(0.8660 0.5 -0.8660 0.5 0 -6.0)" fill="#0d121b"><rect x="304" y="108" width="130" height="86" rx="14"/></g>
-<g transform="matrix(0.8660 0.5 -0.8660 0.5 0 -6.5)" fill="#0d121b"><rect x="304" y="108" width="130" height="86" rx="14"/></g>
-<g transform="matrix(0.8660 0.5 -0.8660 0.5 0 -7.0)" fill="#0d121b"><rect x="304" y="108" width="130" height="86" rx="14"/></g>
-<g transform="matrix(0.8660 0.5 -0.8660 0.5 0 -7.5)" fill="#0d121b"><rect x="304" y="108" width="130" height="86" rx="14"/></g>
-<g transform="matrix(0.8660 0.5 -0.8660 0.5 0 -8.0)" fill="#0d121b"><rect x="304" y="108" width="130" height="86" rx="14"/></g>
-<g transform="matrix(0.8660 0.5 -0.8660 0.5 0 -8.5)" fill="#0d121b"><rect x="304" y="108" width="130" height="86" rx="14"/></g>
-<g transform="matrix(0.8660 0.5 -0.8660 0.5 0 -9.0)" fill="#0d121b"><rect x="304" y="108" width="130" height="86" rx="14"/></g>
-<g transform="matrix(0.8660 0.5 -0.8660 0.5 0 -9)" fill="#131924"><rect x="304" y="108" width="130" height="86" rx="14"/></g>
-<g transform="matrix(0.8660 0.5 -0.8660 0.5 0 -9)"><text x="318" y="136" font-size="17" font-weight="700" fill="#4a5466">MIC1</text><text x="318" y="153" font-size="11" fill="#404a5c">Hollyland Lark</text></g>
-<g transform="matrix(0.8660 0.5 -0.8660 0.5 0 0) translate(6 10)" fill="#000" opacity=".55" filter="url(#sh)"><rect x="250" y="370" width="160" height="104" rx="26"/></g>
-<g transform="matrix(0.8660 0.5 -0.8660 0.5 0 -0.0)" fill="#0d121b"><rect x="250" y="370" width="160" height="104" rx="26"/></g>
-<g transform="matrix(0.8660 0.5 -0.8660 0.5 0 -0.5)" fill="#0d121b"><rect x="250" y="370" width="160" height="104" rx="26"/></g>
-<g transform="matrix(0.8660 0.5 -0.8660 0.5 0 -1.0)" fill="#0d121b"><rect x="250" y="370" width="160" height="104" rx="26"/></g>
-<g transform="matrix(0.8660 0.5 -0.8660 0.5 0 -1.5)" fill="#0d121b"><rect x="250" y="370" width="160" height="104" rx="26"/></g>
-<g transform="matrix(0.8660 0.5 -0.8660 0.5 0 -2.0)" fill="#0d121b"><rect x="250" y="370" width="160" height="104" rx="26"/></g>
-<g transform="matrix(0.8660 0.5 -0.8660 0.5 0 -2.5)" fill="#0d121b"><rect x="250" y="370" width="160" height="104" rx="26"/></g>
-<g transform="matrix(0.8660 0.5 -0.8660 0.5 0 -3.0)" fill="#0d121b"><rect x="250" y="370" width="160" height="104" rx="26"/></g>
-<g transform="matrix(0.8660 0.5 -0.8660 0.5 0 -3.5)" fill="#0d121b"><rect x="250" y="370" width="160" height="104" rx="26"/></g>
-<g transform="matrix(0.8660 0.5 -0.8660 0.5 0 -4.0)" fill="#0d121b"><rect x="250" y="370" width="160" height="104" rx="26"/></g>
-<g transform="matrix(0.8660 0.5 -0.8660 0.5 0 -4.5)" fill="#0d121b"><rect x="250" y="370" width="160" height="104" rx="26"/></g>
-<g transform="matrix(0.8660 0.5 -0.8660 0.5 0 -5.0)" fill="#0d121b"><rect x="250" y="370" width="160" height="104" rx="26"/></g>
-<g transform="matrix(0.8660 0.5 -0.8660 0.5 0 -5.5)" fill="#0d121b"><rect x="250" y="370" width="160" height="104" rx="26"/></g>
-<g transform="matrix(0.8660 0.5 -0.8660 0.5 0 -6.0)" fill="#0d121b"><rect x="250" y="370" width="160" height="104" rx="26"/></g>
-<g transform="matrix(0.8660 0.5 -0.8660 0.5 0 -6.5)" fill="#0d121b"><rect x="250" y="370" width="160" height="104" rx="26"/></g>
-<g transform="matrix(0.8660 0.5 -0.8660 0.5 0 -7.0)" fill="#0d121b"><rect x="250" y="370" width="160" height="104" rx="26"/></g>
-<g transform="matrix(0.8660 0.5 -0.8660 0.5 0 -7.5)" fill="#0d121b"><rect x="250" y="370" width="160" height="104" rx="26"/></g>
-<g transform="matrix(0.8660 0.5 -0.8660 0.5 0 -8.0)" fill="#0d121b"><rect x="250" y="370" width="160" height="104" rx="26"/></g>
-<g transform="matrix(0.8660 0.5 -0.8660 0.5 0 -8.5)" fill="#0d121b"><rect x="250" y="370" width="160" height="104" rx="26"/></g>
-<g transform="matrix(0.8660 0.5 -0.8660 0.5 0 -9.0)" fill="#0d121b"><rect x="250" y="370" width="160" height="104" rx="26"/></g>
-<g transform="matrix(0.8660 0.5 -0.8660 0.5 0 -9.5)" fill="#0d121b"><rect x="250" y="370" width="160" height="104" rx="26"/></g>
-<g transform="matrix(0.8660 0.5 -0.8660 0.5 0 -10.0)" fill="#0d121b"><rect x="250" y="370" width="160" height="104" rx="26"/></g>
-<g transform="matrix(0.8660 0.5 -0.8660 0.5 0 -10.5)" fill="#0d121b"><rect x="250" y="370" width="160" height="104" rx="26"/></g>
-<g transform="matrix(0.8660 0.5 -0.8660 0.5 0 -11.0)" fill="#0d121b"><rect x="250" y="370" width="160" height="104" rx="26"/></g>
-<g transform="matrix(0.8660 0.5 -0.8660 0.5 0 -11.5)" fill="#0d121b"><rect x="250" y="370" width="160" height="104" rx="26"/></g>
-<g transform="matrix(0.8660 0.5 -0.8660 0.5 0 -12.0)" fill="#0d121b"><rect x="250" y="370" width="160" height="104" rx="26"/></g>
-<g transform="matrix(0.8660 0.5 -0.8660 0.5 0 -12.5)" fill="#0d121b"><rect x="250" y="370" width="160" height="104" rx="26"/></g>
-<g transform="matrix(0.8660 0.5 -0.8660 0.5 0 -13.0)" fill="#0d121b"><rect x="250" y="370" width="160" height="104" rx="26"/></g>
-<g transform="matrix(0.8660 0.5 -0.8660 0.5 0 -13.5)" fill="#0d121b"><rect x="250" y="370" width="160" height="104" rx="26"/></g>
-<g transform="matrix(0.8660 0.5 -0.8660 0.5 0 -14.0)" fill="#0d121b"><rect x="250" y="370" width="160" height="104" rx="26"/></g>
-<g transform="matrix(0.8660 0.5 -0.8660 0.5 0 -14.5)" fill="#0d121b"><rect x="250" y="370" width="160" height="104" rx="26"/></g>
-<g transform="matrix(0.8660 0.5 -0.8660 0.5 0 -15.0)" fill="#0d121b"><rect x="250" y="370" width="160" height="104" rx="26"/></g>
-<g transform="matrix(0.8660 0.5 -0.8660 0.5 0 -15.5)" fill="#0d121b"><rect x="250" y="370" width="160" height="104" rx="26"/></g>
-<g transform="matrix(0.8660 0.5 -0.8660 0.5 0 -16.0)" fill="#0d121b"><rect x="250" y="370" width="160" height="104" rx="26"/></g>
-<g transform="matrix(0.8660 0.5 -0.8660 0.5 0 -16.5)" fill="#0d121b"><rect x="250" y="370" width="160" height="104" rx="26"/></g>
-<g transform="matrix(0.8660 0.5 -0.8660 0.5 0 -17.0)" fill="#0d121b"><rect x="250" y="370" width="160" height="104" rx="26"/></g>
-<g transform="matrix(0.8660 0.5 -0.8660 0.5 0 -17.5)" fill="#0d121b"><rect x="250" y="370" width="160" height="104" rx="26"/></g>
-<g transform="matrix(0.8660 0.5 -0.8660 0.5 0 -18.0)" fill="#0d121b"><rect x="250" y="370" width="160" height="104" rx="26"/></g>
-<g transform="matrix(0.8660 0.5 -0.8660 0.5 0 -18)" fill="#19191b"><rect x="250" y="370" width="160" height="104" rx="26"/></g>
-<g transform="matrix(0.8660 0.5 -0.8660 0.5 0 -18)"><g clip-path="url(#ssdclip)"><path d="M264 462 l26 -80" stroke="#2a2a2d" stroke-width="5" stroke-linecap="round"/><path d="M276 462 l26 -80" stroke="#2a2a2d" stroke-width="5" stroke-linecap="round"/><path d="M288 462 l26 -80" stroke="#2a2a2d" stroke-width="5" stroke-linecap="round"/><path d="M300 462 l26 -80" stroke="#2a2a2d" stroke-width="5" stroke-linecap="round"/><path d="M312 462 l26 -80" stroke="#2a2a2d" stroke-width="5" stroke-linecap="round"/><path d="M324 462 l26 -80" stroke="#2a2a2d" stroke-width="5" stroke-linecap="round"/><path d="M336 462 l26 -80" stroke="#2a2a2d" stroke-width="5" stroke-linecap="round"/><path d="M348 462 l26 -80" stroke="#2a2a2d" stroke-width="5" stroke-linecap="round"/><path d="M360 462 l26 -80" stroke="#2a2a2d" stroke-width="5" stroke-linecap="round"/><path d="M372 462 l26 -80" stroke="#2a2a2d" stroke-width="5" stroke-linecap="round"/></g><rect x="268" y="388" width="124" height="68" rx="10" fill="#202023"/><rect x="280" y="419.0" width="34" height="6" rx="3" fill="#3a3a3e"/><circle cx="380" cy="422.0" r="4" fill="#3d97ff"/></g>
-</svg></div>
-  </section>
-
-  <section class="flow" id="fonctionnement">
-    <h2>Comment ça marche.</h2>
-    <div class="chain">
-      <div><span class="n mono">01</span><h3>Carte branchée&nbsp;?<br><span class="g">Copiée.</span></h3><p>Vérifiée, puis sauvegardée sur vos disques de backup.</p></div>
-      <div><span class="n mono">02</span><h3>Importée dans<br>Premiere&nbsp;Pro.</h3><p>Les rushs vous attendent dans le projet, rangés par appareil et par jour.</p></div>
-      <div><span class="n mono">03</span><h3>Éjectée&nbsp;?<br><span class="g">C'est copié.</span></h3><p>La carte est prête à être formatée.</p></div>
-      <div><span class="n mono">04</span><h3>Exporté&nbsp;?<br>Partagez.</h3><p>Le lien de partage est déjà copié.</p></div>
-    </div>
-  </section>
-
-  <section class="values">
-    <div><h3>Pour les longs tournages.</h3><p>Écluse a été conçu pour les tournages qui mêlent plusieurs appareils, aussi nombreux et différents qu'ils soient.</p></div>
-    <div><h3>Robuste.</h3><p>Même pour ceux qui mélangent tout sur une carte.</p></div>
-    <div><h3>Rapide. Sûr.</h3><p>Chaque fichier est copié, relu, puis sauvegardé. Rien n'est jamais supprimé.</p></div>
-  </section>
-
-  <section class="log">
-    <div>
-      <h2>Chaque appareil, son état.</h2>
-      <p>En un coup d'œil, soyez rassuré : en copie, en backup, formatable. Quand la tuile est verte, la carte peut être formatée.</p>
-    </div>
-    <div class="stage" aria-label="Trois tuiles d'Écluse : deux cartes en copie, une formatable">
-<div class="tile t1 copy"><i style="--z:1"></i><i style="--z:2"></i><i style="--z:3"></i><i style="--z:4"></i><i style="--z:5"></i><i style="--z:6"></i><i style="--z:7"></i><i style="--z:8"></i><i style="--z:9"></i><i style="--z:10"></i><div class="face">
- <div class="hd"><svg class="sd" viewBox="0 0 15 18"><path d="M4 0h9a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V4z"/></svg><b>ZVE1</b><span class="chev">⌃</span></div><div class="md">Sony ZV-E1 · 38,4 Go libres</div><div class="bar"><b style="width:68%;background:var(--blue)"></b><em></em></div>
- <div class="cnt"><span><svg viewBox="0 0 22 14"><rect x="1" y="1" width="14" height="12" rx="2"/><path d="M15 5l6-3v10l-6-3"/></svg>5</span><span><svg viewBox="0 0 18 16"><rect x="1" y="4" width="12" height="11" rx="2"/><path d="M5 1h10a2 2 0 0 1 2 2v8"/></svg>5</span><span><svg viewBox="0 0 18 14"><rect x="1" y="1" width="16" height="12" rx="2"/><path d="M3 11l4-4 3 3 2-2 4 3"/></svg>8</span></div>
- <hr><div class="row"><span class="w">Copie 4/13</span><span>2,1/5,5 Go</span></div><div class="bar"><b style="width:40%;background:var(--green)"></b></div>
- <div class="row"><span>48 s</span><span>84 Mo/s</span></div><div class="row"><span>→ RUSHS/…/ZVE1</span></div><div class="stop"><i></i></div></div></div>
-<div class="tile t2 copy"><i style="--z:1"></i><i style="--z:2"></i><i style="--z:3"></i><i style="--z:4"></i><i style="--z:5"></i><i style="--z:6"></i><i style="--z:7"></i><i style="--z:8"></i><i style="--z:9"></i><i style="--z:10"></i><div class="face">
- <div class="hd"><svg class="sd" viewBox="0 0 15 18"><path d="M4 0h9a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V4z"/></svg><b>AIR3</b></div><div class="md">DJI Air 3 · 3,9 Go libres</div><div class="bar"><b style="width:97%;background:var(--blue)"></b><em></em></div>
- <div class="row big"><span class="w">Backup · &lt; 1 min</span><svg class="ej" viewBox="0 0 32 32"><circle cx="16" cy="16" r="13" stroke="#26324a"/><path d="M16 3a13 13 0 1 1-12 8" stroke="#3ee07a"/><path d="M11 18h10l-5-7z M11 21h10" fill="#eff3fa" stroke="#eff3fa" stroke-width="1.5"/></svg></div></div></div>
-<div class="tile t3 ok"><i style="--z:1"></i><i style="--z:2"></i><i style="--z:3"></i><i style="--z:4"></i><i style="--z:5"></i><i style="--z:6"></i><i style="--z:7"></i><i style="--z:8"></i><i style="--z:9"></i><i style="--z:10"></i><div class="face dim">
- <div class="hd"><svg class="sd" viewBox="0 0 15 18"><path d="M4 0h9a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V4z"/></svg><b>A7S</b></div><div class="md">Sony A7S III · 54,3 Go restants</div>
- <div class="okline"><svg viewBox="0 0 20 20" width="18" height="18"><circle cx="10" cy="10" r="8.5" fill="none" stroke="#3ee07a" stroke-width="1.8"/><path d="M6.5 10.2l2.4 2.4 4.6-5" stroke="#3ee07a" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Formatable · Éjectée</div></div></div>
-    </div>
-  </section>
-
-  <section class="compat">
-    <h2>Compatible.</h2>
-    <p class="sub">Testé sur nos propres tournages :</p>
-    <div class="brands">
-      <div><b>Sony</b><span>A7S III · A7 III · ZV-E1</span></div>
-      <div><b>DJI</b><span>Air 3 · Avata 2 · Osmo Action 4 · Osmo 360</span></div>
-      <div><b>Canon</b><span>EOS R5</span></div>
-      <div><b>Hollyland</b><span>Lark Max</span></div>
-    </div>
-  </section>
-
-  <section class="price" id="tarifs">
-    <div>
-      <h2>Formatez l'esprit tranquille.</h2>
-      <p>Sortie sur Mac début 2027.</p>
-      <form class="signup" id="signup" method="POST" action="https://96a1bbc1.sibforms.com/serve/MUIFAH3pfD2_-WLBM9qUbBRo51k0UDsojivE2coIRb6fOLbUJx6JFymIIPVB-VouHTbPvQb31bDE3aONIR_H8-8-f3hCbsFHH_bUeEcTje6uWCnJhgN5sZ5mcN6VbGx3HzVrcSGV_tLNr8_QVvaglrPh7Ki_nCIuSxgu1aKSw8lvtRI6kRiClhK6RjhdScI4IKDnWLOHpb8iaFsG3Q==">
-        <input type="email" name="EMAIL" placeholder="Votre e-mail" aria-label="Votre e-mail" autocomplete="email" required>
-        <input type="text" name="email_address_check" value="" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
-        <input type="hidden" name="locale" value="fr"><input type="hidden" name="html_type" value="simple">
-        <button type="submit">Prévenez-moi →</button>
-      </form>
-      <p class="note" id="signup-msg" role="status" aria-live="polite"></p>
-    </div>
-    <div>
-      <div class="rows">
-        <div><span>Mensuel</span><b><s>5,99 €</s><strong>3,99 €</strong></b></div>
-        <div><em class="badge">−33 %</em><span>Annuel</span><b><s>59,99 €</s><strong>39,99 €</strong></b></div>
+<main id="contenu">
+  <section class="haut" data-etat="dehors">
+    <div class="large">
+      <div class="dit">
+        <h1><span class="l">Branchez.</span> <span class="l b">Écluse gère le reste.</span></h1>
+        <p class="texte">Vos rushs sont copiés sur votre disque et votre backup, relus un par un, rangés. Quand c'est vert, vous pouvez formater.</p>
+        <form class="inscription" method="POST" action="https://96a1bbc1.sibforms.com/serve/MUIFAH3pfD2_-WLBM9qUbBRo51k0UDsojivE2coIRb6fOLbUJx6JFymIIPVB-VouHTbPvQb31bDE3aONIR_H8-8-f3hCbsFHH_bUeEcTje6uWCnJhgN5sZ5mcN6VbGx3HzVrcSGV_tLNr8_QVvaglrPh7Ki_nCIuSxgu1aKSw8lvtRI6kRiClhK6RjhdScI4IKDnWLOHpb8iaFsG3Q==" data-invalide="Adresse e-mail invalide." data-envoi="Envoi…" data-merci="Merci ! Confirmez votre adresse dans l&#x27;e-mail que nous venons de vous envoyer." data-echec="Inscription impossible, réessayez plus tard." novalidate>
+          <label class="cache" for="mail1">Votre e-mail</label><input id="mail1" type="email" name="EMAIL" placeholder="Votre e-mail" autocomplete="email" inputmode="email" required>
+          <input type="text" name="email_address_check" value="" tabindex="-1" autocomplete="off" aria-hidden="true" class="cache">
+          <input type="hidden" name="locale" value="fr"><input type="hidden" name="html_type" value="simple">
+          <button class="bouton" type="submit">Prévenez-moi</button>
+        </form>
+        <p class="retour" role="status" aria-live="polite"></p>
+        <p class="note">Sortie début 2027. Mac à puce Apple, macOS 14 ou plus récent.</p>
       </div>
-      <p class="offer">Offre de lancement valable à vie. 14 jours d'essai.</p>
+      <div class="jeu">
+        <div data-scene="hero" data-seuil="0.3" role="img" aria-label="Une carte SD branchée dans un Mac. Au-dessus, sa tuile dans Écluse : la copie avance, puis elle passe au vert, « Formatable »."></div>
+        <div class="gestes"><button class="discret" id="geste" type="button" data-retirer="Retirer la carte" data-rebrancher="Rebrancher la carte" data-rejouer="Rejouer">Retirer la carte</button><button class="discret arret" type="button" aria-pressed="false" aria-label="Arrêter les animations" title="Arrêter les animations" data-arreter="Arrêter les animations" data-reprendre="Reprendre les animations"></button><p class="note" id="indice" data-copie="Allez-y, en pleine copie." data-coupe="Ce qui est copié est gardé." data-vert="Tout est copié et vérifié.">Allez-y, en pleine copie.</p></div>
+      </div>
     </div>
   </section>
 
-  <section class="faq" id="faq">
-    <h2>Questions.</h2>
-    <div class="qs">
-      <details open><summary>Écluse peut-il effacer mes rushs ?</summary><p>Non. Écluse ne formate jamais vos cartes et ne supprime rien. Il lit la carte, copie et vérifie. C'est vous qui formatez, dans la caméra, quand la tuile est verte.</p></details>
-      <details><summary>Comment savoir que la copie est bonne ?</summary><p>Chaque fichier est relu après la copie et comparé à l'original. Tant que tout n'est pas identique, sur chaque disque, la carte n'est pas indiquée formatable.</p></details>
-      <details><summary>Et si je débranche la carte en pleine copie ?</summary><p>Rien n'est perdu, et la carte n'est pas indiquée formatable. Rebranchez-la : Écluse reprend la copie.</p></details>
-      <details><summary>Il me faut combien de disques ?</summary><p>Un seul suffit pour commencer. Ajoutez un ou plusieurs disques de backup : Écluse y recopie tout, sans que vous ayez à y penser.</p></details>
-      <details><summary>Je peux brancher plusieurs cartes à la fois ?</summary><p>Oui. Chaque appareil a sa tuile et son dossier, même si vous branchez tout en même temps.</p></details>
-      <details><summary>Faut-il Premiere Pro ?</summary><p>Non, Écluse fonctionne seul. Si vous utilisez Premiere Pro, l'extension Écluse Link, incluse, importe vos rushs dans le projet.</p></details>
-      <details><summary>Mes fichiers passent-ils par Internet ?</summary><p>Non. Tout reste sur votre Mac et vos disques. Seul le partage, si vous l'activez, envoie vos exports vers votre service.</p></details>
-      <details><summary>Mon appareil n'est pas dans la liste ?</summary><p>Écluse reconnaît la plupart des cartes de caméras, drones et micros. Sinon, écrivez-nous : nous l'ajoutons.</p></details>
-      <details><summary>Que se passe-t-il après l'essai ?</summary><p>Écluse se met en pause jusqu'à l'abonnement. Vos fichiers ne bougent pas.</p></details>
-      <details><summary>Puis-je résilier ?</summary><p>Oui, à tout moment, depuis votre espace client. Sans engagement.</p></details>
-      <details><summary>Sur combien de Mac ?</summary><p>Jusqu'à 3 Mac par abonnement.</p></details>
+  <section class="section" id="film">
+    <div class="large">
+      <div class="film" data-revoir="Revoir le film">
+        <div class="jaquette">
+          <div class="titre"><h2><span class="l">Écluse,</span> <span class="l b">en une minute.</span></h2><button class="lire" type="button"><span>Voir le film</span><small>52 s, avec le son</small></button></div>
+          <div data-scene="apercu" data-seuil="0.01" aria-hidden="true"></div>
+        </div>
+        <video preload="none" playsinline aria-label="Écluse en une minute, le film">
+          <source src="/film-720.mp4" type="video/mp4" media="(max-width: 760px)"><source src="/film-1080.mp4" type="video/mp4">
+          <track kind="captions" src="/film.fr.vtt" srclang="fr" label="Français"><track kind="subtitles" src="/film.en.vtt" srclang="en" label="English">
+        </video>
+      </div>
+      <div class="sous-film"><details class="recit"><summary>Lire le texte du film</summary><p>Vos cartes, vos disques, vos rushs : tout se passe ici, dans la barre en haut de votre Mac. Vous créez un projet en quelques secondes. Un nom, un disque, et tout sera rangé dedans. Même en plein tournage, branchez une carte : Écluse reconnaît l'appareil, et copie seulement ce qui est nouveau. Sur votre disque, et sur votre backup. Chaque rush est relu, comparé à l'original. D'un coup d'œil, vous voyez toutes les cartes du projet, branchées ou non. Une carte arrachée ? La copie reprend où elle en était. C'est vert ? Vous pouvez formater, et repartir tourner. Dans Premiere, vos rushs sont déjà là, liés à leurs proxies. Écluse surveille aussi vos téléchargements : une musique arrive, un clic, elle rejoint le projet. Et vos autres dossiers ? Ajoutez-les, ils partent aussi sur le backup. Le film est exporté ? Le lien est déjà copié. Créez. Écluse gère le reste.</p></details><a class="suite" href="#prevenir">Prévenez-moi à la sortie</a></div>
     </div>
   </section>
 
-  <footer><span>© 2026 Écluse</span><nav><a href="mentions-legales.html">Mentions légales</a><a href="confidentialite.html">Confidentialité</a><a href="mailto:contact@ecluseapp.com">Contact</a></nav></footer>
-</div>
-<script>
-document.getElementById('signup').addEventListener('submit', async function (e) {
-  e.preventDefault();
-  var f = this, msg = document.getElementById('signup-msg'), b = f.querySelector('button');
-  var mail = f.EMAIL.value.trim();
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)) { msg.textContent = 'Adresse e-mail invalide.'; msg.style.color = '#ff5f5a'; return; }
-  b.disabled = true; msg.textContent = 'Envoi…'; msg.style.color = '';
-  try {
-    await fetch(f.action, { method: 'POST', mode: 'no-cors', body: new URLSearchParams(new FormData(f)) });
-    f.reset();
-    msg.textContent = 'Merci ! Confirmez votre adresse dans l\u2019e-mail que nous venons de vous envoyer.'; msg.style.color = '#3ee07a';
-  } catch (err) {
-    msg.textContent = 'Inscription impossible, réessayez plus tard.'; msg.style.color = '#ff5f5a';
-  }
-  b.disabled = false;
-});
-</script>
-<script src="/smooth.js" defer></script>
-<script>
-document.querySelectorAll('.chain > div, .rows > div, .signup, .face').forEach(function (t) {
-  t.classList.add('lit');
-  t.addEventListener('pointermove', function (e) { var r = t.getBoundingClientRect();
-    t.style.setProperty('--mx', (e.clientX - r.left) + 'px'); t.style.setProperty('--my', (e.clientY - r.top) + 'px'); });
-});
-</script>
+  <section class="section" id="fonctionnement" aria-label="Fonctionnement">
+    <div class="large fil">
+      <div>
+        <article class="etape" data-plan="projet">
+          <div class="carre" data-scene="projet" role="img" aria-label="La barre des menus du Mac : la fenêtre d&#x27;Écluse s&#x27;ouvre, un projet est nommé, puis créé sur un disque."></div>
+          <h2><span class="l">Un projet,</span> <span class="l b">en quelques secondes.</span></h2>
+          <p class="texte">Tout se passe en haut de votre Mac. Un nom, un disque : vos rushs seront rangés dedans, par appareil, et par jour si vous voulez.</p>
+        </article>
+        <article class="etape" data-plan="nouveau">
+          <div class="carre" data-scene="nouveau" role="img" aria-label="La liste des rushs d&#x27;une carte : quatre sont déjà copiés, trois nouveaux partent dans le projet."></div>
+          <h2><span class="l">Branchez,</span> <span class="l b">seul le nouveau est copié.</span></h2>
+          <p class="texte">Écluse reconnaît l'appareil et trouve les rushs qu'il n'a pas encore. La première fois, vous donnez un nom à la carte. Ensuite, la copie démarre toute seule.</p>
+        </article>
+        <article class="etape" data-plan="copies">
+          <div class="carre" data-scene="copies" role="img" aria-label="La carte se verse dans deux disques, puis l&#x27;original et la copie sont comparés : ils sont identiques."></div>
+          <h2><span class="l">Deux copies,</span> <span class="l b">vérifiées.</span></h2>
+          <p class="texte">Une sur votre disque, une sur votre backup. Écluse relit chaque copie et la compare à l'original.</p>
+        </article>
+        <article class="etape" data-plan="vert">
+          <div class="carre" data-scene="vert" role="img" aria-label="La tuile de la carte passe au vert : « Formatable, Éjectée »."></div>
+          <h2><span class="l v">Vert,</span> <span class="l">vous pouvez formater.</span></h2>
+          <p class="texte">Tout est vérifié sur votre disque et copié sur un backup. Écluse n'efface jamais vos cartes : ce geste reste le vôtre.</p>
+        </article>
+      </div>
+      <div class="fixe" aria-hidden="true"><div class="plateau carre" id="plateau-fil" data-scene="projet"></div></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="large vue">
+      <div data-scene="fenetre" role="img" aria-label="La fenêtre d&#x27;Écluse : deux disques et huit appareils, chacun avec sa tuile et son état." data-fixe="1" data-seuil="0.3"></div>
+      <div>
+        <h2><span class="l">Toutes vos cartes,</span> <span class="l b">branchées ou non.</span></h2>
+        <p class="texte">Un clic dans la barre des menus, et vous savez où en est chaque appareil du tournage.</p>
+        <div class="couleurs"><button type="button" data-c="g" aria-pressed="false"><b>En gris,</b> elle est débranchée.</button><button type="button" data-c="b" aria-pressed="false"><b>En bleu,</b> Écluse s'en occupe.</button><button type="button" data-c="o" aria-pressed="false"><b>En orange,</b> elle vous attend.</button><button type="button" data-c="v" aria-pressed="false"><b>En vert,</b> vous pouvez formater.</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="large">
+      <div class="duo">
+        <div>
+          <h2><span class="l">Ça arrive.</span> <span class="l b">C'est prévu.</span></h2>
+          <ul class="cas">
+          <li data-plan="coupe" class="ouvert"><button type="button" aria-expanded="true" aria-controls="cas0">La carte se débranche en pleine copie</button>
+            <div class="corps" id="cas0"><div><p class="texte">Ce qui est copié est gardé, seul le fichier coupé est refait. Rebranchez, ça reprend. Pareil pour un disque.</p><div class="carre" data-scene="coupe" role="img" aria-label="La carte est retirée, sa tuile passe à l&#x27;orange ; elle revient et la copie reprend."></div></div></div></li>
+          <li data-plan="trois"><button type="button" aria-expanded="false" aria-controls="cas1">Trois appareils sur une seule carte</button>
+            <div class="corps" id="cas1"><div><p class="texte">Écluse lit chaque fichier et reconnaît l'appareil. Le dernier utilisé se copie tout de suite. Pour les autres, vous choisissez : un dossier à leur nom, ou rien.</p><div class="carre" data-scene="trois" role="img" aria-label="Des fichiers mélangés sont reconnus un par un, puis rangés dans un dossier par appareil."></div></div></div></li>
+          <li data-plan="deux"><button type="button" aria-expanded="false" aria-controls="cas2">Votre caméra filme sur deux cartes</button>
+            <div class="corps" id="cas2"><div><p class="texte">Les mêmes rushs, deux fois. Écluse relie les deux cartes et ne copie qu'une fois.</p><div class="carre" data-scene="deux" role="img" aria-label="Deux cartes contiennent les mêmes rushs ; un seul exemplaire arrive dans le projet."></div></div></div></li>
+          <li data-plan="minuit"><button type="button" aria-expanded="false" aria-controls="cas3">Vous tournez encore à une heure du matin</button>
+            <div class="corps" id="cas3"><div><p class="texte">Pour votre Mac, c'est déjà demain. Pour Écluse, c'est la même soirée : la journée change à 5 h, ou à l'heure que vous réglez.</p><div class="carre" data-scene="minuit" role="img" aria-label="Les rushs tournés après minuit restent rangés avec ceux de la veille."></div></div></div></li>
+          <li data-plan="horloge"><button type="button" aria-expanded="false" aria-controls="cas4">La caméra se trompe de mois</button>
+            <div class="corps" id="cas4"><div><p class="texte">Des rushs datés dans le futur ? Dans un projet rangé par jour, Écluse le voit avant de les copier et propose le jour du tournage.</p><div class="carre" data-scene="horloge" role="img" aria-label="Une date fausse sur la caméra ; Écluse propose le bon jour et range les rushs au bon endroit."></div></div></div></li>
+          <li data-plan="sans"><button type="button" aria-expanded="false" aria-controls="cas5">Un doute sur une carte, sans vos disques</button>
+            <div class="corps" id="cas5"><div><p class="texte">La carte suffit. Écluse se souvient de chaque copie faite sur ce Mac, compare fichier par fichier, et vous dit s'il en manque.</p><div class="carre" data-scene="sans" role="img" aria-label="Les deux disques sont débranchés ; la carte est comparée au registre et passe au vert."></div></div></div></li>
+          <li data-plan="ajout"><button type="button" aria-expanded="false" aria-controls="cas6">Un backup de plus, en plein projet</button>
+            <div class="corps" id="cas6"><div><p class="texte">Ajoutez-le quand vous voulez, Écluse rattrape tout. Puis un deuxième, un troisième : autant que vous voulez.</p><div class="carre" data-scene="ajout" role="img" aria-label="Trois backups sont ajoutés l&#x27;un après l&#x27;autre et se remplissent."></div></div></div></li>
+          <li data-plan="retour"><button type="button" aria-expanded="false" aria-controls="cas7">La mauvaise carte vient d'être éjectée</button>
+            <div class="corps" id="cas7"><div><p class="texte">Ne la débranchez pas : un clic dans Écluse, elle est de retour.</p><div class="carre" data-scene="retour" role="img" aria-label="Dans la page Éjecter, une carte éjectée par erreur est remontée d&#x27;un clic."></div></div></div></li>
+          </ul>
+        </div>
+        <div class="fixe" aria-hidden="true"><div class="plateau carre" id="plateau-cas" data-scene="coupe"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="large">
+      <div class="montage">
+        <div><h2><span class="l">Dans Premiere,</span> <span class="l b">tout est prêt.</span></h2><p class="texte">Vos rushs arrivent dans le projet, rangés comme sur votre disque et liés à leurs proxies. Jamais deux fois le même.</p><p class="note">Avec Écluse Link, l'extension incluse. Premiere Pro 25.6 ou plus récent.</p></div>
+        <div data-scene="premiere" role="img" aria-label="Dans Premiere Pro, les rushs arrivent dans leurs chutiers, puis leurs proxies se lient."></div>
+      </div>
+      <div class="trois">
+        <article><div data-scene="telechargements" role="img" aria-label="Une musique est téléchargée ; un clic dans Écluse la range dans le projet."></div><h3><span class="l">Un clic,</span> <span class="l b">c'est rangé.</span></h3><p>Une musique, un bruitage, une LUT : Écluse surveille vos téléchargements et propose le bon dossier.</p></article>
+        <article><div data-scene="dossiers" role="img" aria-label="Un dossier du projet est ajouté à Écluse, puis copié sur le backup."></div><h3><span class="l">Vos dossiers aussi,</span> <span class="l b">sauvegardés.</span></h3><p>Repérages, scripts, devis : ajoutez un dossier du projet, il part sur le backup.</p></article>
+        <article><div data-scene="lien" role="img" aria-label="Un export est envoyé sur Frame.io, puis son lien est collé dans un message."></div><h3><span class="l">Exporté,</span> <span class="l b">le lien est copié.</span></h3><p>Votre film part sur Frame.io. Il n'y a plus qu'à coller le lien à votre client.</p></article>
+      </div>
+      <p class="note">La surveillance des téléchargements et l'envoi sur Frame.io s'activent dans les réglages.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="large">
+      <h2><span class="l">Compatible,</span> <span class="l b">testé sur nos tournages.</span></h2>
+      <p class="appareils"><b>Sony</b> A7S III, A7 III et ZV-E1. <b>DJI</b> Air 3, Avata 2, Osmo Action 4 et Osmo 360. <b>Canon</b> EOS R5. <b>Hollyland</b> Lark Max.</p>
+      <p class="texte">Écluse reconnaît aussi les cartes GoPro, Insta360, Panasonic, Fujifilm et Nikon. Il manque la vôtre ? <a href="mailto:contact@ecluseapp.com">Écrivez-nous</a>, nous l'ajoutons.</p>
+    </div>
+  </section>
+
+  <section class="section" id="tarifs">
+    <div class="large tarif">
+      <div><h2><span class="l">14 jours d'essai,</span> <span class="l b">sans carte bancaire.</span></h2><p class="texte">Toutes les fonctions sont incluses, Écluse Link aussi. Jusqu'à 3 Mac par abonnement, sans engagement.</p><a class="bouton" href="#prevenir">Prévenez-moi</a></div>
+      <dl class="prix">
+        <div><dt>Par mois</dt><dd><s><span class="cache">Au lieu de </span>5,99 €</s><strong>3,99 €</strong></dd></div>
+        <div><dt>Par an</dt><dd><s><span class="cache">Au lieu de </span>59,99 €</s><strong>39,99 €</strong></dd></div>
+        <div class="note"><dt class="cache">Conditions</dt><dd>Prix de lancement, gardé tant que vous restez abonné.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="large questions">
+      <h2><span class="l">Questions.</span></h2>
+      <div>
+        <details><summary>Écluse peut-il effacer mes rushs ?</summary><p>Jamais sur vos cartes : Écluse les lit, c'est vous qui formatez, dans la caméra. Le backup, lui, suit votre disque : dans les dossiers que vous avez ajoutés, un fichier supprimé du disque principal est aussi effacé du backup.</p></details>
+        <details><summary>Comment savoir que la copie est bonne ?</summary><p>Chaque rush est relu sur votre disque et comparé à l'original. La carte passe au vert quand tout y est vérifié et copié sur un backup. Écluse relit ensuite le backup en entier, sans vous faire attendre.</p></details>
+        <details><summary>Il me faut combien de disques ?</summary><p>Un seul suffit pour copier. Avec un backup en plus, Écluse peut aussi vous dire quand la carte est formatable.</p></details>
+        <details><summary>Je peux brancher plusieurs cartes à la fois ?</summary><p>Oui. Chaque appareil a sa tuile et son dossier. Sur un SSD, elles se copient en même temps ; sur un disque dur, l'une après l'autre.</p></details>
+        <details><summary>Puis-je l'adapter à ma façon de travailler ?</summary><p>Oui. Rushs triés par jour ou non, avec ou sans les XML, copie et éjection automatiques, sons, notifications : tout se règle.</p></details>
+        <details><summary>Mes fichiers passent-ils par Internet ?</summary><p>Vos rushs, non : ils restent sur votre Mac et vos disques. Seuls vos exports partent sur votre compte Frame.io, si vous l'activez.</p></details>
+        <details><summary>Que faut-il pour le lien de partage ?</summary><p>Un compte Frame.io, à relier une seule fois. Écluse vous guide.</p></details>
+        <details><summary>Faut-il Premiere Pro ?</summary><p>Non, Écluse fonctionne seul. Premiere Pro sert seulement à l'import automatique.</p></details>
+        <details><summary>Quel Mac me faut-il ?</summary><p>Un Mac à puce Apple (M1 ou plus récent), avec macOS 14 ou plus récent.</p></details>
+        <details><summary>Que se passe-t-il après l'essai ?</summary><p>Écluse se met en pause jusqu'à l'abonnement. Vos fichiers ne bougent pas.</p></details>
+        <details><summary>Puis-je résilier ?</summary><p>Oui, à tout moment, depuis votre espace client.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="fin" id="prevenir">
+    <div class="large">
+      <div data-scene="logo" aria-hidden="true"></div>
+      <h2><span class="l">Créez.</span> <span class="l b">Écluse gère le reste.</span></h2>
+      <form class="inscription" method="POST" action="https://96a1bbc1.sibforms.com/serve/MUIFAH3pfD2_-WLBM9qUbBRo51k0UDsojivE2coIRb6fOLbUJx6JFymIIPVB-VouHTbPvQb31bDE3aONIR_H8-8-f3hCbsFHH_bUeEcTje6uWCnJhgN5sZ5mcN6VbGx3HzVrcSGV_tLNr8_QVvaglrPh7Ki_nCIuSxgu1aKSw8lvtRI6kRiClhK6RjhdScI4IKDnWLOHpb8iaFsG3Q==" data-invalide="Adresse e-mail invalide." data-envoi="Envoi…" data-merci="Merci ! Confirmez votre adresse dans l&#x27;e-mail que nous venons de vous envoyer." data-echec="Inscription impossible, réessayez plus tard." novalidate>
+          <label class="cache" for="mail2">Votre e-mail</label><input id="mail2" type="email" name="EMAIL" placeholder="Votre e-mail" autocomplete="email" inputmode="email" required>
+          <input type="text" name="email_address_check" value="" tabindex="-1" autocomplete="off" aria-hidden="true" class="cache">
+          <input type="hidden" name="locale" value="fr"><input type="hidden" name="html_type" value="simple">
+          <button class="bouton" type="submit">Prévenez-moi</button>
+        </form>
+        <p class="retour" role="status" aria-live="polite"></p>
+      <p class="note">Sortie début 2027. Mac à puce Apple, macOS 14 ou plus récent.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="pied"><div class="large"><span>© 2026 Écluse</span><a href="mentions-legales.html">Mentions légales</a><a href="confidentialite.html">Confidentialité</a><a href="mailto:contact@ecluseapp.com">Contact</a><button class="discret arret" type="button" aria-pressed="false" aria-label="Arrêter les animations" title="Arrêter les animations" data-arreter="Arrêter les animations" data-reprendre="Reprendre les animations"></button></div></footer>
 </body>
 </html>
