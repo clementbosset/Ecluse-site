@@ -1,3 +1,4 @@
+/* Ce fichier ou scenes.js change ? Augmenter ?v= dans toutes les pages, sinon les navigateurs gardent l'ancien 10 minutes. */
 /* Écluse · accueil (français et anglais). Mêmes couleurs, mêmes titres et même fond que les vidéos. */
 :root{--fond:#0a0e15;--texte:#eff3fa;--corps:#c3cddd;--doux:#919db2;--trait:#27344b;--bleu:#3d97ff;--vert:#3ee07a;--orange:#ffa940;--rouge:#ff5f5a;--marge:40px;--air:clamp(110px,14vw,208px);--sort:cubic-bezier(.22,1,.36,1)}
 *{box-sizing:border-box;margin:0;padding:0}
