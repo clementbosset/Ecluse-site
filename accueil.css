@@ -147,3 +147,4 @@ h1{font-size:clamp(46px,5.9vw,88px);line-height:1.02;letter-spacing:-.045em}h2{f
 .buy,.achat .try{display:none}.achat .buy{display:block}
 @media (max-width:640px){.prendre{grid-template-columns:minmax(0,1fr)}.prendre [data-scene]{order:-1;width:130px}}
 @media (min-width:700px){.page .trois{grid-template-columns:repeat(3,minmax(0,1fr));gap:36px}}@media (max-width:699px){.page .trois{gap:36px}}
+.reseaux{display:flex;margin-right:-12px}.pied .reseaux a{display:grid;place-items:center;width:44px;height:44px;padding:0;transition:color .15s,transform .15s}.reseaux a:hover{transform:translateY(-2px)}.reseaux svg{display:block}@media (max-width:640px){.pied .reseaux{flex:1;margin-left:-12px}}.doc p b{color:var(--texte);font-weight:600}
