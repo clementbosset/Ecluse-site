@@ -140,7 +140,7 @@ h1{font-size:clamp(46px,5.9vw,88px);line-height:1.02;letter-spacing:-.045em}h2{f
 .questions p{padding:0 50px 24px 0;color:var(--corps);font-size:17px;max-width:42em}
 
 /* fin : comme les vidéos, le logo */
-.fin{padding:var(--air) 0 calc(var(--air)*.7)}.fin .large{display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}.fin [data-scene]{width:min(250px,56vw);aspect-ratio:520/560;margin-bottom:26px}
+.fin{padding-top:var(--air)}.fin+.section{padding-bottom:calc(var(--air)*.7)}.fin .large{display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}.fin [data-scene]{width:min(250px,56vw);aspect-ratio:520/560;margin-bottom:26px}
 .fin .l{margin-inline:auto}.fin .inscription{width:100%;text-align:left}.fin .note{margin-top:14px}
 .pied{border-top:1px solid #1d2839;color:var(--doux);font-size:15px}.pied .large{display:flex;flex-wrap:wrap;gap:4px 26px;align-items:center;padding-top:22px;padding-bottom:34px}.pied span{margin-right:auto}.pied a,.pied button{padding:11px 0;text-decoration:none;color:inherit}.pied a:hover{color:var(--texte)}
 
