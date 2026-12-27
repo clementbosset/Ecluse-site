@@ -1,7 +1,11 @@
 {
   "currency": "EUR",
-  "monthly": 5.99,
+  "monthly": 3.99,
+  "monthlyFull": 5.99,
+  "monthlyURL": "https://buy.polar.sh/polar_cl_lcYu1RMPYtDlOb6JMUSnYUCjlRPiTIQPcVS3V0qhej5",
+  "once": 59,
+  "onceFull": 79,
+  "onceURL": "https://buy.polar.sh/polar_cl_kZTxhQCl6Ufl7P8jmVdWiMB0SrXObYgp6BOVJ2bNhkE",
   "yearly": 59.99,
-  "monthlyURL": "https://buy.polar.sh/polar_cl_7JqThPzWegneTVPgnh48yE97AowzEpzER3RxF3d2GfB",
   "yearlyURL": "https://buy.polar.sh/polar_cl_DVB7yFAtLGTKCQubsJkT5COHTIe6sjkE68USz2ii9J4"
 }
