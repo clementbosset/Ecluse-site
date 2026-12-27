@@ -41,11 +41,9 @@ h1{font-size:clamp(46px,5.9vw,88px);line-height:1.02;letter-spacing:-.045em}h2{f
 .haut[data-etat=coupe]{--halo:255 169 64}.haut[data-etat=vert]{--halo:62 224 122}.haut[data-etat=dehors]::before{opacity:.35}
 .jeu{position:relative;margin-right:calc((min(1280px,100vw) - 100vw)/2 - var(--marge))}
 .jeu [data-scene]{height:clamp(460px,68vh,660px)}
-.gestes{display:flex;align-items:center;gap:10px;margin:0 0 0 64px;position:relative}.gestes .note{margin-left:6px}
+.gestes{display:flex;align-items:center;gap:10px;margin:0 0 0 calc(var(--carte,50%) - 22px);position:relative}
 [hidden]{display:none!important}
 .rejouer{width:44px;padding:0}.rejouer svg{transition:transform .5s var(--sort)}.rejouer:hover svg{transform:rotate(-180deg)}.haut[data-etat=vert] .rejouer{background:var(--bleu);box-shadow:none;color:#fff}.haut[data-etat=vert] .rejouer:hover{background:#5aa8ff}
-.arret{width:44px;padding:0}.arret::before{content:"";width:12px;height:14px;background:linear-gradient(90deg,currentColor 4px,transparent 4px 8px,currentColor 8px)}
-.arret[aria-pressed=true]::before{background:currentColor;clip-path:polygon(8% 0,100% 50%,8% 100%)}
 
 /* inscription */
 .inscription{display:flex;margin-top:34px;max-width:480px;padding:5px;border-radius:16px;background:#131924;box-shadow:inset 0 0 0 1px #35425a;transition:box-shadow .15s}
@@ -153,7 +151,7 @@ h1{font-size:clamp(46px,5.9vw,88px);line-height:1.02;letter-spacing:-.045em}h2{f
   :root{--marge:22px;--air:clamp(96px,22vw,140px)}
   .haut{min-height:0;padding-top:34px}.haut .large,.fil,.vue,.duo,.montage,.tarif,.questions{grid-template-columns:minmax(0,1fr)}
   .haut::before{left:0;top:44%;width:100%}.haut .texte{margin-top:20px}.inscription{margin-top:26px;max-width:none}
-  .jeu{margin:26px calc(var(--marge)*-1) 0}.jeu [data-scene]{height:min(98vw,480px)}.gestes{margin:4px var(--marge) 0;flex-wrap:wrap}.gestes .note{margin:0;flex-basis:100%;order:3}
+  .jeu{margin:26px calc(var(--marge)*-1) 0}.jeu [data-scene]{height:min(98vw,480px)}.gestes{margin-top:4px}
   .film{margin-inline:calc(var(--marge)*-1 + 10px)}.jaquette .titre h2{font-size:clamp(27px,8vw,52px)}.lire{min-height:46px;padding:0 18px 0 16px;font-size:16px}
   .sous-film{flex-direction:column-reverse;gap:4px;margin-top:10px}
   .fixe{display:none}.fil{gap:0}.etape{min-height:0;padding-bottom:84px}.etape:last-child{padding-bottom:0}.etape .carre{display:block;order:-1;margin:0 -10px 26px}.etape .texte{margin-top:16px}

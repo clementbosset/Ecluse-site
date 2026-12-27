@@ -649,7 +649,7 @@ class Plan{
   lance(){if(this.p.hero){this.fait=true;this.joue=true;if(CALME.matches){Object.assign(HE,{p:.45,dy:0,cible:0});heroEtat('copie');this.joue=false;this.sale=true}else if(HE.e=='dehors'){HE.auto=1;HE.t=0}return reveille()}
     const fixe=CALME.matches||pause;this.fait=true;this.t=fixe?this.p.d:0;this.joue=!fixe&&this.p.d>0;this.sale=true;reveille()}
   dessine(){const r=Math.min(2,devicePixelRatio||1),w=this.el.clientWidth,h=this.el.clientHeight;if(!w||!h)return;const a=Math.round(w*r),b=Math.round(h*r);if(this.c.width!=a||this.c.height!=b){this.c.width=a;this.c.height=b}
-    const p=this.p,lu=Math.max(960,p.h*a/b),v=p.hero?[p.x0,p.y-(lu*b/a-p.h)*.4,lu,lu*b/a]:p.v||[0,0,1080,1080],s=Math.min(a/v[2],b/v[3]);x=this.g;SE=s;BAL=null;this.ech=s/r;this.y0=v[1];
+    const p=this.p,lu=Math.max(960,p.h*a/b),v=p.hero?[p.x0,p.y-(lu*b/a-p.h)*.4,lu,lu*b/a]:p.v||[0,0,1080,1080],s=Math.min(a/v[2],b/v[3]);x=this.g;SE=s;BAL=null;this.ech=s/r;this.y0=v[1];if(p.hero){const m=Math.round((w-v[2]*s/r)/2+(540-v[0])*s/r);if(m!=this.m)this.el.parentNode.style.setProperty('--carte',(this.m=m)+'px')}
     x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,a,b);x.setTransform(s,0,0,s,(a-v[2]*s)/2-v[0]*s,(b-v[3]*s)/2-v[1]*s);x.globalAlpha=1;RT=this.t;p.f(Math.min(this.t,p.d??1e9));this.sale=false}
 }
 function tour(n){const dt=Math.min(.05,(n-avant)/1000||0);avant=n;let encore=false;
@@ -662,20 +662,18 @@ function tour(n){const dt=Math.min(.05,(n-avant)/1000||0);avant=n;let encore=fal
 function reveille(p){if(p)p.joue=true;if(!tourne){avant=performance.now();tourne=requestAnimationFrame(tour)}}
 /* ---------- page ---------- */
 const $=(s,e=document)=>e.querySelector(s),$$=(s,e=document)=>[...e.querySelectorAll(s)];
-let boutonHero;function heroBouton(){if(!boutonHero)return;const e=HE.e,t=boutonHero.dataset,fini=e=='vert';if(fini&&document.activeElement==boutonHero)$('#rejouer').focus({preventScroll:true});boutonHero.hidden=fini;boutonHero.textContent=e=='coupe'?t.rebrancher:e=='dehors'?t.brancher:t.retirer;const h=$('.haut'),n=$('#indice');if(h)h.dataset.etat=e;if(n)n.textContent=fini?n.dataset.vert:e=='coupe'?n.dataset.coupe:e=='copie'?n.dataset.copie:''}
+function heroBouton(){const h=$('.haut');if(h)h.dataset.etat=HE.e}
 function heroGeste(){if(!heroPlan)return;if(HE.e=='vert')return heroRejoue();const sec=CALME.matches,dehors=HE.e=='coupe'||HE.e=='dehors';HE.auto=0;HE.cible=dehors?0:DEHORS;
   if(sec||pause){if(sec&&!HE.p)HE.p=.45;HE.dy=HE.cible;HE.v=0;heroEtat(dehors?'copie':HE.p>0?'coupe':'dehors');HE.t=9;heroPlan.sale=true;return reveille()}reveille(heroPlan)}
 function demarre(){
   $$('[data-scene]').forEach(e=>{const p=new Plan(e);if(p.p.hero)heroPlan=p});
-  boutonHero=$('#geste');if(boutonHero){boutonHero.addEventListener('click',heroGeste);$('#rejouer').addEventListener('click',heroRejoue);heroBouton()}
+  if(heroPlan){$('#rejouer').addEventListener('click',heroRejoue);heroBouton()}
   /* la carte se tire à la souris ; au doigt, un appui suffit (le glissement reste au défilement) */
   if(heroPlan){const c=heroPlan.c,pos=e=>{const b=c.getBoundingClientRect(),s=heroPlan.ech,p=heroPlan.p;return[(e.clientX-b.left)/s+p.x0,(e.clientY-b.top)/s+heroPlan.y0]},sur=([X,Y])=>Math.abs(X-540)<HW/2+10&&Y>HS&&Y<HC+HE.dy+HH+10;let y0,d0,bouge;
     c.addEventListener('pointermove',e=>{const p=pos(e);if(HE.tenue){const d=d0+p[1]-y0;bouge=bouge||Math.abs(d-d0)>4;HE.dy=d<0?d*.12:d>330?330+(d-330)*.25:d;HE.v=0;reveille(heroPlan)}else c.style.cursor=sur(p)&&e.pointerType=='mouse'?'grab':''});
     c.addEventListener('pointerdown',e=>{const p=pos(e);if(!sur(p))return;if(e.pointerType!='mouse')return;e.preventDefault();HE.auto=0;HE.tenue=1;y0=p[1];d0=HE.dy;bouge=false;c.setPointerCapture(e.pointerId);c.style.cursor='grabbing'});
     const lache=()=>{if(!HE.tenue)return;HE.tenue=0;c.style.cursor='grab';if(!bouge)return heroGeste();HE.cible=HE.dy<SORTIE?0:DEHORS;reveille(heroPlan)};c.addEventListener('pointerup',lache);c.addEventListener('pointercancel',lache);
     c.addEventListener('click',e=>{if(e.pointerType&&e.pointerType!='mouse'&&sur(pos(e)))heroGeste()})}
-  /* arrêt de toutes les animations */
-  $$('.arret').forEach(b=>b.addEventListener('click',()=>{pause=!pause;$$('.arret').forEach(q=>{q.setAttribute('aria-pressed',pause);q.setAttribute('aria-label',pause?q.dataset.reprendre:q.dataset.arreter);q.title=q.getAttribute('aria-label')});if(!pause)reveille()}));
   /* le fil : une scène fixe à droite, qui change avec l'étape lue */
   const plateau=(sel,nom)=>{const el=$(sel);if(!el)return;const p=tous.find(q=>q.el==el);if(!p||p.n==nom)return;el.classList.add('change');clearTimeout(p.o);p.o=setTimeout(()=>{p.met(nom);el.dataset.scene=nom;el.classList.remove('change');if(p.vu)p.lance();else reveille()},CALME.matches?0:170)};
   const et=$$('.etape');if(et.length){const io2=new IntersectionObserver(l=>l.forEach(e=>{if(e.isIntersecting){et.forEach(q=>q.classList.toggle('lue',q==e.target));plateau('#plateau-fil',e.target.dataset.plan)}}),{rootMargin:'-48% 0px -48% 0px'});et.forEach(e=>io2.observe(e))}
