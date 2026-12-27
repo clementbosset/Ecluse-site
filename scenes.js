@@ -643,11 +643,11 @@ function toile(c){const g=c.getContext('2d');for(const n of['shadowBlur','shadow
 class Plan{
   constructor(el){this.el=el;this.c=document.createElement('canvas');this.c.setAttribute('aria-hidden','true');el.append(this.c);this.g=toile(this.c);this.t=0;this.vu=this.joue=this.sale=false;this.met(el.dataset.scene);tous.push(this);
     new ResizeObserver(()=>{this.sale=true;reveille()}).observe(el);
-    new IntersectionObserver(e=>{this.vu=e[e.length-1].isIntersecting;if(this.vu){if(!this.fait)this.lance();reveille()}},{threshold:el.dataset.seuil?+el.dataset.seuil:.45}).observe(el);
-    if(!this.p.hero&&this.p.d&&!el.dataset.fixe)el.addEventListener('pointerenter',()=>{if(!this.joue)this.lance()})}
-  met(n){this.n=n;this.p=PLANS[n];this.t=0;this.fait=false;this.joue=false;this.sale=true}
+    new IntersectionObserver(e=>{this.vu=e[e.length-1].isIntersecting;if(this.vu){if(!this.fait)this.lance();reveille()}},{threshold:el.dataset.seuil?+el.dataset.seuil:.45}).observe(el)}
+  /* une animation ne se joue qu'une fois : chaque scène garde son avancement jusqu'au rechargement de la page */
+  met(n){this.lu=this.lu||{};if(this.n)this.lu[this.n]=this.t;this.n=n;this.p=PLANS[n];this.t=this.lu[n]||0;this.fait=false;this.joue=false;this.sale=true}
   lance(){if(this.p.hero){this.fait=true;this.joue=true;if(CALME.matches){Object.assign(HE,{p:.45,dy:0,cible:0});heroEtat('copie');this.joue=false;this.sale=true}else if(HE.e=='dehors'){HE.auto=1;HE.t=0}return reveille()}
-    const fixe=CALME.matches||pause;this.fait=true;this.t=fixe?this.p.d:0;this.joue=!fixe&&this.p.d>0;this.sale=true;reveille()}
+    const fixe=CALME.matches||pause;this.fait=true;if(fixe)this.t=this.p.d;this.joue=this.t<this.p.d;this.sale=true;reveille()}
   dessine(){const r=Math.min(2,devicePixelRatio||1),w=this.el.clientWidth,h=this.el.clientHeight;if(!w||!h)return;const a=Math.round(w*r),b=Math.round(h*r);if(this.c.width!=a||this.c.height!=b){this.c.width=a;this.c.height=b}
     const p=this.p,lu=Math.max(960,p.h*a/b),v=p.hero?[p.x0,p.y-(lu*b/a-p.h)*.4,lu,lu*b/a]:p.v||[0,0,1080,1080],s=Math.min(a/v[2],b/v[3]);x=this.g;SE=s;BAL=null;this.ech=s/r;this.y0=v[1];if(p.hero){const m=Math.round((w-v[2]*s/r)/2+(540-v[0])*s/r);if(m!=this.m)this.el.parentNode.style.setProperty('--carte',(this.m=m)+'px')}
     x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,a,b);x.setTransform(s,0,0,s,(a-v[2]*s)/2-v[0]*s,(b-v[3]*s)/2-v[1]*s);x.globalAlpha=1;RT=this.t;p.f(Math.min(this.t,p.d??1e9));this.sale=false}
