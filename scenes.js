@@ -685,7 +685,7 @@ class Plan{
 }
 function tour(n){const dt=Math.min(.05,(n-avant)/1000||0);avant=n;let encore=false;
   for(const p of tous){if(!p.vu&&!p.sale)continue;
-    if(p.vu&&p.joue&&!pause){if(p.p.hero){heroAvance(dt);if(HE.e=='vert'&&HE.t>4&&HE.sortie&&!HE.tenue&&HE.dy==HE.cible)p.joue=false}else{p.t+=dt;if(p.t>=p.p.d){p.t=p.p.d;p.joue=false}}p.sale=true}
+    if(p.vu&&p.joue&&!pause){if(p.p.hero){heroAvance(dt);if(HE.e=='vert'&&HE.t>4&&HE.sortie&&!HE.tenue&&HE.dy==HE.cible)p.joue=false}else{const fin=p.p.d+(p.rab||0);p.t+=dt;if(p.t>=fin){p.t=fin;p.joue=false}if(p.suivi)p.suivi(p.t/fin)}p.sale=true}
     if(p.n=='fenetre'){let m=0;for(const k in FEN.k){const c=!FEN.v||FEN.v==k?1:0,d=c-FEN.k[k];if(Math.abs(d)>.004){FEN.k[k]+=d*Math.min(1,dt*11);m=1}else FEN.k[k]=c}if(m)p.sale=true;encore=encore||m}
     if(p.sale&&(p.vu||p.fait||p.p.d===0||p.p.hero))p.dessine();else if(p.sale&&p.el.clientWidth)p.dessine();
     encore=encore||p.vu&&p.joue&&!pause}
@@ -716,6 +716,14 @@ function demarre(){
     const ys=()=>et.map(e=>{const q=e.getBoundingClientRect();return Math.round(q.top+scrollY+q.height/2-(68+innerHeight)/2)});
     const suit=()=>{if(!r.offsetWidth)return;const y=ys(),n=et.length-1;let k=0;for(let i=0;i<n;i++)k+=Math.min(1,Math.max(0,(scrollY-y[i])/(y[i+1]-y[i])));const ici=Math.round(k);plein.style.clipPath='inset(0 0 '+(100-k/n*100)+'% 0)';pts.forEach((b,i)=>{b.classList.toggle('passe',k>i-.02);b.classList.toggle('ici',i==ici);i==ici?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current')})};
     addEventListener('scroll',suit,{passive:true});addEventListener('resize',suit);suit()}
+  /* « Gagnez du temps » : les trois scènes se lisent l'une après l'autre, en boucle ; un clic lance celle qu'on veut.
+     Écran étroit : une seule à la fois, barre en trois segments ; toucher l'animation passe à la suivante. */
+  const suite=$('.trois[data-lire]');if(suite&&!CALME.matches){const arts=$$('article',suite),ps=arts.map(q=>tous.find(p=>q.contains(p.el)));let ici=-1,attend;suite.classList.add('boucle');
+    const jauges=arts.map(q=>{const b=document.createElement('button');b.type='button';b.className='jauge';b.setAttribute('aria-label',suite.dataset.lire+' : '+$('h3',q).textContent.trim());b.innerHTML='<i></i>';$('[data-scene]',q).after(b);return b.firstChild});
+    const lit=i=>{clearTimeout(attend);const neuf=ici>=0;if(ici>=0)ps[ici].joue=false;ici=i;arts.forEach((q,k)=>{q.classList.toggle('lit',k==i);jauges[k].style.transform='scaleX(0)'});const p=ps[i],part=()=>{p.t=0;p.sale=true;p.el.classList.remove('change');reveille(p)};if(neuf){p.el.classList.add('change');attend=setTimeout(part,180)}else part()};
+    ps.forEach((p,i)=>{p.fait=true;p.t=p.p.d;p.sale=true;p.rab=.9;p.suivi=k=>{jauges[i].style.transform='scaleX('+k+')';if(k>=1)lit((i+1)%ps.length)}});
+    arts.forEach((q,i)=>q.addEventListener('click',e=>{if(i!=ici){if(!String(getSelection()))lit(i)}else if(SEUL.matches&&e.target.closest('[data-scene]'))lit((i+1)%ps.length)}));
+    lit(0)}
   const cas=$$('.cas > li');cas.forEach(li=>{const b=$('button',li);b.addEventListener('click',()=>{const o=b.getAttribute('aria-expanded')=='true',seul=matchMedia('(min-width:900px)').matches;if(o&&seul)return plateau('#plateau-cas',li.dataset.plan,1);cas.forEach(q=>{const v=q==li&&!o;q.classList.toggle('ouvert',v);$('button',q).setAttribute('aria-expanded',v)});if(!o){plateau('#plateau-cas',li.dataset.plan,1);/* téléphone : la scène est dans la section */const m=tous.find(q=>li.contains(q.el));if(m){m.t=0;m.fait=m.joue=false;m.sale=true;if(m.vu)m.lance()}}})});
   /* les questions : la réponse se déplie et se replie en douceur ; un clic en route repart de là où elle en est */
   $$('.questions details,.recit').forEach(d=>{const q=$('summary',d),c=d.lastElementChild;let a,b;q.addEventListener('click',e=>{if(CALME.matches||!d.animate)return;e.preventDefault();
