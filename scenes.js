@@ -354,7 +354,7 @@ function cable(d){const y=SY+16+d*92,w=128;x.save();x.beginPath();x.rect(0,SY-4,
   rr(UX-29,y+134,58,40,10);x.fillStyle='#39445a';x.fill();for(let i=0;i<3;i++){x.fillStyle='rgba(8,12,20,.5)';x.fillRect(UX-27,y+144+i*9,54,3)}
   const k=1-P(d,.05,.35);if(k>0)at(k,()=>{x.fillStyle=G(0,SY-4,0,SY+30,'rgba(2,5,10,.9)','rgba(2,5,10,0)');x.fillRect(UX-54,SY-4,108,36)});x.restore()}
 function tranche(r){const d=sorti(r,K.a1,K.b1),u=sorti(r,K.a2,K.b2),h=FLANC.h*ME;flanc(MY,ME,{prise:0});
-  const cy=SY-5;x.save();x.beginPath();x.rect(0,cy,W,H);x.clip();card(r,540,lerp(SY+349*ME-CHm,SY+14,d),CWm,CHm,{level:.42,orange:r>=K.a1-.05&&r<K.b1?1:0});const k=1-P(d,.05,.35);if(k>0)at(k,()=>{x.fillStyle=G(0,cy,0,cy+48,'rgba(2,5,10,1)','rgba(2,5,10,.5)','rgba(2,5,10,0)');x.fillRect(540-CWm/2,cy,CWm,50)});x.restore();
+  const cy=SY-5;x.save();x.beginPath();x.rect(0,cy,W,H);x.clip();card(r,540,lerp(SY+349*ME-CHm,SY+14,d),CWm,CHm,{level:.42,orange:r>=K.a1-.05&&r<K.b1?1:0});x.restore();const k=1-P(d,.05,.35);if(k>0)at(k,()=>{x.fillStyle=G(0,cy,0,cy+48,'rgba(2,5,10,1)','rgba(2,5,10,.5)','rgba(2,5,10,0)');x.fillRect(540-CWm/2-.5,cy-3,CWm+1,53)});
   cable(u);eclats(540,MY+h+26,CWm/2+6,d);eclats(UX,MY+h+20,66,u)}
 function carteD(r){const p=prog(r,K.a1,K.b1);if(r>=K.a1&&r<K.b1)sursaut(XT,YT,Z,r-K.a1,()=>tuileInterrompue(XT,YT,Z,'A7S','Sony A7S III · 54,3 Go restants'));else sursaut(XT,YT,Z,r-K.b1,()=>tuileCopie(XT,YT,Z,'A7S','Sony A7S III · 54,3 Go libres',Math.ceil(70*(1-p))+' s',.62,.62*p,[Math.ceil(12*(1-p)),Math.ceil(12*(1-p)),0]));}
 function disqueD(r){const p=prog(r,K.a2,K.b2),off=r>=K.a2&&r<K.b2;sursaut(XT,YT,Z,off?r-K.a2:r-K.b2,()=>off?tuileDisque(XT,YT,Z,'Principal','T7 Shield · déconnecté',{off:1,c:ORANGE,bas:'↓ A7S'}):tuileDisque(XT,YT,Z,'Principal','T7 Shield · 1,1 To libres',{plein:.45,bas:'↓ A7S',reste:Math.ceil(70*(1-p))+' s',flux:'w'}));}
@@ -613,7 +613,9 @@ function hero(){const h=HE,t=h.t,r=h.s,cy=HS-5,ed='54,3 Go libres',or=h.e=='coup
   /* le Mac : il s'efface vers le texte ; la prise HDMI et l'écran n'apparaissent que s'ils tiennent en entier */
   const he=FLANC.h*HM;flanc(HY,HM,{fin:CADRE[1]>1430?540+FLANC.fin*HM:4000,prise:CADRE[1]>1100,fondu:[CADRE[0],CADRE[0]+230]});
   /* la carte : cachée par la fente tant qu'elle est engagée */
-  x.save();x.beginPath();x.rect(-400,cy,3000,1400);x.clip();RT=r;card(r,540,HC+h.dy,HW,HH,{level:.5,orange:or,green:gr});const om=1-P(h.dy,20,90);if(om>0)at(om,()=>{x.fillStyle=G(0,cy,0,cy+48,'rgba(2,5,10,1)','rgba(2,5,10,.5)','rgba(2,5,10,0)');x.fillRect(540-HW/2,cy,HW,50)});x.restore();
+  x.save();x.beginPath();x.rect(-400,cy,3000,1400);x.clip();RT=r;card(r,540,HC+h.dy,HW,HH,{level:.5,orange:or,green:gr});x.restore();
+  /* l'ombre de la fente déborde un peu au-dessus de la découpe : sinon un liseré clair reste au bord */
+  const om=1-P(h.dy,20,90);if(om>0)at(om,()=>{x.fillStyle=G(0,cy,0,cy+48,'rgba(2,5,10,1)','rgba(2,5,10,.5)','rgba(2,5,10,0)');x.fillRect(540-HW/2-.5,cy-3,HW+1,53)});
   if(or&&t<.7)M12.eclats(540,HY+he+26,HW/2+6,(1-P(t,.35,.7))*P(t,0,.08));
   /* la tuile de l'app, au-dessus */
   const Y=552,z=3.2;BAL={r,t0:0,c:1};
