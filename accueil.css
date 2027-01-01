@@ -101,6 +101,12 @@ h1{font-size:clamp(46px,5.9vw,88px);line-height:1.02;letter-spacing:-.045em}h2{f
 /* le fil : étapes à gauche, une scène fixe à droite */
 .fil{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(30px,5vw,90px)}
 .etape{min-height:86vh;display:flex;flex-direction:column;justify-content:center}.etape .texte{margin-top:24px}.etape .carre{display:none}.etape:first-child,.etape:last-child{min-height:calc(100vh - 68px)}
+.fil>div:first-child,.fil>.parcours{grid-column:1;grid-row:1}.fil>.fixe{grid-column:2;grid-row:1}
+.parcours{position:sticky;top:68px;height:calc(100vh - 68px);width:24px;margin-left:-34px;align-self:start;display:grid;align-items:center}.parcours>div{position:relative;height:324px}
+.parcours i{position:absolute;inset:0;background:radial-gradient(circle,#3a4964 1.6px,transparent 2.1px) center -9px/24px 18px repeat-y}.parcours .plein{background-image:radial-gradient(circle,var(--bleu) 1.6px,transparent 2.1px)}
+.parcours button{position:absolute;left:0;width:24px;height:24px;margin-top:-12px;padding:0;border:0;background:none;cursor:pointer;border-radius:50%}.parcours button::before{content:"";position:absolute;inset:6px;border-radius:50%;background:#3a4964;outline:1.5px solid transparent;outline-offset:0;transition:background .25s,transform .35s var(--sort),outline-color .25s,outline-offset .35s var(--sort)}
+.parcours button:hover::before{transform:scale(1.2)}.parcours .passe::before{background:var(--bleu)}.parcours .ici::before{outline-color:var(--bleu);outline-offset:4px}.parcours .passe:last-child::before{background:var(--vert)}.parcours .ici:last-child::before{outline-color:var(--vert)}
+@media (min-width:1400px){.parcours{margin-left:-52px}}
 .fixe{position:sticky;top:68px;height:calc(100vh - 68px);display:grid;align-items:center}
 .plateau{width:100%;max-width:min(100%,calc(100vh - 130px));margin:auto;transition:opacity .16s}.plateau.change{opacity:0}
 
@@ -158,7 +164,7 @@ h1{font-size:clamp(46px,5.9vw,88px);line-height:1.02;letter-spacing:-.045em}h2{f
   .jeu{margin:26px calc(var(--marge)*-1) 0}.jeu [data-scene]{height:min(98vw,480px)}.gestes{margin-top:4px}
   .film{margin-inline:calc(var(--marge)*-1 + 10px)}.jaquette .titre h2{font-size:clamp(27px,8vw,52px)}.lire{min-height:46px;padding:0 18px 0 16px;font-size:16px}
   .sous-film{flex-direction:column-reverse;gap:4px;margin-top:10px}
-  .fixe{display:none}.fil{gap:0}.etape{min-height:0;padding-bottom:84px}.etape:last-child{padding-bottom:0}.etape .carre{display:block;order:-1;margin:0 -10px 26px}.etape .texte{margin-top:16px}
+  .fixe,.fil>.parcours{display:none}.fil{gap:0}.etape{min-height:0;padding-bottom:84px}.etape:last-child{padding-bottom:0}.etape .carre{display:block;order:-1;margin:0 -10px 26px}.etape .texte{margin-top:16px}
   .vue>div:first-child{order:2}.couleurs{margin-top:20px}
   .cas .carre{display:block;margin:0 -8px 24px}.cas .texte{padding:0 10px 18px 0;font-size:17px}
   .montage [data-scene]{margin-inline:-8px}.trois{grid-template-columns:1fr;gap:70px}.trois [data-scene]{margin-bottom:20px}
