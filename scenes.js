@@ -607,13 +607,13 @@ function heroEtat(e){HE.e=e;HE.t=0;heroBouton()}
 /* retour au début : la carte bleue, hors du Mac, puis elle se branche */
 function heroRejoue(){if(!heroPlan)return;Object.assign(HE,{p:0,cible:DEHORS,auto:1,sortie:0});heroEtat('dehors');if(CALME.matches||pause){Object.assign(HE,{dy:DEHORS,v:0,g:0});heroPlan.sale=true;if(CALME.matches)return reveille()}reveille(heroPlan)}
 function hero(){const h=HE,t=h.t,r=h.s,cy=HS-5,ed='54,3 Go libres',or=h.e=='coupe'?1:0,gr=h.g;
-  /* le Mac : il s'efface vers le texte ; la prise HDMI n'apparaît que si elle tient en entier */
-  const he=FLANC.h*HM;flanc(HY,HM,{fin:540+FLANC.fin*HM,prise:CADRE[1]>1100,fondu:[CADRE[0],CADRE[0]+230]});
+  /* le Mac : il s'efface vers le texte ; la prise HDMI et l'écran n'apparaissent que s'ils tiennent en entier */
+  const he=FLANC.h*HM;flanc(HY,HM,{fin:CADRE[1]>1430?540+FLANC.fin*HM:4000,prise:CADRE[1]>1100,fondu:[CADRE[0],CADRE[0]+230]});
   /* la carte : cachée par la fente tant qu'elle est engagée */
   x.save();x.beginPath();x.rect(-400,cy,3000,1400);x.clip();RT=r;card(r,540,HC+h.dy,HW,HH,{level:.5,orange:or,green:gr});const om=1-P(h.dy,20,90);if(om>0)at(om,()=>{x.fillStyle=G(0,cy,0,cy+48,'rgba(2,5,10,1)','rgba(2,5,10,.5)','rgba(2,5,10,0)');x.fillRect(540-HW/2,cy,HW,50)});x.restore();
   if(or&&t<.7)M12.eclats(540,HY+he+26,HW/2+6,(1-P(t,.35,.7))*P(t,0,.08));
   /* la tuile de l'app, au-dessus */
-  const Y=560,z=3.2;BAL={r,t0:0,c:1};
+  const Y=552,z=3.2;BAL={r,t0:0,c:1};
   if(h.e=='dehors')tuileDebranchee(HX,Y,z,'A7S','Sony A7S III · hier');
   else sursaut(HX,Y,z,h.e=='copie'?9:t,()=>{const n=Math.ceil(12*(1-h.p));
     if(h.e=='analyse')tuileAnalyse(HX,Y,z,'A7S','Sony A7S III · '+ed,.62,100*P(t,0,ANA));
@@ -645,7 +645,7 @@ const PLANS={
  ajout:{d:8.3,f:r=>{BAL={r,t0:0,c:1.05};C(1106,()=>R11.fenetreApp(r))}},
  retour:{d:4.4,f:r=>{const k=R13.K,q=r<1.9?r:r-1.9+k.s3;C(1037,()=>{R13.fenetreEj(q);if(q<k.s2)vers(q,-.1,k.ej,[720,1560],[R13.pX(399),R13.pY(219)],1,.4);else if(q<k.s4)vers(q,k.s3+.1,k.mo,[720,1560],[R13.pX(399),R13.pY(219)],1,.4)})}},
  logo:{d:2.7,v:[280,256,520,560],f:logo},
- hero:{hero:1,y:506,h:1010,x0:-66,f:hero}
+ hero:{hero:1,y:468,h:1010,x0:-66,f:hero}
 };
 /* ---------- moteur ---------- */
 const tous=[];/* titre au-dessus de l'illustration (même seuil que la feuille de style) : la scène se centre sur la carte et sa tuile */
@@ -663,7 +663,7 @@ class Plan{
   lance(){if(this.p.hero){this.fait=true;this.joue=true;if(CALME.matches){Object.assign(HE,{p:.45,dy:0,cible:0});heroEtat('copie');this.joue=false;this.sale=true}else if(HE.e=='dehors'){HE.auto=1;HE.t=0}return reveille()}
     const fixe=CALME.matches||pause;this.fait=true;if(fixe)this.t=this.p.d;this.joue=this.t<this.p.d;this.sale=true;reveille()}
   dessine(){const r=Math.min(2,devicePixelRatio||1),w=this.el.clientWidth,h=this.el.clientHeight;if(!w||!h)return;const a=Math.round(w*r),b=Math.round(h*r);if(this.c.width!=a||this.c.height!=b){this.c.width=a;this.c.height=b}
-    const p=this.p,lu=Math.max(960,p.h*a/b),v=p.hero?[SEUL.matches?540-lu/2:p.x0+122*clamp((lu-1040)/140)+90*clamp((lu-1190)/120),p.y-(lu*b/a-p.h)*.4,lu,lu*b/a]:p.v||[0,0,1080,1080],s=Math.min(a/v[2],b/v[3]);x=this.g;SE=s;BAL=null;this.ech=s/r;this.x0=v[0];this.y0=v[1];CADRE=[v[0],v[0]+v[2]];if(p.hero){const m=Math.round((w-v[2]*s/r)/2+(540-v[0])*s/r);if(m!=this.m)this.el.parentNode.style.setProperty('--carte',(this.m=m)+'px')}
+    const p=this.p,lu=Math.max(960,p.h*a/b),v=p.hero?[SEUL.matches?540-lu/2:p.x0+122*clamp((lu-1040)/140)+90*clamp((lu-1190)/50),p.y-(lu*b/a-p.h)*.4,lu,lu*b/a]:p.v||[0,0,1080,1080],s=Math.min(a/v[2],b/v[3]);x=this.g;SE=s;BAL=null;this.ech=s/r;this.x0=v[0];this.y0=v[1];CADRE=[v[0],v[0]+v[2]];if(p.hero){const m=Math.round((w-v[2]*s/r)/2+(540-v[0])*s/r);if(m!=this.m)this.el.parentNode.style.setProperty('--carte',(this.m=m)+'px')}
     x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,a,b);x.setTransform(s,0,0,s,(a-v[2]*s)/2-v[0]*s,(b-v[3]*s)/2-v[1]*s);x.globalAlpha=1;RT=this.t;p.f(Math.min(this.t,p.d??1e9));this.sale=false}
 }
 function tour(n){const dt=Math.min(.05,(n-avant)/1000||0);avant=n;let encore=false;

@@ -40,11 +40,12 @@ h1{font-size:clamp(46px,5.9vw,88px);line-height:1.02;letter-spacing:-.045em}h2{f
 .haut .large{width:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center}
 .haut .dit{position:relative;z-index:1;max-width:620px}
 .haut .texte{margin-top:28px;max-width:25em}
-.haut::before{content:"";position:absolute;left:46%;top:4%;width:52vw;aspect-ratio:1;pointer-events:none;background:radial-gradient(closest-side,rgb(var(--halo,61 151 255)/.17),transparent);transition:opacity .5s}
-.haut[data-etat=coupe]{--halo:255 169 64}.haut[data-etat=vert]{--halo:62 224 122}.haut[data-etat=dehors]::before{opacity:.35}
+/* le halo suit la carte : --carte est posée par scenes.js */
+.jeu::before{content:"";position:absolute;left:var(--carte,50%);top:54%;width:min(58vw,1000px);aspect-ratio:1;transform:translate(-50%,-50%);pointer-events:none;background:radial-gradient(closest-side,rgb(var(--halo,61 151 255)/.17),transparent);transition:opacity .5s}
+.haut[data-etat=coupe]{--halo:255 169 64}.haut[data-etat=vert]{--halo:62 224 122}.haut[data-etat=dehors] .jeu::before{opacity:.35}
 .jeu{position:relative;margin-right:calc((min(1280px,100vw) - 100vw)/2 - var(--marge))}
-.jeu [data-scene]{height:clamp(460px,68vh,660px)}
-.gestes{display:flex;align-items:center;gap:10px;margin:0 0 0 calc(var(--carte,50%) - 22px);position:relative}
+.jeu [data-scene]{position:relative;height:clamp(460px,68vh,660px)}
+.gestes{display:flex;align-items:center;gap:10px;margin:-14px 0 0 calc(var(--carte,50%) - 22px);position:relative}
 [hidden]{display:none!important}
 .rejouer,.rejouer:hover{width:44px;padding:0;background:none;box-shadow:none}.rejouer{color:#6d7c96;transition:color .15s}.rejouer:hover{color:var(--texte)}.rejouer svg{transition:transform .5s var(--sort)}.rejouer:hover svg{transform:rotate(-180deg)}
 
@@ -153,7 +154,7 @@ h1{font-size:clamp(46px,5.9vw,88px);line-height:1.02;letter-spacing:-.045em}h2{f
 @media (max-width:899px){
   :root{--marge:22px;--air:clamp(96px,22vw,140px)}
   .haut{min-height:0;padding-top:34px}.haut .large,.fil,.vue,.duo,.montage,.tarif,.questions{grid-template-columns:minmax(0,1fr)}
-  .haut::before{left:0;top:44%;width:100%}.haut .texte{margin-top:20px}.inscription{margin-top:26px;max-width:none}
+  .jeu::before{width:110%}.haut .texte{margin-top:20px}.inscription{margin-top:26px;max-width:none}
   .jeu{margin:26px calc(var(--marge)*-1) 0}.jeu [data-scene]{height:min(98vw,480px)}.gestes{margin-top:4px}
   .film{margin-inline:calc(var(--marge)*-1 + 10px)}.jaquette .titre h2{font-size:clamp(27px,8vw,52px)}.lire{min-height:46px;padding:0 18px 0 16px;font-size:16px}
   .sous-film{flex-direction:column-reverse;gap:4px;margin-top:10px}
