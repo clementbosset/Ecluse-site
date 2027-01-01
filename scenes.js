@@ -581,6 +581,8 @@ function logo(s){const w=400,u=w/LW,X=540-w/2,Y=286,a=out(P(s,0,.5)),m=64*(1-sin
 /* la fenêtre du projet, en entier ; les tuiles hors de la famille choisie s'effacent */
 const FA=[['A7S','b'],['ZVE1','v'],['AIR3','b'],['MIC1','o'],['FPV','g'],['MIC2','g'],['ACTION','g'],['X4','g']],FEN={v:null,k:{g:1,b:1,o:1,v:1,d:1}},FH=664;
 const placeTuile=i=>[TX[i%2],232+106*(i>>1)];
+/* zones de survol jointives, jusqu'aux bords de la fenêtre : d'une tuile à l'autre, on ne passe jamais par le vide */
+const tuileSous=(X,Y)=>X<0||X>PW||Y<222||Y>FH?null:FA[2*clamp(Math.floor((Y-227)/106),0,3)+(X>PW/2?1:0)][1];
 function fenetreProjet(r){const a=(k,f)=>at(.16+.84*FEN.k[k],f),q=.3+.05*r;
   x.save();x.shadowColor='rgba(0,0,0,.6)';x.shadowBlur=34;x.shadowOffsetY=16;rr(0,0,PW,FH,13);x.fillStyle='#0e131d';x.fill();x.restore();
   fenApp(0,0,1,FH,NOM,0,()=>{sectionT('DISQUES',56,1);filet(188);sectionT('APPAREILS',214)},0);
@@ -701,7 +703,7 @@ function demarre(){
   /* la fenêtre : couleurs et tuiles se répondent */
   const leg=$$('.couleurs button'),choisit=v=>{if(FEN.v==v)return;FEN.v=v;leg.forEach(b=>b.setAttribute('aria-pressed',b.dataset.c==v));reveille()};let fixe=null;
   leg.forEach(b=>{b.addEventListener('pointerenter',e=>{if(e.pointerType=='mouse')choisit(b.dataset.c)});b.addEventListener('pointerleave',e=>{if(e.pointerType=='mouse')choisit(fixe)});b.addEventListener('click',()=>{fixe=fixe==b.dataset.c?null:b.dataset.c;choisit(fixe)})});
-  const fp=tous.find(p=>p.n=='fenetre');if(fp){fp.c.addEventListener('pointermove',e=>{if(e.pointerType!='mouse')return;const b=fp.c.getBoundingClientRect(),v=fp.p.v,X=(e.clientX-b.left)/fp.ech+v[0],Y=(e.clientY-b.top)/fp.ech+v[1];let k=fixe;FA.forEach((f,i)=>{const[a,c]=placeTuile(i);if(X>a&&X<a+TW&&Y>c&&Y<c+96)k=f[1]});choisit(k)});fp.c.addEventListener('pointerleave',()=>choisit(fixe))}
+  const fp=tous.find(p=>p.n=='fenetre');if(fp){fp.c.addEventListener('pointermove',e=>{if(e.pointerType!='mouse')return;const b=fp.c.getBoundingClientRect(),v=fp.p.v,X=(e.clientX-b.left)/fp.ech+v[0],Y=(e.clientY-b.top)/fp.ech+v[1];choisit(tuileSous(X,Y)??fixe)});fp.c.addEventListener('pointerleave',()=>choisit(fixe))}
   /* lien vers l'inscription : le champ est prêt à écrire */
   $$('a[href="#prevenir"]').forEach(a=>a.addEventListener('click',()=>setTimeout(()=>{const i=$('#prevenir input[type=email]');if(i&&matchMedia('(pointer:fine)').matches)i.focus({preventScroll:true})},700)));
   /* d'où vient l'inscrit : ?s=ig, tt, yt ou dm dans le lien, sans cookie ; suit le changement de langue, part dans le champ SOURCE de Brevo */
