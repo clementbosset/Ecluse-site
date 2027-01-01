@@ -198,10 +198,17 @@ function tuileInterrompue(X,Y,z,nom,sub){appTile(X,Y,z,{off:1},()=>{sdIcon(13.5,
   x.beginPath();x.arc(18.6,76.5,5,0,7);x.lineWidth=.95;x.strokeStyle=ORANGE;x.stroke();x.lineCap='round';x.lineWidth=1.1;x.beginPath();x.moveTo(17,74.6);x.lineTo(17,78.4);x.moveTo(20.2,74.6);x.lineTo(20.2,78.4);x.stroke();pt('Interrompue · Éjectée',29.6,80.75,12,ORANGE)})}
 let BAL=null;
 function balayage(sens,h=TH){if(!BAL||!sens)return;const u=(BAL.r-BAL.t0)/BAL.c+1e-6,p=u-Math.floor(u),k=h*Math.min(p/.78,1);x.save();rr(1,1,TW-2,h-2,9);x.clip();x.fillStyle=`rgba(61,151,255,${.2*(1-p)})`;x.fillRect(0,sens=='r'?h-k:0,TW,k);x.restore()}
+/* la copie, comme dans l'app : les vidéos, puis les proxies, puis les photos ; un compteur à zéro s'efface et les suivants glissent à gauche.
+   n : nombre de chaque sorte ; d : durée d'un fichier de chaque sorte ; s : secondes écoulées, les vraies. Rend [reste, effacé 0 → 1] par sorte */
+const duree=(n,d)=>n.reduce((t,k,i)=>t+k*d[i],0);
+const fichiers=(n,d,s)=>{let t=0;return n.map((k,i)=>{const a=t;t+=k*d[i];return k?[clamp(k-Math.floor((s-a)/d[i]+1e-6),1,k),P(s,t,t+.2)]:[0,1]})};
+/* carte retirée en route : seul le fichier coupé est refait */
+const reprise=(n,d,s)=>{let t=0;for(let i=0;i<n.length;i++){const f=k=>t+k*d[i];if(s<f(n[i]))return f(Math.max(0,Math.floor((s-t)/d[i]+1e-6)));t=f(n[i])}return t};
+const reste=s=>s<59.5?Math.max(1,Math.ceil(s-1e-6))+' s':Math.round(s/60)+' min';
 function tuileCopie(X,Y,z,nom,sub,reste,plein,vert,n){appTile(X,Y,z,{c:BLUE,active:1,glow:.67},()=>{balayage('r');sdIcon(13.5,14.5,GRIS,'#141e31');pt(nom,30.4,25,13,CLAIR,700);x.save();T(reste,TW-12,24.5,11,GRIS,{w:300,a:'right'});x.restore();pt(sub,12.3,40,11,'#919db2');
   bar(12,49.5,TW-24,4,plein);if(vert>0){x.save();rr(12,49.5,(TW-24)*plein,4,2);x.clip();rr(12,49.5,Math.max(4,(TW-24)*vert),4,2);x.fillStyle=G(12,0,TW-12,0,GREEN,'#74e8b0');x.fill();x.restore()}
   x.fillStyle='rgba(255,255,255,.32)';x.fillRect(12+(TW-24)*.855,49.5,1.5,4);
-  if(n)n.forEach((v,i)=>v&&compteur(i,v))})}
+  let X0=0;if(n)n.forEach(([v,k],i)=>{const g=out(k);at(1-g,()=>{x.translate(X0-44*i,0);if(g>0){const a=26+44*i,e=1-.3*g;x.translate(a,76.5);x.scale(e,e);x.translate(-a,-76.5)}compteur(i,v)});X0+=44*(1-g)})})}
 function compteur(i,n,c=GRIS,fond='#141e31'){const y=76.5;x.strokeStyle=c;x.lineWidth=.95;x.lineJoin='round';
   if(i==0){rr(13.6,y-3.9,8.6,7.8,1.6);x.stroke();x.beginPath();x.moveTo(22.2,y-1.4);x.lineTo(25.6,y-3.4);x.lineTo(25.6,y+3.4);x.lineTo(22.2,y+1.4);x.stroke()}
   if(i==1){rr(60.4,y-2.4,9.6,6.6,1.6);x.stroke();x.beginPath();x.moveTo(58,y+1.6);x.lineTo(58,y-3.2);x.arcTo(58,y-4.8,59.6,y-4.8,1.6);x.lineTo(67,y-4.8);x.stroke()}
@@ -356,7 +363,9 @@ function cable(d){const y=SY+16+d*92,w=128;x.save();x.beginPath();x.rect(0,SY-4,
 function tranche(r){const d=sorti(r,K.a1,K.b1),u=sorti(r,K.a2,K.b2),h=FLANC.h*ME;flanc(MY,ME,{prise:0});
   const cy=SY-5;x.save();x.beginPath();x.rect(0,cy,W,H);x.clip();card(r,540,lerp(SY+349*ME-CHm,SY+14,d),CWm,CHm,{level:.42,orange:r>=K.a1-.05&&r<K.b1?1:0});x.restore();const k=1-P(d,.05,.35);if(k>0)at(k,()=>{x.fillStyle=G(0,cy,0,cy+48,'rgba(2,5,10,1)','rgba(2,5,10,.5)','rgba(2,5,10,0)');x.fillRect(540-CWm/2-.5,cy-3,CWm+1,53)});
   cable(u);eclats(540,MY+h+26,CWm/2+6,d);eclats(UX,MY+h+20,66,u)}
-function carteD(r){const p=prog(r,K.a1,K.b1);if(r>=K.a1&&r<K.b1)sursaut(XT,YT,Z,r-K.a1,()=>tuileInterrompue(XT,YT,Z,'A7S','Sony A7S III · 54,3 Go restants'));else sursaut(XT,YT,Z,r-K.b1,()=>tuileCopie(XT,YT,Z,'A7S','Sony A7S III · 54,3 Go libres',Math.ceil(70*(1-p))+' s',.62,.62*p,[Math.ceil(12*(1-p)),Math.ceil(12*(1-p)),0]));}
+const ND=[6,6,2],DD=[1.5,.4,.4];
+function carteD(r){if(r>=K.a1&&r<K.b1)return sursaut(XT,YT,Z,r-K.a1,()=>tuileInterrompue(XT,YT,Z,'A7S','Sony A7S III · 54,3 Go restants'));
+  const t=duree(ND,DD),v=r<K.a1?3.6+r:reprise(ND,DD,3.6+K.a1)+r-K.b1;sursaut(XT,YT,Z,r-K.b1,()=>tuileCopie(XT,YT,Z,'A7S','Sony A7S III · 54,3 Go libres',reste(t-v),.62,(.3+.32*v/t)*(r<K.a1?1:out(P(r,K.b1,K.b1+.3))),fichiers(ND,DD,v)))}
 function disqueD(r){const p=prog(r,K.a2,K.b2),off=r>=K.a2&&r<K.b2;sursaut(XT,YT,Z,off?r-K.a2:r-K.b2,()=>off?tuileDisque(XT,YT,Z,'Principal','T7 Shield · déconnecté',{off:1,c:ORANGE,bas:'↓ A7S'}):tuileDisque(XT,YT,Z,'Principal','T7 Shield · 1,1 To libres',{plein:.45,bas:'↓ A7S',reste:Math.ceil(70*(1-p))+' s',flux:'w'}));}
 function verif(r){const l=P(r,K.lit,K.lit+.75),o=r>=K.ok,h='8F3A';[['Original',90],['Copie',570]].forEach(([n,X],i)=>{T(n,X+4,740,44,'#dfe6f2',{w:600});shot(X,770,420,236,16,3,1);if(l>0&&l<1){const y=770+236*l;x.save();rr(X,770,420,236,16);x.clip();x.fillStyle=G(0,y-90,0,y,'rgba(61,151,255,0)','rgba(61,151,255,.4)');x.fillRect(X,y-90,420,90);x.fillStyle='#9fd0ff';x.fillRect(X,y-2,420,4);x.restore()}
     [...h].forEach((c,q)=>{const fx=l*4>q+.4;if(l>q*.1)T(fx?c:'0123456789ABCDEF'[(Math.floor(r*30)*7+q*5+i*3)%16],X+90+q*62,1130,92,!fx?'#6f7d95':o?GREEN:'#c9d2e3',{f:'ui-monospace,"SF Mono",Menlo',w:600})})});
@@ -401,7 +410,7 @@ function coller(r){const s=r-K.s5,e=out(P(r,K.s5,K.s5+.4)),c=r>=K.col,k=c?spr(r-
     key(330,1220,200,'⌘',p);key(550,1220,200,'V',p)})}
 function carteT(r){if(r<K.cop+.2)at(1-P(r,K.cop,K.cop+.2),()=>{mac();macCard(r,lerp(1060,CY0,io(P(r,-.1,K.pr))),{level:.42})});
   if(r>=K.cop){const k=spr(r-K.cop,1.3,9),q=P(r,K.cop+.1,K.ej);at(P(r,K.cop,K.cop+.12),()=>{x.translate(0,(1-k)*90);
-    if(r<K.ej)tuileCopie(XT,YT+40,Z,'A7S','Sony A7S III · 54,3 Go libres',Math.max(1,Math.ceil(48*(1-q)))+' s',.62,.62*q,[Math.ceil(12*(1-q)),Math.ceil(12*(1-q)),Math.ceil(4*(1-q))]);
+    if(r<K.ej)tuileCopie(XT,YT+40,Z,'A7S','Sony A7S III · 54,3 Go libres',reste(8*(1-q)),.62,.62*q,fichiers([4,4,2],[1.4,.35,.5],8*q));
     else sursaut(XT,YT+40,Z,r-K.ej,()=>tuileFormatable(XT,YT+40,Z,'A7S','Sony A7S III · 54,3 Go restants',.5+.5*Math.cos((r-K.ej)*3),P(r,K.ej,K.ej+.2)))})}}
 function musique(r){const h=out(P(r,K.son-.25,K.son)),e=r>=K.pose;if(!e)tuileAssets(XT,YT+40,Z,'Golden_Hour_Final.wav','MUSIC',{hl:h,app:appui(r,K.clic),dep:r>=K.clic+.1});
   else{const k=spr(r-K.pose,1.7,8);at(P(r,K.pose,K.pose+.1),()=>{const s=lerp(.8,1,k);x.translate(540,930);x.scale(s,s);x.translate(-540,-930);mdir(390,700,300);T('MUSIC',540,1026,58,'#fff',{w:700,a:'center'});rr(240,1070,600,96,22);x.fillStyle='#141c29';x.fill();x.lineWidth=2;x.strokeStyle='#33435e';x.stroke();[5,11,7,14,9,12,5].forEach((v,i)=>trait('#7dbcff',5,[[[278+i*11,1118-v*1.6],[278+i*11,1118+v*1.6]]]));T('Golden_Hour_Final.wav',372,1132,40,'#f0f3f8',{w:600})})}}
@@ -437,7 +446,7 @@ function projet(r){const k=io(P(r,K.s2-.15,K.s2+.45)),z0=2.1,X0=EC[0]+(EC[2]-466
   const pts=[[K.s2+.1,[900,1500]],[K.plus,[XC+19*ZC,YC+24*ZC]],[K.oui,[XC+190*ZC,YC+25*ZC]],[K.t7,[480,1100]],[K.cre,[820,1300]]];if(r>K.s2+.1&&r<K.cre+.4){let j=0;while(j<pts.length-1&&r>pts[j+1][0]+.12)j++;const[A,B]=[pts[j],pts[Math.min(j+1,pts.length-1)]],m=io(P(r,A[0]+(j?.15:0),B[0]-.1)),h=P(r,K.nom,K.nom+.15)*(1-P(r,K.ent,K.ent+.15));at(P(r,K.s2+.1,K.s2+.25)*(1-P(r,K.cre+.2,K.cre+.4))*(1-h),()=>pointeur(lerp(A[1][0],B[1][0],m),lerp(A[1][1],B[1][1],m),1.1*(1-.12*Math.max(...[K.plus,K.oui,K.t7,K.cre].map(t=>appui(r,t))))))}}
 const ZT=4.5,XT=540-TW*ZT/2,YT=700;
 function branche(r){if(r<K.tu+.1)at(P(r,K.s3,K.s3+.15)*(1-P(r,K.tu-.1,K.tu+.1)),()=>{mac();macCard(r,lerp(1400,CY0,io(P(r,K.s3+.05,K.pr))),{level:.62})});
-  if(r>=K.tu&&r<K.fi)at(1-P(r,K.fi-.18,K.fi),()=>{const k=spr(r-K.tu,1.3,9),a=K.tu+.85;x.translate(0,(1-k)*90);at(P(r,K.tu,K.tu+.12),()=>{if(r<a)tuileAnalyse(XT,YT,ZT,'A7S','Sony A7S III · 54,3 Go libres',.62,100*P(r,K.tu,a));else{const q=P(r,a,a+7);tuileCopie(XT,YT,ZT,'A7S','Sony A7S III · 54,3 Go libres',Math.ceil(48*(1-q))+' s',.62,.62*(.55+.45*q),[3,3,0])}})})}
+  if(r>=K.tu&&r<K.fi)at(1-P(r,K.fi-.18,K.fi),()=>{const k=spr(r-K.tu,1.3,9),a=K.tu+.85;x.translate(0,(1-k)*90);at(P(r,K.tu,K.tu+.12),()=>{if(r<a)tuileAnalyse(XT,YT,ZT,'A7S','Sony A7S III · 54,3 Go libres',.62,100*P(r,K.tu,a));else{const n=[3,3,0],d=[2,.5,1],v=r-a,t=duree(n,d);tuileCopie(XT,YT,ZT,'A7S','Sony A7S III · 54,3 Go libres',reste(t-v),.62,(.5+.12*v/t)*out(P(v,0,.3)),fichiers(n,d,v))}})})}
 function nouveaux(r){SEL='T7 Shield';CARTE=CAM;panel();head('A7S',['202701_MARIAGE…','FOOTAGE','A7S']);x.save();x.beginPath();x.rect(HP.x+SB+4,LY-2,HP.w-SB-6,HP.h-212);x.clip();for(let i=0;i<7;i++){const y=LY+i*RH;if(i%2){rr(HP.x+SB+14,y+4,HP.w-SB-28,RH-8,14);x.fillStyle='rgba(255,255,255,.035)';x.fill()}
     if(i<4)at(.42,()=>row(y,`C05${12+i}.MP4`,{file:1,right:'Déjà copié'}));else{const t=K.fi+.3+(i-4)*.4,k=out(P(r,t,t+.35));at(k,()=>{x.translate((1-k)*160,0);rr(HP.x+SB+14,y+4,HP.w-SB-28,RH-8,14);x.fillStyle='rgba(61,151,255,.24)';x.fill();row(y,`C05${12+i}.MP4`,{file:1,right:'Nouveau',rc:'#8cc4ff'})})}}x.restore()}
 function copies(r){const g=r-K.s4;card(r,540,640,240,304,{level:.62});for(let i=0;i<5;i++){const u=((g*1.5+i/5)%1);at(Math.sin(Math.PI*u)*P(g,.1,.4)*(1-P(g,2.2,2.5)),()=>{x.beginPath();x.arc(540+Math.sin(i*9)*50,955+u*100,9+3*Math.sin(i*5),0,7);x.fillStyle='#62b8f0';x.fill()})}
@@ -459,7 +468,7 @@ function mac(a=1,dy=0){at(a,()=>{x.translate(0,dy);flanc(SLOT.y-FLANC.s,1,{prise
 function tuileNouveau(X,Y,z){appTile(X,Y,z,{c:ORANGE,breath:.5+.5*Math.sin(RT*3)},()=>{sdIcon(13.5,14.5,GRIS,'#1a1c22');rr(26,13,44,16,4);x.fillStyle='#0b0d12';x.fill();x.lineWidth=.5;x.strokeStyle='rgba(255,255,255,.12)';x.stroke();pt('MIC1',30.4,25,13,'#fff',700);pt('Lark Max 2',12.3,40,11,'#919db2');x.font=`400 11px ${UI}`;const w=mes('Lark Max 2').width;pt(' · ',12.3+w,40,11,'#919db2');pt('Nouveau !',21.5+w,40,11,ORANGE,500);bar(12,49.5,TW-24,4,.22);x.fillStyle='rgba(255,255,255,.32)';x.fillRect(12+(TW-24)*.875,49.5,1.5,4);
     rr(37.5,62,116,22,7);x.fillStyle='rgba(0,0,0,.45)';x.fill();x.strokeStyle='rgba(255,255,255,.14)';x.stroke();rr(39.5,64,67.5,18,5);x.fillStyle='rgba(255,255,255,.16)';x.fill();T('Ajouter',73.2,77.2,12,'#fff',{w:600,a:'center'});const c='rgba(255,255,255,.45)',a=123,b=68;x.strokeStyle=c;x.lineWidth=1.2;x.lineCap='round';x.beginPath();x.moveTo(a,b+5);x.quadraticCurveTo(a+7,b-3,a+14,b+5);x.quadraticCurveTo(a+7,b+13,a,b+5);x.stroke();x.beginPath();x.arc(a+7,b+5,2,0,7);x.fillStyle=c;x.fill();trait(c,1.2,[[[a+2,b-1],[a+12,b+11]]])})}
 /* ---------- scènes des réels ---------- */
-const R10=(()=>{const K={s2:3.95,lien:4.45,s3:5.65,c1:5.2,v1:6.5,s4:7,s5:9.9,lien2:10.3,c2:10.9,v2:12.45,un:12.75,fp:13.55,fin:13.65};
+const R10=(()=>{const K={s2:3.95,lien:4.45,s3:5.65,c1:5.2,v1:8.4,s4:7,s5:9.9,lien2:10.3,c2:10.9,v2:12.45,un:12.75,fp:13.55,fin:13.65};
 const Z=2.5,XA=50,XB=554,YT=680,FY=1040;
 const RU=[['C0430.MP4',3],['C0431.MP4',1],['C0432.MP4',2]],DR=[['DJI_0021.MP4',0],['DJI_0022.MP4',4],['DJI_0023.MP4',5]];
 function cartes(r){[[285,'Carte 1'],[795,'Carte 2']].forEach(([cx,n],i)=>{const k=1-(1-out(P(r,.05*i-.4,.4+.05*i)))*.5;card(r,cx,650+(1-k)*60,250,316,{level:.42});T(n,cx,1026,40,'#dfe6f2',{w:600,a:'center'});
@@ -467,7 +476,7 @@ function cartes(r){[[285,'Carte 1'],[795,'Carte 2']].forEach(([cx,n],i)=>{const 
   RU.forEach((f,q)=>at(P(r,2.4+q*.16,2.6+q*.16),()=>{const y=1064+q*138+62;x.beginPath();x.arc(540,y,27,0,7);x.fillStyle='rgba(61,151,255,.2)';x.fill();trait('#8fc2ff',5,[[[529,y-6],[551,y-6]],[[529,y+6],[551,y+6]]])}))}
 function duo(r,o){const{n,m,tl,tc,tv,ru,dossier,par}=o,u=o.un?io(P(r,o.un,o.un+.45)):0,q=P(r,tc,tv);
   const X1=lerp(XA,540-TW*Z/2,u),X2=lerp(XB,540-TW*Z/2,u),lk=spr(r-tl,1.7,8);
-  if(u<1){[X1,X2].forEach((X,i)=>{const f=par[i];if(i==0){if(r<tc)tuileCarte(X,YT,Z,n,m,'Analyse…',{plein:.55});else if(q<1)tuileCopie(X,YT,Z,n,m,Math.max(1,Math.ceil(24*(1-q)))+' s',.55,.55*q,[Math.ceil(f*(1-q)),Math.ceil(f*(1-q)),0]);else tuileFormatable(X,YT,Z,n,m,.5,P(r,tv,tv+.2))}
+  if(u<1){[X1,X2].forEach((X,i)=>{const f=par[i];if(i==0){if(r<tc)tuileCarte(X,YT,Z,n,m,'Analyse…',{plein:.55});else if(q<1)tuileCopie(X,YT,Z,n,m,reste(tv-r),.55,.55*q,fichiers([f,f,0],[(tv-tc)*.84/f,(tv-tc)*.16/f,1],r-tc));else tuileFormatable(X,YT,Z,n,m,.5,P(r,tv,tv+.2))}
       else if(r<tv+.12||!o.miroir&&r<tv+.12)tuileCarte(X,YT,Z,n,m,'En attente',{plein:.55});else tuileFormatable(X,YT,Z,n,m,.5,P(r,tv+.12,tv+.32));
       if(lk>0)famille(X,YT,Z,n,i+1,clamp(lk*1.4),i?r>=tv+.12:q>=1)});
     if(r>tl&&u<=0){const g=1-P(r,tl+.5,tl+1);at(clamp(lk),()=>{x.save();x.translate(540,YT+120);x.scale(lk,lk);x.beginPath();x.arc(0,0,31,0,7);x.fillStyle='#0f1726';x.fill();x.lineWidth=4;x.strokeStyle=mix('#5d708f',BLUE,g);x.stroke();lienIc(0,0,'#cfe5ff',3.1);x.restore()})}}
@@ -489,7 +498,7 @@ function fenetre(f){SEL='T7 Shield';CARTE=CAM;panel();head('FOOTAGE',['T7 Shield
 const jour=(Y,n,o)=>row(Y,n,o),arbre=(r,t,J,o)=>fenetre(()=>{['20270112','20270113'].forEach((n,i)=>row(LY+i*RH,n));[[J,{ouv:1,...o}],['A7S',{ouv:1,ind:38}],['C0571.MP4',{file:1,ind:76}],['C0572.MP4',{file:1,ind:76}],['C0573.MP4',{file:1,ind:76}]].forEach(([n,p],i)=>{const s=t+i*.1,k=out(P(r,s,s+.35));at(k,()=>row(LY+(2+i)*RH+(1-k)*46,n,p))})});
 const Z=4.6,XT=540-TW*Z/2,YT=600;
 function question(r){tuileHorloge(XT,YT,Z,'A7S','Sony A7S III · 54,3 Go libres',['6 rushs datés du','14/02/2027, dans le futur. Les','ranger au jour du tournage ?'],'Au 14/01','Au 14/02',io(P(r,K.ouvre,K.ouvre+.35)),0,appui(r,K.clic))}
-function copie(r){const q=P(r,K.clic+.1,K.s5+1.5);tuileCopie(XT,YT,Z,'A7S','Sony A7S III · 54,3 Go libres',Math.ceil(42*(1-q))+' s',.62,.62*q,[6,6,0])}
+function copie(r){const n=[6,6,0],d=[1.5,.4,1],v=r-K.clic-.1,t=duree(n,d);tuileCopie(XT,YT,Z,'A7S','Sony A7S III · 54,3 Go libres',reste(t-v),.62,(.3+.32*v/t)*out(P(v,0,.3)),fichiers(n,d,v))}
 return{K,ecran,calendrier,question,copie,arbre}})();
 const R18=(()=>{const K={q:[.6,1.95,2.8],s2:3.6,out:5.05,mac:5.3,pr:6.15,s3:6.65,ana:6.8,zo:9.15,ok:11.55,s4:12.5,ext:12.75,s5:14.05,ext2:15.35,fp:17.15,fin:17.25};
 const CA=[330,760,CW,CH,30,'#0e1420'],Q=[['Copiée ?',300,850,-.06],['En entier ?',800,1010,.05],['Formatable ?',320,1210,-.04]];
@@ -583,13 +592,13 @@ const FA=[['A7S','b'],['ZVE1','v'],['AIR3','b'],['MIC1','o'],['FPV','g'],['MIC2'
 const placeTuile=i=>[TX[i%2],232+106*(i>>1)];
 /* zones de survol jointives, jusqu'aux bords de la fenêtre : d'une tuile à l'autre, on ne passe jamais par le vide */
 const tuileSous=(X,Y)=>X<0||X>PW||Y<222||Y>FH?null:FA[2*clamp(Math.floor((Y-227)/106),0,3)+(X>PW/2?1:0)][1];
-function fenetreProjet(r){const a=(k,f)=>at(.16+.84*FEN.k[k],f),q=.3+.05*r;
+function fenetreProjet(r){const a=(k,f)=>at(.16+.84*FEN.k[k],f);
   x.save();x.shadowColor='rgba(0,0,0,.6)';x.shadowBlur=34;x.shadowOffsetY=16;rr(0,0,PW,FH,13);x.fillStyle='#0e131d';x.fill();x.restore();
   fenApp(0,0,1,FH,NOM,0,()=>{sectionT('DISQUES',56,1);filet(188);sectionT('APPAREILS',214)},0);
   a('d',()=>tuileDisque(TX[0],76,1,'Principal','T7 Shield · 1,1 To libres',{plein:.45,bas:'↓ A7S · ↑ Backup',flux:'w',reste:'2 min'}));
   a('d',()=>tuileDisque(TX[1],76,1,'Backup','Backup LaCie · 2,9 To libres',{plein:.3,bas:'↓ Principal',flux:'w',roue:.3+.04*r,reste:'6 min'}));
   const t=(i,f)=>a(FA[i][1],()=>f(...placeTuile(i),1));
-  t(0,(X,Y,z)=>tuileCopie(X,Y,z,'A7S','Sony A7S III · 54,3 Go libres','2 min',.7,.7*q,[9,9,4].map(v=>Math.ceil(v*(1-q)))));
+  t(0,(X,Y,z)=>tuileCopie(X,Y,z,'A7S','Sony A7S III · 54,3 Go libres','2 min',.7,.28+.42*(9+r)/130,fichiers([9,9,4],[12,2,1],9+r)));
   t(1,(X,Y,z)=>tuileFormatable(X,Y,z,'ZVE1','Sony ZV-E1 · 38,4 Go restants',.5+.5*Math.cos(r*2),1));
   t(2,(X,Y,z)=>tuileAnalyse(X,Y,z,'AIR3','DJI Air 3 · 21,8 Go libres',.81,Math.min(99,30+11*r)));
   t(3,(X,Y,z)=>tuileNouveau(X,Y,z));
@@ -597,7 +606,7 @@ function fenetreProjet(r){const a=(k,f)=>at(.16+.84*FEN.k[k],f),q=.3+.05*r;
 /* ---------- la carte qu'on peut retirer (haut de page) ---------- */
 /* la carte est éjectée à l'instant où la tuile passe au vert, avec un léger rebond */
 /* dy : distance à la fente ; cible : où la carte va seule ; auto : elle va se brancher ; sortie : ressortie après le vert ; g : vert de la carte */
-const SORTIE=74,DEHORS=246,CP=3.2,ANA=.6,HE={e:'dehors',t:0,p:0,dy:DEHORS,v:0,cible:DEHORS,tenue:0,s:0,auto:0,sortie:0,g:0};
+const SORTIE=74,DEHORS=246,HN=[4,4,2],HD=[1.2,.35,.4],CP=duree(HN,HD),ANA=.6,HE={e:'dehors',t:0,p:0,dy:DEHORS,v:0,cible:DEHORS,tenue:0,s:0,auto:0,sortie:0,g:0};
 const HY=896,HM=.62,HS=HY+FLANC.s*HM,HW=CW*HM,HH=CH*HM,HC=HS+349*HM-HH,HX=540-TW*1.6;
 function heroAvance(dt){const h=HE;h.t+=dt;h.s+=dt;
   if(!h.tenue){const k=h.cible==0?170:120,c=(h.e=='vert'?1.5:2)*Math.sqrt(k);h.v+=(-k*(h.dy-h.cible)-c*h.v)*dt;h.dy+=h.v*dt;if(Math.abs(h.dy-h.cible)<.3&&Math.abs(h.v)<2){h.dy=h.cible;h.v=0}}
@@ -605,7 +614,7 @@ function heroAvance(dt){const h=HE;h.t+=dt;h.s+=dt;
   if(h.e=='dehors'){if(h.auto&&h.t>.9&&!dedans){h.auto=0;h.cible=0}if(dedans&&(h.tenue||h.cible==0))heroEtat('analyse')}
   else if(h.e=='coupe'){if(dedans)heroEtat('analyse')}
   else if(h.e=='vert'){if(!dedans)h.sortie=1;else if(h.sortie){h.sortie=0;heroEtat('analyse')}else if(!h.tenue)h.cible=DEHORS}
-  else if(!dedans)heroEtat(h.p>=1?'vert':h.p>0?'coupe':'dehors');
+  else if(!dedans){const c=h.e=='copie';if(c)h.p=reprise(HN,HD,h.p*CP)/CP;heroEtat(h.p>=1?'vert':c||h.p>0?'coupe':'dehors')}
   else if(h.e=='analyse'){if(h.t>ANA)heroEtat(h.p<1?'copie':'vert')}
   else{h.p=Math.min(1,h.p+dt/CP);if(h.p>=1)heroEtat('vert')}}
 function heroEtat(e){HE.e=e;HE.t=0;heroBouton()}
@@ -622,9 +631,9 @@ function hero(){const h=HE,t=h.t,r=h.s,cy=HS-5,ed='54,3 Go libres',or=h.e=='coup
   /* la tuile de l'app, au-dessus */
   const Y=552,z=3.2;BAL={r,t0:0,c:1};
   if(h.e=='dehors')tuileDebranchee(HX,Y,z,'A7S','Sony A7S III · hier');
-  else sursaut(HX,Y,z,h.e=='copie'?9:t,()=>{const n=Math.ceil(12*(1-h.p));
+  else sursaut(HX,Y,z,h.e=='copie'?9:t,()=>{
     if(h.e=='analyse')tuileAnalyse(HX,Y,z,'A7S','Sony A7S III · '+ed,.62,100*P(t,0,ANA));
-    if(h.e=='copie')tuileCopie(HX,Y,z,'A7S','Sony A7S III · '+ed,Math.ceil(48*(1-h.p))+' s',.62,.62*h.p,[n,n,Math.ceil(4*(1-h.p))]);
+    if(h.e=='copie')tuileCopie(HX,Y,z,'A7S','Sony A7S III · '+ed,reste(CP*(1-h.p)),.62,(.3+.32*h.p)*(CALME.matches?1:out(P(t,0,.3))),fichiers(HN,HD,h.p*CP));
     if(h.e=='coupe')tuileInterrompue(HX,Y,z,'A7S','Sony A7S III · 54,3 Go restants');
     if(h.e=='vert')tuileFormatable(HX,Y,z,'A7S','Sony A7S III · 54,3 Go restants',.5+.5*Math.cos(t*2),P(t,.05,.25))})}
 /* nom : { d : durée, f(r) : dessin, v : cadre [x, y, l, h] (1080 × 1080 par défaut) } */
@@ -643,7 +652,7 @@ const PLANS={
  trois:{d:6.9,f:r=>{const k=R16.K;if(r<2.7)C(1064,()=>at(1-P(r,2.45,2.65),()=>R16.carteSD(r+5.6)));
    if(r>=2.6&&r<4.95){const q=r-2.6+k.s4;BAL={r:q,t0:0,c:1};C(1092,()=>{scene(q,k.s4,k.s5-.2,()=>R16.choisir(q));const a=[R16.XG+66*R16.ZG,R16.Y1+76*R16.ZG],b=[R16.XG+128*R16.ZG,R16.Y2+76*R16.ZG],m=io(P(q,k.ign-.75,k.ign-.15)),j=io(P(q,k.s4+.2,k.cre-.1));at(P(q,k.s4+.2,k.s4+.35)*(1-P(q,k.ign+.3,k.ign+.5)),()=>pointeur(lerp(lerp(900,a[0],j),b[0],m),lerp(lerp(1500,a[1],j),b[1],m),1.1-.13*Math.max(appui(q,k.cre),appui(q,k.ign))))})}
    if(r>=4.8){const q=r-4.8+k.s5;C(1064,()=>scene(q,k.s5,99,()=>R16.rangement(q)))}CARTE=CAM}},
- deux:{d:6.1,f:r=>{const k=R10.K;if(r<2.75)C(1056,()=>at(1-P(r,2.5,2.7),()=>R10.cartes(r+.6)));if(r>=2.75){const q=r-2.75+k.s2;BAL={r:q,t0:k.c1,c:.98};C(1056,()=>scene(q,k.s2,99,()=>R10.duo(q,{n:'A7S',m:'Sony A7S III',tl:k.lien,tc:k.c1,tv:k.v1,ru:R10.RU,dossier:'A7S',par:[3,3],miroir:1})))}}},
+ deux:{d:8,f:r=>{const k=R10.K;if(r<2.75)C(1056,()=>at(1-P(r,2.5,2.7),()=>R10.cartes(r+.6)));if(r>=2.75){const q=r-2.75+k.s2;BAL={r:q,t0:k.c1,c:.98};C(1056,()=>scene(q,k.s2,99,()=>R10.duo(q,{n:'A7S',m:'Sony A7S III',tl:k.lien,tc:k.c1,tv:k.v1,ru:R10.RU,dossier:'A7S',par:[3,3],miroir:1})))}}},
  minuit:{d:5.6,f:r=>{const k=R03.K;if(r<1.9)C(1100,()=>at(1-P(r,1.6,1.85),()=>R03.soiree(r)));if(r>=1.8){const q=r-1.8+k.ecluse;C(1082,()=>{scene(q,k.ecluse,99,()=>{x.translate(0,-76);R03.rangement(q)});scene(q,k.regle,99,()=>R03.reglage(q,1416))})}}},
  horloge:{d:7.4,f:r=>{const k=R17.K;if(r<1.95)C(1090,()=>at(1-P(r,1.7,1.9),()=>{R17.ecran(r);R17.calendrier(r)}));
    if(r>=1.9&&r<5.95){const q=r-1.9+k.s3;BAL={r:q,t0:k.clic+.1,c:.9};C(1065,()=>{if(q<k.clic+.12)scene(q,k.s3,k.s5,()=>R17.question(q));else if(q<k.s5+.05)at(1-P(q,k.s5-.2,k.s5),()=>R17.copie(q));if(q>=k.s4&&q<k.s5)vers(q,k.s4+.05,k.clic,[900,1640],[540-TW*2.3+62*4.6,600+168*4.6],1.15,.15)})}
