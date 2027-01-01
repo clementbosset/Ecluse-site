@@ -688,7 +688,11 @@ function demarre(){
   /* inscription (Brevo) */
   $$('form.inscription').forEach(f=>f.addEventListener('submit',async e=>{e.preventDefault();const msg=f.parentNode.querySelector('.retour'),b=$('button',f),mail=f.EMAIL.value.trim(),dit=(s,c)=>{msg.textContent=s;msg.dataset.ton=c||''},T9=f.dataset;
     if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)){dit(T9.invalide,'non');f.EMAIL.setAttribute('aria-invalid','true');return f.EMAIL.focus()}f.EMAIL.removeAttribute('aria-invalid');b.disabled=true;dit(T9.envoi);
-    try{await fetch(f.action,{method:'POST',mode:'no-cors',body:new URLSearchParams(new FormData(f))});f.reset();dit(T9.merci,'oui')}catch(err){dit(T9.echec,'non')}b.disabled=false}))}
+    /* Brevo répond { success, errors } : une inscription refusée n'est plus annoncée comme réussie. Si la réponse devient illisible, on envoie sans la lire. */
+    const corps=new URLSearchParams(new FormData(f));let refus='';
+    try{const r=await fetch(f.action,{method:'POST',body:corps}),j=await r.json().catch(()=>({}));if(!r.ok||j.success===false)refus=j.errors&&j.errors.EMAIL?'invalide':'echec'}
+    catch(err){try{await fetch(f.action,{method:'POST',mode:'no-cors',body:corps})}catch(err){refus='echec'}}
+    if(refus)dit(T9[refus],'non');else{f.reset();dit(T9.merci,'fin')}if(refus=='invalide')f.EMAIL.setAttribute('aria-invalid','true');b.disabled=false}))}
 if(document.readyState=='loading')document.addEventListener('DOMContentLoaded',demarre);else demarre();
 window.ecluseScenes={PLANS,tous,HE,reveille,image(n,t){const p=tous.find(q=>q.n==n);if(!p)return;p.t=t;p.fait=true;p.joue=false;p.dessine()}};
 })();

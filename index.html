@@ -3,20 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script>if(!/[?&]lang=fr/.test(location.search)&&!(navigator.languages||[navigator.language]).some(function(l){return /^fr/i.test(l)}))location.replace('/en/'+location.hash);</script>
+<script>if(!/[?&]lang=fr/.test(location.search)&&!(navigator.languages||[navigator.language]).some(function(l){return /^fr/i.test(l)}))document.documentElement.dataset.langue='autre';</script>
 <title>Écluse · Vos rushs copiés, vérifiés, rangés</title>
 <meta name="description" content="Écluse copie vos cartes sur votre disque et votre backup, relit chaque rush et vous dit quand vous pouvez formater. Pour Mac, début 2027.">
-<link rel="canonical" href="https://www.ecluseapp.com/"><link rel="alternate" hreflang="fr" href="https://www.ecluseapp.com/"><link rel="alternate" hreflang="en" href="https://www.ecluseapp.com/en/">
+<link rel="canonical" href="https://www.ecluseapp.com/"><link rel="alternate" hreflang="fr" href="https://www.ecluseapp.com/"><link rel="alternate" hreflang="en" href="https://www.ecluseapp.com/en/"><link rel="alternate" hreflang="x-default" href="https://www.ecluseapp.com/en/">
 <link rel="icon" type="image/png" href="/favicon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="theme-color" content="#0d1320">
 <meta property="og:title" content="Branchez. Écluse gère le reste."><meta property="og:description" content="Écluse copie vos cartes sur votre disque et votre backup, relit chaque rush et vous dit quand vous pouvez formater. Pour Mac, début 2027.">
 <meta property="og:image" content="https://www.ecluseapp.com/og-fr.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:url" content="https://www.ecluseapp.com/"><meta property="og:type" content="website"><meta property="og:locale" content="fr_FR"><meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="/accueil.css?v=10">
-<script src="/scenes.js?v=9" defer></script>
+<link rel="stylesheet" href="/accueil.css?v=11">
+<script src="/scenes.js?v=10" defer></script>
 <script src="/film.js?v=9" defer></script>
 <script src="/smooth.js" defer></script>
 </head>
 <body>
 <a class="saut" href="#contenu">Aller au contenu</a>
+<a class="anglais" href="/en/" lang="en" hreflang="en">This page is in French. <b>Read it in English</b></a>
 <header class="entete">
   <div class="large">
     <a class="logo" href="/"><img src="/logo.png" alt="" width="24" height="30">Écluse</a>
@@ -30,8 +31,8 @@
     <div class="large">
       <div class="dit">
         <h1><span class="l">Branchez.</span> <span class="l b">Écluse gère le reste.</span></h1>
-        <p class="texte">Vos rushs sont copiés sur votre disque et votre backup, relus un par un, rangés. Quand c'est vert, vous pouvez formater.</p>
-        <form class="inscription" method="POST" action="https://96a1bbc1.sibforms.com/serve/MUIFAH3pfD2_-WLBM9qUbBRo51k0UDsojivE2coIRb6fOLbUJx6JFymIIPVB-VouHTbPvQb31bDE3aONIR_H8-8-f3hCbsFHH_bUeEcTje6uWCnJhgN5sZ5mcN6VbGx3HzVrcSGV_tLNr8_QVvaglrPh7Ki_nCIuSxgu1aKSw8lvtRI6kRiClhK6RjhdScI4IKDnWLOHpb8iaFsG3Q==" data-invalide="Adresse e-mail invalide." data-envoi="Envoi…" data-merci="Merci ! Confirmez votre adresse dans l&#x27;e-mail que nous venons de vous envoyer." data-echec="Inscription impossible, réessayez plus tard." novalidate>
+        <p class="texte">L'app Mac qui copie vos rushs sur votre disque et votre backup, les relit un par un et les range. Quand c'est vert, vous pouvez formater.</p>
+        <form class="inscription" method="POST" action="https://96a1bbc1.sibforms.com/serve/MUIFAH3pfD2_-WLBM9qUbBRo51k0UDsojivE2coIRb6fOLbUJx6JFymIIPVB-VouHTbPvQb31bDE3aONIR_H8-8-f3hCbsFHH_bUeEcTje6uWCnJhgN5sZ5mcN6VbGx3HzVrcSGV_tLNr8_QVvaglrPh7Ki_nCIuSxgu1aKSw8lvtRI6kRiClhK6RjhdScI4IKDnWLOHpb8iaFsG3Q==" data-invalide="Adresse e-mail invalide." data-envoi="Envoi…" data-merci="Presque fini&nbsp;: ouvrez l&#x27;e-mail que nous venons de vous envoyer et confirmez. Rien reçu&nbsp;? Regardez vos indésirables, ou écrivez à contact@ecluseapp.com." data-echec="Inscription impossible, réessayez plus tard." novalidate>
           <label class="cache" for="mail1">Votre e-mail</label><input id="mail1" type="email" name="EMAIL" placeholder="Votre e-mail" autocomplete="email" inputmode="email" required>
           <input type="text" name="email_address_check" value="" tabindex="-1" autocomplete="off" aria-hidden="true" class="cache">
           <input type="hidden" name="locale" value="fr"><input type="hidden" name="html_type" value="simple">
@@ -169,7 +170,7 @@
     <div class="large">
       <div data-scene="logo" aria-hidden="true"></div>
       <h2><span class="l">Créez.</span> <span class="l b">Écluse gère le reste.</span></h2>
-      <form class="inscription" method="POST" action="https://96a1bbc1.sibforms.com/serve/MUIFAH3pfD2_-WLBM9qUbBRo51k0UDsojivE2coIRb6fOLbUJx6JFymIIPVB-VouHTbPvQb31bDE3aONIR_H8-8-f3hCbsFHH_bUeEcTje6uWCnJhgN5sZ5mcN6VbGx3HzVrcSGV_tLNr8_QVvaglrPh7Ki_nCIuSxgu1aKSw8lvtRI6kRiClhK6RjhdScI4IKDnWLOHpb8iaFsG3Q==" data-invalide="Adresse e-mail invalide." data-envoi="Envoi…" data-merci="Merci ! Confirmez votre adresse dans l&#x27;e-mail que nous venons de vous envoyer." data-echec="Inscription impossible, réessayez plus tard." novalidate>
+      <form class="inscription" method="POST" action="https://96a1bbc1.sibforms.com/serve/MUIFAH3pfD2_-WLBM9qUbBRo51k0UDsojivE2coIRb6fOLbUJx6JFymIIPVB-VouHTbPvQb31bDE3aONIR_H8-8-f3hCbsFHH_bUeEcTje6uWCnJhgN5sZ5mcN6VbGx3HzVrcSGV_tLNr8_QVvaglrPh7Ki_nCIuSxgu1aKSw8lvtRI6kRiClhK6RjhdScI4IKDnWLOHpb8iaFsG3Q==" data-invalide="Adresse e-mail invalide." data-envoi="Envoi…" data-merci="Presque fini&nbsp;: ouvrez l&#x27;e-mail que nous venons de vous envoyer et confirmez. Rien reçu&nbsp;? Regardez vos indésirables, ou écrivez à contact@ecluseapp.com." data-echec="Inscription impossible, réessayez plus tard." novalidate>
           <label class="cache" for="mail2">Votre e-mail</label><input id="mail2" type="email" name="EMAIL" placeholder="Votre e-mail" autocomplete="email" inputmode="email" required>
           <input type="text" name="email_address_check" value="" tabindex="-1" autocomplete="off" aria-hidden="true" class="cache">
           <input type="hidden" name="locale" value="fr"><input type="hidden" name="html_type" value="simple">

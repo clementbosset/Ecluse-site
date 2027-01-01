@@ -4,14 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Inscription confirmée · Écluse</title>
-<script>if(!/[?&]lang=fr/.test(location.search)&&!(navigator.languages||[navigator.language]).some(function(l){return /^fr/i.test(l)}))location.replace('/en/merci.html'+location.hash);</script>
+<script>if(!/[?&]lang=fr/.test(location.search)&&!(navigator.languages||[navigator.language]).some(function(l){return /^fr/i.test(l)}))document.documentElement.dataset.langue='autre';</script>
 <link rel="icon" type="image/png" href="/favicon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="theme-color" content="#0d1320">
-<link rel="stylesheet" href="/accueil.css?v=10">
-<script src="/scenes.js?v=9" defer></script>
+<link rel="stylesheet" href="/accueil.css?v=11">
+<script src="/scenes.js?v=10" defer></script>
 <script src="/smooth.js" defer></script>
 </head>
 <body class="page">
 <a class="saut" href="#contenu">Aller au contenu</a>
+<a class="anglais" href="/en/merci.html" lang="en" hreflang="en">This page is in French. <b>Read it in English</b></a>
 <header class="entete">
   <div class="large">
     <a class="logo" href="/"><img src="/logo.png" alt="" width="24" height="30">Écluse</a>
