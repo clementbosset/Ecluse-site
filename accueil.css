@@ -140,7 +140,7 @@ h1{font-size:clamp(46px,5.9vw,88px);line-height:1.02;letter-spacing:-.045em}h2{f
 .questions{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(30px,5vw,80px);align-items:start}.questions h2{position:sticky;top:110px}
 .questions details{border-top:1px solid var(--trait)}.questions details:last-child{border-bottom:1px solid var(--trait)}
 .questions summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:20px;min-height:66px;padding:14px 0;font-size:19px;font-weight:600;letter-spacing:-.015em;line-height:1.35}.questions summary::-webkit-details-marker{display:none}
-.questions summary::after{content:"";margin-left:auto;flex:none;width:14px;height:14px;background:linear-gradient(#8b9ab5 0 0) center/14px 2px no-repeat,linear-gradient(#8b9ab5 0 0) center/2px 14px no-repeat;transition:transform .25s var(--sort)}.questions details[open] summary::after{transform:rotate(45deg)}
+.questions summary::after{content:"";margin-left:auto;flex:none;width:14px;height:14px;background:linear-gradient(#8b9ab5 0 0) center/14px 2px no-repeat,linear-gradient(#8b9ab5 0 0) center/2px 14px no-repeat;transition:transform .25s var(--sort)}.questions details[open]:not(.ferme) summary::after{transform:rotate(45deg)}
 .questions p{padding:0 50px 24px 0;color:var(--corps);font-size:17px;max-width:42em}
 
 /* fin : comme les vidéos, le logo */

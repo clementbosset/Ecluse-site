@@ -711,6 +711,12 @@ function demarre(){
   const et=$$('.etape');if(et.length){const io2=new IntersectionObserver(l=>l.forEach(e=>{if(e.isIntersecting){et.forEach(q=>q.classList.toggle('lue',q==e.target));plateau('#plateau-fil',e.target.dataset.plan)}}),{rootMargin:'-48% 0px -48% 0px'});et.forEach(e=>io2.observe(e))}
   /* les cas : un seul ouvert à la fois */
   const cas=$$('.cas > li');cas.forEach(li=>{const b=$('button',li);b.addEventListener('click',()=>{const o=b.getAttribute('aria-expanded')=='true',seul=matchMedia('(min-width:900px)').matches;if(o&&seul)return plateau('#plateau-cas',li.dataset.plan,1);cas.forEach(q=>{const v=q==li&&!o;q.classList.toggle('ouvert',v);$('button',q).setAttribute('aria-expanded',v)});if(!o){plateau('#plateau-cas',li.dataset.plan,1);/* téléphone : la scène est dans la section */const m=tous.find(q=>li.contains(q.el));if(m){m.t=0;m.fait=m.joue=false;m.sale=true;if(m.vu)m.lance()}}})});
+  /* les questions : la réponse se déplie et se replie en douceur ; un clic en route repart de là où elle en est */
+  $$('.questions details,.recit').forEach(d=>{const q=$('summary',d),c=d.lastElementChild;let a,b;q.addEventListener('click',e=>{if(CALME.matches||!d.animate)return;e.preventDefault();
+    const haut=()=>d.getBoundingClientRect().height,h0=haut(),o0=d.open?+getComputedStyle(c).opacity:0,ouvre=!d.open||d.classList.contains('ferme');if(a){a.cancel();b.cancel()}
+    d.open=true;d.classList.toggle('ferme',!ouvre);d.style.overflow='hidden';const h1=haut()-(ouvre?0:c.getBoundingClientRect().height),t={duration:ouvre?380:280,easing:'cubic-bezier(.22,1,.36,1)',fill:'both'};
+    a=d.animate({height:[h0+'px',h1+'px']},t);b=c.animate({opacity:[o0,ouvre?1:0],transform:ouvre?['translateY(-8px)','none']:['none','translateY(-8px)']},t);
+    a.onfinish=()=>{if(!ouvre){d.open=false;d.classList.remove('ferme')}a.cancel();b.cancel();a=null;d.style.overflow=''}})});
   /* la fenêtre : couleurs et tuiles se répondent */
   const leg=$$('.couleurs button'),choisit=v=>{if(FEN.v==v)return;FEN.v=v;leg.forEach(b=>b.setAttribute('aria-pressed',b.dataset.c==v));reveille()};let fixe=null;
   leg.forEach(b=>{b.addEventListener('pointerenter',e=>{if(e.pointerType=='mouse')choisit(b.dataset.c)});b.addEventListener('pointerleave',e=>{if(e.pointerType=='mouse')choisit(fixe)});b.addEventListener('click',()=>{fixe=fixe==b.dataset.c?null:b.dataset.c;choisit(fixe)})});
