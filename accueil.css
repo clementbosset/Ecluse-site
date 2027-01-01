@@ -179,5 +179,9 @@ h1{font-size:clamp(46px,5.9vw,88px);line-height:1.02;letter-spacing:-.045em}h2{f
 @media (max-width:640px){.prendre{grid-template-columns:minmax(0,1fr)}.prendre [data-scene]{order:-1;width:130px}}
 @media (min-width:700px){.page .trois{grid-template-columns:repeat(3,minmax(0,1fr));gap:36px}}@media (max-width:699px){.page .trois{gap:36px}}
 .reseaux{display:flex;margin-right:-12px}.pied .reseaux a{display:grid;place-items:center;width:44px;height:44px;padding:0;transition:color .15s,transform .15s}.reseaux a:hover{transform:translateY(-2px)}.reseaux svg{display:block}@media (max-width:640px){.pied .reseaux{flex:1;margin-left:-12px}}.doc p b{color:var(--texte);font-weight:600}
+/* contact */
+.contact{max-width:520px;margin-top:30px}.contact label{display:block;margin:18px 0 8px;font-size:15px;font-weight:600;color:var(--corps)}.contact .bouton{margin-top:18px}.contact .bouton[disabled]{opacity:.6}
+.contact input:not(.cache),.contact textarea{display:block;width:100%;min-height:50px;padding:12px 16px;border:0;border-radius:14px;outline:0;background:#131924;box-shadow:inset 0 0 0 1px #35425a;color:var(--texte);font:inherit;font-size:17px;transition:box-shadow .15s}.contact textarea{min-height:150px;max-height:60vh;resize:vertical}
+.contact input:focus,.contact textarea:focus{box-shadow:inset 0 0 0 1px var(--bleu),0 0 0 4px #3d97ff2e}.contact~.retour{outline:0;max-width:520px;overflow-wrap:anywhere}.contact[hidden]+.retour{margin-top:28px;font-size:19px}@media (max-width:640px){.prendre:has(.contact) [data-scene]{display:none}}
 /* conditions : texte de loi et modèle de rétractation */
 .doc h2[id]{scroll-margin-top:96px}.doc .encart{max-width:714px;box-sizing:border-box;font-size:16px;border:1px solid #1d2839;border-radius:14px;padding:20px 24px;margin-top:16px}.doc .encart p{font-size:16px}
