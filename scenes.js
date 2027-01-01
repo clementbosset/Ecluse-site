@@ -685,11 +685,14 @@ function demarre(){
   const fp=tous.find(p=>p.n=='fenetre');if(fp){fp.c.addEventListener('pointermove',e=>{if(e.pointerType!='mouse')return;const b=fp.c.getBoundingClientRect(),v=fp.p.v,X=(e.clientX-b.left)/fp.ech+v[0],Y=(e.clientY-b.top)/fp.ech+v[1];let k=fixe;FA.forEach((f,i)=>{const[a,c]=placeTuile(i);if(X>a&&X<a+TW&&Y>c&&Y<c+96)k=f[1]});choisit(k)});fp.c.addEventListener('pointerleave',()=>choisit(fixe))}
   /* lien vers l'inscription : le champ est prêt à écrire */
   $$('a[href="#prevenir"]').forEach(a=>a.addEventListener('click',()=>setTimeout(()=>{const i=$('#prevenir input[type=email]');if(i&&matchMedia('(pointer:fine)').matches)i.focus({preventScroll:true})},700)));
+  /* d'où vient l'inscrit : ?s=ig, tt, yt ou dm dans le lien, sans cookie ; suit le changement de langue, part dans le champ SOURCE de Brevo */
+  const s=new URLSearchParams(location.search).get('s'),source={__proto__:null,ig:'Instagram',tt:'TikTok',yt:'YouTube',dm:'Message privé'}[s];
+  if(source)$$('.langue,.anglais').forEach(a=>a.href+=(a.search?'&':'?')+'s='+s);
   /* inscription (Brevo) */
   $$('form.inscription').forEach(f=>f.addEventListener('submit',async e=>{e.preventDefault();const msg=f.parentNode.querySelector('.retour'),b=$('button',f),mail=f.EMAIL.value.trim(),dit=(s,c)=>{msg.textContent=s;msg.dataset.ton=c||''},T9=f.dataset;
     if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)){dit(T9.invalide,'non');f.EMAIL.setAttribute('aria-invalid','true');return f.EMAIL.focus()}f.EMAIL.removeAttribute('aria-invalid');b.disabled=true;dit(T9.envoi);
     /* Brevo répond { success, errors } : une inscription refusée n'est plus annoncée comme réussie. Si la réponse devient illisible, on envoie sans la lire. */
-    const corps=new URLSearchParams(new FormData(f));let refus='';
+    const corps=new URLSearchParams(new FormData(f));let refus='';if(source)corps.set('SOURCE',source);
     try{const r=await fetch(f.action,{method:'POST',body:corps}),j=await r.json().catch(()=>({}));if(!r.ok||j.success===false)refus=j.errors&&j.errors.EMAIL?'invalide':'echec'}
     catch(err){try{await fetch(f.action,{method:'POST',mode:'no-cors',body:corps})}catch(err){refus='echec'}}
     if(refus)dit(T9[refus],'non');else{f.reset();dit(T9.merci,'fin')}if(refus=='invalide')f.EMAIL.setAttribute('aria-invalid','true');b.disabled=false}))}
