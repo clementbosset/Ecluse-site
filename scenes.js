@@ -90,8 +90,9 @@ function tile(X,Y,w,h,edge,glow=1){
 }
 const TW=190.5,TH=96;
 function appTile(X,Y,s,o,f){x.save();x.translate(X,Y);x.scale(s,s);const c=o.c,TH=o.h||96;
-  if(c){const k=o.breath||0,g=o.glow==null?.6*k:o.glow;if(g>0){lueur(10,18,TW-20,TH-20,10,c,g,s)}}
-  x.save();x.shadowColor=`rgba(0,0,0,${o.off?.15:.3})`;x.shadowBlur=12*s;x.shadowOffsetY=4*s;rr(0,0,TW,TH,10);x.fillStyle=o.off?'#121721':'#161d28';x.fill();x.restore();
+  /* halo et ombre : seulement autour. Dessous, ils se verraient au travers d'une tuile estompée */
+  x.save();x.beginPath();x.rect(-60,-60,TW+120,TH+120);x.roundRect(0,0,TW,TH,10);x.clip('evenodd');if(c){const k=o.breath||0,g=o.glow==null?.6*k:o.glow;if(g>0){lueur(10,18,TW-20,TH-20,10,c,g,s)}}
+  x.shadowColor=`rgba(0,0,0,${o.off?.15:.3})`;x.shadowBlur=12*s;x.shadowOffsetY=4*s;rr(0,0,TW,TH,10);x.fillStyle=o.off?'#121721':'#161d28';x.fill();x.restore();
   if(c){at(.15+.1*(o.breath||0),()=>{x.beginPath();x.roundRect(-3,-3,TW+6,TH+6,13);x.roundRect(0,0,TW,TH,10);x.fillStyle=c;x.fill('evenodd')})}
   rr(0,0,TW,TH,10);x.fillStyle=o.off?'#121721':o.active?G(0,0,0,TH,'#152034','#121b2c'):G(0,0,0,TH,'#161d28','#131924');x.fill();
   if(c&&!o.active){at(.02,()=>{x.fillStyle=c;x.fill()})}
@@ -705,10 +706,11 @@ function demarre(){
     const lache=()=>{if(!HE.tenue)return;HE.tenue=0;c.style.cursor='grab';if(!bouge)return heroGeste();HE.cible=HE.dy<SORTIE?0:DEHORS;reveille(heroPlan)};c.addEventListener('pointerup',lache);c.addEventListener('pointercancel',lache);
     c.addEventListener('click',e=>{if(e.pointerType&&e.pointerType!='mouse'&&sur(pos(e)))heroGeste()})}
   /* le fil : une scène fixe à droite, qui change avec l'étape lue */
-  const plateau=(sel,nom)=>{const el=$(sel);if(!el)return;const p=tous.find(q=>q.el==el);if(!p||p.n==nom)return;el.classList.add('change');clearTimeout(p.o);p.o=setTimeout(()=>{p.met(nom);el.dataset.scene=nom;el.classList.remove('change');if(p.vu)p.lance();else reveille()},CALME.matches?0:170)};
+  /* debut : la scène reprend du début, même déjà vue */
+  const plateau=(sel,nom,debut)=>{const el=$(sel);if(!el)return;const p=tous.find(q=>q.el==el);if(!p)return;if(p.n==nom){clearTimeout(p.o);el.classList.remove('change');if(debut){p.t=0;p.fait=false;if(p.vu)p.lance()}return}el.classList.add('change');clearTimeout(p.o);p.o=setTimeout(()=>{p.met(nom);if(debut)p.t=0;el.dataset.scene=nom;el.classList.remove('change');if(p.vu)p.lance();else reveille()},CALME.matches?0:170)};
   const et=$$('.etape');if(et.length){const io2=new IntersectionObserver(l=>l.forEach(e=>{if(e.isIntersecting){et.forEach(q=>q.classList.toggle('lue',q==e.target));plateau('#plateau-fil',e.target.dataset.plan)}}),{rootMargin:'-48% 0px -48% 0px'});et.forEach(e=>io2.observe(e))}
   /* les cas : un seul ouvert à la fois */
-  const cas=$$('.cas > li');cas.forEach(li=>{const b=$('button',li);b.addEventListener('click',()=>{const o=b.getAttribute('aria-expanded')=='true',seul=matchMedia('(min-width:900px)').matches;if(o&&seul)return plateau('#plateau-cas',li.dataset.plan);cas.forEach(q=>{const v=q==li&&!o;q.classList.toggle('ouvert',v);$('button',q).setAttribute('aria-expanded',v)});if(!o)plateau('#plateau-cas',li.dataset.plan)})});
+  const cas=$$('.cas > li');cas.forEach(li=>{const b=$('button',li);b.addEventListener('click',()=>{const o=b.getAttribute('aria-expanded')=='true',seul=matchMedia('(min-width:900px)').matches;if(o&&seul)return plateau('#plateau-cas',li.dataset.plan,1);cas.forEach(q=>{const v=q==li&&!o;q.classList.toggle('ouvert',v);$('button',q).setAttribute('aria-expanded',v)});if(!o){plateau('#plateau-cas',li.dataset.plan,1);/* téléphone : la scène est dans la section */const m=tous.find(q=>li.contains(q.el));if(m){m.t=0;m.fait=m.joue=false;m.sale=true;if(m.vu)m.lance()}}})});
   /* la fenêtre : couleurs et tuiles se répondent */
   const leg=$$('.couleurs button'),choisit=v=>{if(FEN.v==v)return;FEN.v=v;leg.forEach(b=>b.setAttribute('aria-pressed',b.dataset.c==v));reveille()};let fixe=null;
   leg.forEach(b=>{b.addEventListener('pointerenter',e=>{if(e.pointerType=='mouse')choisit(b.dataset.c)});b.addEventListener('pointerleave',e=>{if(e.pointerType=='mouse')choisit(fixe)});b.addEventListener('click',()=>{fixe=fixe==b.dataset.c?null:b.dataset.c;choisit(fixe)})});
