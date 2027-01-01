@@ -101,6 +101,7 @@ h1{font-size:clamp(46px,5.9vw,88px);line-height:1.02;letter-spacing:-.045em}h2{f
 /* le fil : étapes à gauche, une scène fixe à droite */
 .fil{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(30px,5vw,90px)}
 .etape{min-height:86vh;display:flex;flex-direction:column;justify-content:center}.etape .texte{margin-top:24px}.etape .carre{display:none}.etape:first-child,.etape:last-child{min-height:calc(100vh - 68px)}
+.vue h2{font-size:clamp(38px,4.7vw,64px)}@media (max-width:430px){.vue h2{font-size:min(38px,calc((100vw - 60px)/9.2))}}
 .fil>div:first-child,.fil>.parcours{grid-column:1;grid-row:1}.fil>.fixe{grid-column:2;grid-row:1}
 .parcours{position:sticky;top:68px;height:calc(100vh - 68px);width:24px;margin-left:-34px;align-self:start;display:grid;align-items:center}.parcours>div{position:relative;height:324px}
 .parcours i{position:absolute;inset:0;background:radial-gradient(circle,#3a4964 1.6px,transparent 2.1px) center -9px/24px 18px repeat-y}.parcours .plein{background-image:radial-gradient(circle,var(--bleu) 1.6px,transparent 2.1px)}
