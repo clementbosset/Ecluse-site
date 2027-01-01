@@ -141,13 +141,15 @@ function head(name,path){const L=HP.x+SB,R=HP.x+HP.w,cy=HP.y+54;
   const by=HP.y+HP.h-58;x.fillRect(L+14,by,HP.w-SB-28,2);let px=L+30;path.forEach((p,i)=>{if(i){chev(px+4,by+30,6,'#6e6e78');px+=22}mdir(px,by+16,28);px+=36;T(p,px,by+39,24,i==path.length-1?'#e4e4ea':'#9a9aa3',{w:500});x.font=`500 24px ${UI}`;px+=mes(p).width+16})}
 const EDGE=640;
 const SLOT={y:737,w:460,h:42};
-function port(cx,cy,w,h,r){rr(cx-w/2-3,cy-h/2-3,w+6,h+6,r+3);x.fillStyle=G(0,cy-h/2-3,0,cy+h/2+3,'#1b2433','#5f6f8c');x.fill();rr(cx-w/2,cy-h/2,w,h,r);x.fillStyle=G(0,cy-h/2,0,cy+h/2,'#020408','#090e16');x.fill()}
+/* doux : creux moins noir (USB-C, HDMI, aération), pour ne pas faire un trou sur le fond bleu nuit */
+const DOUX=['#0a0f18','#151d2b'],BORD=['#212b3d','#60708e'];
+function port(cx,cy,w,h,r,doux){const[b0,b1]=doux?BORD:['#1b2433','#5f6f8c'],[c0,c1]=doux?DOUX:['#020408','#090e16'];rr(cx-w/2-3,cy-h/2-3,w+6,h+6,r+3);x.fillStyle=G(0,cy-h/2-3,0,cy+h/2+3,b0,b1);x.fill();rr(cx-w/2,cy-h/2,w,h,r);x.fillStyle=G(0,cy-h/2,0,cy+h/2,c0,c1);x.fill()}
 const CW=420,CH=CW*98/LW,CY0=1086-CH;
 /* le flanc droit d'un MacBook Pro ouvert, aux cotes mesurées sur la photo d'Apple (k : 1 = fente de 460) : aération, SD, USB-C, HDMI, pied,
    puis l'écran relevé à l'arrière. Y : haut du châssis ; fin : bord arrière ; prise : dessiner l'HDMI et le pied ; fondu : [x effacé, x plein] à gauche */
 function hdmi(cx,cy,w,h,k){const f=m=>{const a=cx-w/2-m,b=cx+w/2+m,t=cy-h/2-m,e=cy+h/2+m,g=e-t,r=8*k,i=34*k;x.beginPath();x.moveTo(a+r,t);x.lineTo(b-r,t);x.quadraticCurveTo(b,t,b,t+r);x.lineTo(b,t+g*.56);x.quadraticCurveTo(b,t+g*.66,b-i*.4,t+g*.78);x.quadraticCurveTo(b-i*.9,e,b-i-r*1.6,e);x.lineTo(a+i+r*1.6,e);x.quadraticCurveTo(a+i*.9,e,a+i*.4,t+g*.78);x.quadraticCurveTo(a,t+g*.66,a,t+g*.56);x.lineTo(a,t+r);x.quadraticCurveTo(a,t,a+r,t);x.closePath()};
-  f(3);x.fillStyle=G(0,cy-h/2-3,0,cy+h/2+3,'#1b2433','#6b7c9b');x.fill();f(0);x.fillStyle=G(0,cy-h/2,0,cy+h/2,'#020408','#0a1019');x.fill();
-  rr(cx-w*.35,cy-h*.16,w*.7,h*.26,3*k);x.fillStyle=G(0,cy-h*.16,0,cy+h*.1,'#39465d','#1d2635');x.fill();x.fillStyle='rgba(190,206,235,.28)';for(let i=0;i<10;i++)x.fillRect(cx-w*.31+i*w*.0655,cy-h*.02,w*.03,h*.07)}
+  f(3);x.fillStyle=G(0,cy-h/2-3,0,cy+h/2+3,...BORD);x.fill();f(0);x.fillStyle=G(0,cy-h/2,0,cy+h/2,...DOUX);x.fill();
+  rr(cx-w*.35,cy-h*.16,w*.7,h*.26,3*k);x.fillStyle=G(0,cy-h*.16,0,cy+h*.1,'#3b4860','#243041');x.fill();x.fillStyle='rgba(190,206,235,.24)';for(let i=0;i<10;i++)x.fillRect(cx-w*.31+i*w*.0655,cy-h*.02,w*.03,h*.07)}
 const FLANC={h:208,s:60,usb:421,hdmi:740,fin:1361};
 function flanc(Y,k,{fin=4000,prise=1,fondu=null}={}){const h=FLANC.h*k,e=Y+h,S=Y+FLANC.s*k,A=-500,sw=460*k,forme=()=>{x.beginPath();x.roundRect(A,Y,fin-A,h,[0,20*k,100*k,0])};
   if(fin<4000){x.save();x.save();x.translate(fin+2*k,Y+96*k);x.rotate(.21);const w=62*k;rr(-w/2,-1400,w,1400,24*k);x.fillStyle=G(-w/2,0,w/2,0,'#6a7b99','#56657f','#3a4760','#232d3f');x.fill();x.fillStyle='#04070c';x.fillRect(-w/2,-1400,15*k,1400-30*k);x.fillStyle='rgba(150,195,255,.55)';x.fillRect(-w/2+15*k,-1400,2,1400-26*k);x.restore();
@@ -161,9 +163,9 @@ function flanc(Y,k,{fin=4000,prise=1,fondu=null}={}){const h=FLANC.h*k,e=Y+h,S=Y
   if(fin<4000){const g=x.createLinearGradient(fin-480*k,0,fin,0);[[0,'rgba(8,12,20,0)'],[.66,'rgba(8,12,20,.34)'],[.8,'rgba(8,12,20,.2)'],[.88,'rgba(150,178,220,.16)'],[.95,'rgba(150,178,220,.1)'],[1,'rgba(8,12,20,.45)']].forEach(q=>g.addColorStop(...q));x.fillStyle=g;x.fillRect(fin-480*k,Y,480*k,h)}
   x.restore();
   /* la grille d'aération, sous la courbe */
-  {const d=540-sw/2-104*k,a=Y+h*.82,b=Y+h*.95;x.beginPath();x.moveTo(A,a);x.lineTo(d-10*k,a);x.quadraticCurveTo(d,a,d,a+(b-a)*.4);x.quadraticCurveTo(d-4*k,b,d-22*k,b);x.lineTo(A,b);x.closePath();x.fillStyle=G(0,a,0,b,'#020408','#05080e','#141c29','#2a354a');x.fill()}
+  {const d=540-sw/2-104*k,a=Y+h*.82,b=Y+h*.95;x.beginPath();x.moveTo(A,a);x.lineTo(d-10*k,a);x.quadraticCurveTo(d,a,d,a+(b-a)*.4);x.quadraticCurveTo(d-4*k,b,d-22*k,b);x.lineTo(A,b);x.closePath();x.fillStyle=G(0,a,0,b,DOUX[0],'#0d131e','#192231','#2a354a');x.fill()}
   port(540,S,sw,44*k,15*k);for(let i=0;i<19;i++){rr(540-sw/2+22*k+i*(sw-55*k)/18,S+4*k,11*k,9*k,2*k);x.fillStyle='#283245';x.fill()}
-  const U=540+FLANC.usb*k;port(U,S+2*k,148*k,47*k,23*k);rr(U-46*k,S-4*k,92*k,12*k,6*k);x.fillStyle=G(0,S-4*k,0,S+8*k,'#465470','#232d3e');x.fill();
+  const U=540+FLANC.usb*k;port(U,S+2*k,148*k,47*k,23*k,1);rr(U-46*k,S-4*k,92*k,12*k,6*k);x.fillStyle=G(0,S-4*k,0,S+8*k,'#465470','#232d3e');x.fill();
   if(prise)hdmi(540+FLANC.hdmi*k,S+12*k,258*k,82*k,k);
   if(fondu){x.save();x.globalCompositeOperation='destination-out';const g=x.createLinearGradient(fondu[0],0,fondu[1],0);[[0,1],[.25,.84],[.5,.5],[.75,.16],[1,0]].forEach(([p,a])=>g.addColorStop(p,`rgba(0,0,0,${a})`));x.fillStyle=g;x.fillRect(A-200,Y-200,fondu[1]-A+200,h+500);x.restore()}}
 function macCard(t,Y,o={},dy=0){const cy=SLOT.y+dy-6;x.save();if(!o.libre){x.beginPath();x.rect(0,cy,W,H);x.clip()}card(t,540+(o.dx||0),Y,CW,CH,o);x.restore();
@@ -591,15 +593,16 @@ function fenetreProjet(r){const a=(k,f)=>at(.16+.84*FEN.k[k],f),q=.3+.05*r;
   t(3,(X,Y,z)=>tuileNouveau(X,Y,z));
   [['FPV','DJI Avata 2 · 11:20'],['MIC2','Hollyland · 15:38'],['ACTION','DJI Osmo Action 4 · hier'],['X4','Insta360 X4 · hier']].forEach(([n,m],i)=>t(4+i,(X,Y,z)=>tuileDebranchee(X,Y,z,n,m)))}
 /* ---------- la carte qu'on peut retirer (haut de page) ---------- */
+/* la carte est éjectée à l'instant où la tuile passe au vert, avec un léger rebond */
 /* dy : distance à la fente ; cible : où la carte va seule ; auto : elle va se brancher ; sortie : ressortie après le vert ; g : vert de la carte */
 const SORTIE=74,DEHORS=246,CP=3.2,ANA=.6,HE={e:'dehors',t:0,p:0,dy:DEHORS,v:0,cible:DEHORS,tenue:0,s:0,auto:0,sortie:0,g:0};
 const HY=896,HM=.62,HS=HY+FLANC.s*HM,HW=CW*HM,HH=CH*HM,HC=HS+349*HM-HH,HX=540-TW*1.6;
 function heroAvance(dt){const h=HE;h.t+=dt;h.s+=dt;
-  if(!h.tenue){const k=h.cible==0?170:120,c=2*Math.sqrt(k);h.v+=(-k*(h.dy-h.cible)-c*h.v)*dt;h.dy+=h.v*dt;if(Math.abs(h.dy-h.cible)<.3&&Math.abs(h.v)<2){h.dy=h.cible;h.v=0}}
-  const dedans=h.dy<SORTIE;h.g+=((h.e=='vert'?1:0)-h.g)*Math.min(1,dt*9);
+  if(!h.tenue){const k=h.cible==0?170:120,c=(h.e=='vert'?1.5:2)*Math.sqrt(k);h.v+=(-k*(h.dy-h.cible)-c*h.v)*dt;h.dy+=h.v*dt;if(Math.abs(h.dy-h.cible)<.3&&Math.abs(h.v)<2){h.dy=h.cible;h.v=0}}
+  const dedans=h.dy<SORTIE;h.g+=((h.e=='vert'?1:0)-h.g)*Math.min(1,dt*16);
   if(h.e=='dehors'){if(h.auto&&h.t>.9&&!dedans){h.auto=0;h.cible=0}if(dedans&&(h.tenue||h.cible==0))heroEtat('analyse')}
   else if(h.e=='coupe'){if(dedans)heroEtat('analyse')}
-  else if(h.e=='vert'){if(!dedans)h.sortie=1;else if(h.sortie){h.sortie=0;heroEtat('analyse')}else if(h.t>.75&&!h.tenue)h.cible=DEHORS}
+  else if(h.e=='vert'){if(!dedans)h.sortie=1;else if(h.sortie){h.sortie=0;heroEtat('analyse')}else if(!h.tenue)h.cible=DEHORS}
   else if(!dedans)heroEtat(h.p>=1?'vert':h.p>0?'coupe':'dehors');
   else if(h.e=='analyse'){if(h.t>ANA)heroEtat(h.p<1?'copie':'vert')}
   else{h.p=Math.min(1,h.p+dt/CP);if(h.p>=1)heroEtat('vert')}}
